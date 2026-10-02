@@ -8,3 +8,6 @@
 *.Rhistory
 **/__pycache__/
 *.pyc
+
+# Jekyll build output (GitHub Pages builds from source)
+_site/
