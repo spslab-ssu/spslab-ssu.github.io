@@ -1,0 +1,137 @@
+<svg role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300">
+  <!-- Smart production systems: factory (back) · IoT/gear · scheduling dashboard ·
+       production line with machines + conveyor · robot arm picking · AGV -->
+  <defs>
+    <pattern id="smar-g" width="16" height="16" patternUnits="userSpaceOnUse">
+      <path d="M16 0H0V16" fill="none" stroke="#e4e9f2" stroke-width="1"/>
+    </pattern>
+    <g id="smar-box">
+      <rect width="24" height="20" rx="3" fill="#e6ecf6" stroke="#5f7bb0" stroke-width="1.8"/>
+      <path d="M12 0v7" stroke="#5f7bb0" stroke-width="1.8"/>
+    </g>
+    <path id="smar-gear" d="M0.0 -11.5L2.9 -14.7L5.7 -13.9L6.4 -9.6L8.1 -8.1L12.5 -8.3L13.9 -5.7L11.3 -2.2L11.5 0.0L14.7 2.9L13.9 5.7L9.6 6.4L8.1 8.1L8.3 12.5L5.7 13.9L2.2 11.3L0.0 11.5L-2.9 14.7L-5.7 13.9L-6.4 9.6L-8.1 8.1L-12.5 8.3L-13.9 5.7L-11.3 2.2L-11.5 0.0L-14.7 -2.9L-13.9 -5.7L-9.6 -6.4L-8.1 -8.1L-8.3 -12.5L-5.7 -13.9L-2.2 -11.3z"/>
+  </defs>
+
+  <rect width="480" height="300" fill="#f8fafd"/>
+  <rect width="480" height="300" fill="url(#smar-g)"/>
+  <g transform="translate(0 6)">
+
+  <!-- ── data links (back layer) ── -->
+  <path d="M196 82H234M266 82H298" fill="none" stroke="#c2ccdd" stroke-width="2" stroke-dasharray="3 4"/>
+
+  <!-- ── factory building (back) ── -->
+  <g>
+    <rect x="160" y="34" width="14" height="40" rx="2" fill="#5f7bb0"/>
+    <path d="M40 112V66L70 50V66L100 50V66L130 50V66L160 50V112z" fill="#a9badb"/>
+    <rect x="40" y="74" width="156" height="42" rx="6" fill="#fff" stroke="#9aa8c2" stroke-width="2"/>
+    <rect x="52" y="86" width="16" height="12" rx="2" fill="#a9badb"/>
+    <rect x="76" y="86" width="16" height="12" rx="2" fill="#a9badb"/>
+    <rect x="100" y="86" width="16" height="12" rx="2" fill="#a9badb"/>
+    <rect x="124" y="86" width="16" height="12" rx="2" fill="#a9badb"/>
+    <rect x="156" y="90" width="26" height="26" rx="2" fill="#e6ecf6" stroke="#9aa8c2" stroke-width="1.8"/>
+    <path d="M156 99H182M156 107H182" stroke="#c2ccdd" stroke-width="1.6"/>
+  </g>
+
+  <!-- gear -->
+  <g transform="translate(250 82)">
+    <use href="#smar-gear" fill="#5f7bb0"/>
+    <circle r="5" fill="#f8fafd"/>
+  </g>
+
+  <!-- ── scheduling dashboard ── -->
+  <g>
+    <rect x="300" y="26" width="152" height="100" rx="10" fill="#123262"/>
+    <rect x="309" y="35" width="134" height="82" rx="5" fill="#fff"/>
+    <path d="M319 46V108H433" fill="none" stroke="#c2ccdd" stroke-width="1.6"/>
+    <rect x="324" y="50" width="44" height="10" rx="3" fill="#123262"/>
+    <rect x="372" y="50" width="30" height="10" rx="3" fill="#5f7bb0"/>
+    <rect x="336" y="66" width="34" height="10" rx="3" fill="#a9badb"/>
+    <rect x="374" y="66" width="52" height="10" rx="3" fill="#123262"/>
+    <rect x="324" y="82" width="20" height="10" rx="3" fill="#5f7bb0"/>
+    <rect x="348" y="82" width="22" height="10" rx="3" fill="#e07b2c"/>
+    <rect x="374" y="82" width="40" height="10" rx="3" fill="#5f7bb0"/>
+    <line x1="371" y1="46" x2="371" y2="104" stroke="#e07b2c" stroke-width="1.6" stroke-dasharray="3 3"/>
+    <rect x="368" y="126" width="16" height="10" fill="#5f7bb0"/>
+    <rect x="352" y="134" width="48" height="6" rx="3" fill="#123262"/>
+  </g>
+
+  <!-- floor -->
+  <line x1="20" y1="248" x2="460" y2="248" stroke="#c2ccdd" stroke-width="2"/>
+
+  <!-- ── machine 1 ── -->
+  <g>
+    <rect x="30" y="146" width="70" height="102" rx="8" fill="#123262"/>
+    <rect x="41" y="158" width="48" height="30" rx="4" fill="#5f7bb0"/>
+    <path d="M49 180l10-12l8 7l12-10" fill="none" stroke="#e6ecf6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="48" cy="204" r="4" fill="#3bb3a3"/>
+    <rect x="58" y="201" width="30" height="6" rx="3" fill="#5f7bb0"/>
+    <rect x="41" y="220" width="48" height="16" rx="3" fill="none" stroke="#5f7bb0" stroke-width="1.8"/>
+  </g>
+
+  <!-- ── conveyor ── -->
+  <g>
+    <rect x="120" y="212" width="7" height="36" fill="#9aa8c2"/>
+    <rect x="216" y="212" width="7" height="36" fill="#9aa8c2"/>
+    <rect x="316" y="212" width="7" height="36" fill="#9aa8c2"/>
+    <rect x="100" y="194" width="244" height="18" rx="9" fill="#123262"/>
+    <rect x="100" y="191" width="244" height="5" rx="2.5" fill="#a9badb"/>
+    <g fill="#5f7bb0">
+      <circle cx="116" cy="204" r="4"/><circle cx="146" cy="204" r="4"/>
+      <circle cx="176" cy="204" r="4"/><circle cx="206" cy="204" r="4"/>
+      <circle cx="236" cy="204" r="4"/><circle cx="266" cy="204" r="4"/>
+      <circle cx="296" cy="204" r="4"/><circle cx="326" cy="204" r="4"/>
+    </g>
+  </g>
+
+  <use href="#smar-box" x="128" y="171"/>
+  <use href="#smar-box" x="168" y="171"/>
+  <use href="#smar-box" x="280" y="171"/>
+
+  <!-- ── machine 2 (tunnel station) with IoT signal ── -->
+  <g>
+    <rect x="202" y="140" width="64" height="52" rx="8" fill="#123262"/>
+    <rect x="212" y="150" width="44" height="18" rx="3" fill="#e6ecf6"/>
+    <circle cx="226" cy="159" r="4" fill="#3bb3a3"/>
+    <rect x="234" y="157" width="16" height="4" rx="2" fill="#a9badb"/>
+    <rect x="212" y="176" width="44" height="8" rx="2" fill="#5f7bb0"/>
+    <circle cx="234" cy="126" r="3.5" fill="#3bb3a3"/>
+    <g fill="none" stroke="#3bb3a3" stroke-width="2.2" stroke-linecap="round">
+      <path d="M226 119a11 11 0 0 1 16 0"/>
+      <path d="M220 113a19 19 0 0 1 28 0"/>
+    </g>
+  </g>
+
+  <!-- ── robot arm picking ── -->
+  <g>
+    <rect x="352" y="232" width="40" height="16" rx="4" fill="#123262"/>
+    <rect x="364" y="218" width="16" height="16" rx="3" fill="#5f7bb0"/>
+    <g fill="none" stroke="#e07b2c" stroke-width="12" stroke-linecap="round">
+      <path d="M372 220L398 170"/>
+      <path d="M398 170L336 148"/>
+    </g>
+    <path d="M336 148V160" stroke="#e8913f" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="372" cy="220" r="6" fill="#123262"/>
+    <circle cx="398" cy="170" r="6" fill="#123262"/>
+    <circle cx="336" cy="148" r="5" fill="#123262"/>
+    <path d="M324 162H348M326 162V170M346 162V170" fill="none" stroke="#123262" stroke-width="3" stroke-linecap="round"/>
+    <rect x="324" y="171" width="24" height="20" rx="3" fill="#fff4ea" stroke="#e07b2c" stroke-width="2"/>
+    <path d="M336 171v7" stroke="#e07b2c" stroke-width="1.8"/>
+  </g>
+
+  <!-- ── AGV with box ── -->
+  <g>
+    <use href="#smar-box" x="416" y="200"/>
+    <rect x="404" y="220" width="52" height="18" rx="6" fill="#123262"/>
+    <rect x="410" y="226" width="14" height="4" rx="2" fill="#3bb3a3"/>
+    <circle cx="416" cy="242" r="6" fill="#5f7bb0" stroke="#f8fafd" stroke-width="2"/>
+    <circle cx="444" cy="242" r="6" fill="#5f7bb0" stroke="#f8fafd" stroke-width="2"/>
+  </g>
+  </g>
+  <g class="lbl" font-family="IBM Plex Sans KR, Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="600" letter-spacing="0.3" fill="#4a5a7a">
+    <text x="376" y="22" text-anchor="middle" fill="#e07b2c">Scheduling</text>
+    <text x="200" y="140" text-anchor="end">IoT data</text>
+    <text x="222" y="276" text-anchor="middle">Production line</text>
+    <text x="372" y="276" text-anchor="middle">Robot arm</text>
+    <text x="430" y="276" text-anchor="middle">AGV</text>
+  </g>
+</svg>

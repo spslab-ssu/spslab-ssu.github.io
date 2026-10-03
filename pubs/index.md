@@ -22,6 +22,13 @@ nav:
   <a class="jump" href="#dom-conf">Domestic Conferences <span class="jump_count">{{ site.data.publications.conf_dom | size }}</span></a>
 </nav>
 
+<div class="rfilter" role="group" aria-label="Filter by research area">
+  <button type="button" class="rtag rtag--all is-active" data-tag="">All</button>
+  {%- for t in site.data.research_tags %}
+  <button type="button" class="rtag rtag--{{ t[1].kind }}" data-tag="{{ t[0] }}">{{ t[1].label }}</button>
+  {%- endfor %}
+</div>
+
 {% include section.html %}
 
 <div class="sec-head">
@@ -30,8 +37,11 @@ nav:
 
 <ol class="pubs">
 {%- for pub in site.data.publications.wip %}
-  <li><div>
+  <li data-tags="{{ pub.tags | join: ' ' }}"><div>
     <div class="pub_title">{{ pub.title }}</div>
+    {%- if pub.tags %}
+    <div class="pub_tags">{% include research-tags.html tags=pub.tags filter=true %}</div>
+    {%- endif %}
     {%- if pub.status == "accepted" %}
     <div class="pub_meta"><span class="pub_tag">accepted</span></div>
     {%- elsif pub.status == "review" %}
@@ -49,13 +59,22 @@ nav:
 
 <ol class="pubs">
 {%- for pub in site.data.publications.journal_intl %}
-  <li><div>
+  <li{% if pub.figure or pub.image %} class="has-img"{% endif %} data-tags="{{ pub.tags | join: ' ' }}"><div>
     <div class="pub_title">{{ pub.title }}</div>
     <div class="pub_meta">{% include pub-authors.html list=pub.authors %} · <span class="venue">{{ pub.venue }}</span> {{ pub.detail }}</div>
-    {%- if pub.doi %}
-    <a class="pub_link" href="https://doi.org/{{ pub.doi }}">on-line link <i class="fas fa-up-right-from-square"></i></a>
-    {%- endif %}
-  </div></li>
+    <div class="pub_foot">
+      {%- if pub.doi %}
+      <a class="pub_link" href="https://doi.org/{{ pub.doi }}">on-line link <i class="fas fa-up-right-from-square"></i></a>
+      {%- endif %}
+      {% include research-tags.html tags=pub.tags filter=true %}
+    </div>
+  </div>
+  {%- if pub.figure %}
+  <figure class="pub_fig">{% include pubs/{{ pub.figure }}.svg %}</figure>
+  {%- elsif pub.image %}
+  <figure class="pub_fig"><img src="{{ pub.image | relative_url }}" alt="" loading="lazy"></figure>
+  {%- endif %}
+  </li>
 {%- endfor %}
 </ol>
 
@@ -67,13 +86,22 @@ nav:
 
 <ol class="pubs">
 {%- for pub in site.data.publications.journal_dom %}
-  <li><div>
+  <li{% if pub.figure or pub.image %} class="has-img"{% endif %} data-tags="{{ pub.tags | join: ' ' }}"><div>
     <div class="pub_title">{{ pub.title }}</div>
     <div class="pub_meta">{% include pub-authors.html list=pub.authors %} · <span class="venue">{{ pub.venue }}</span> {{ pub.detail }}</div>
-    {%- if pub.doi %}
-    <a class="pub_link" href="https://doi.org/{{ pub.doi }}">on-line link <i class="fas fa-up-right-from-square"></i></a>
-    {%- endif %}
-  </div></li>
+    <div class="pub_foot">
+      {%- if pub.doi %}
+      <a class="pub_link" href="https://doi.org/{{ pub.doi }}">on-line link <i class="fas fa-up-right-from-square"></i></a>
+      {%- endif %}
+      {% include research-tags.html tags=pub.tags filter=true %}
+    </div>
+  </div>
+  {%- if pub.figure %}
+  <figure class="pub_fig">{% include pubs/{{ pub.figure }}.svg %}</figure>
+  {%- elsif pub.image %}
+  <figure class="pub_fig"><img src="{{ pub.image | relative_url }}" alt="" loading="lazy"></figure>
+  {%- endif %}
+  </li>
 {%- endfor %}
 </ol>
 
@@ -100,3 +128,39 @@ nav:
   <li><div class="pub_conf"><span class="ptitle">{{ pub.title }}</span> · {% include pub-authors.html list=pub.authors %} · <span class="venue">{{ pub.venue }}</span>, {{ pub.detail }}</div></li>
 {%- endfor %}
 </ol>
+
+<script>
+// Research-area filter: ?tag=io 로 들어오면 해당 분야 논문만 표시
+(function () {
+  var buttons = document.querySelectorAll(".rtag[data-tag]");
+  var items = document.querySelectorAll("ol.pubs > li");
+
+  function apply(tag) {
+    items.forEach(function (li) {
+      var tags = (li.dataset.tags || "").split(" ");
+      li.hidden = !!tag && tags.indexOf(tag) < 0;
+    });
+    document.querySelectorAll("ol.pubs").forEach(function (ol) {
+      var any = ol.querySelector("li:not([hidden])");
+      var sec = ol.closest("section");
+      if (sec) sec.hidden = !any;
+    });
+    document.querySelectorAll(".rfilter .rtag").forEach(function (b) {
+      b.classList.toggle("is-active", b.dataset.tag === tag);
+    });
+    var url = new URL(location.href);
+    if (tag) url.searchParams.set("tag", tag); else url.searchParams.delete("tag");
+    history.replaceState(null, "", url);
+  }
+
+  buttons.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var active = b.closest(".rfilter") === null && b.classList.contains("is-active");
+      apply(active ? "" : b.dataset.tag);
+      if (b.closest(".rfilter") === null) document.querySelector(".rfilter").scrollIntoView({ block: "center" });
+    });
+  });
+
+  apply(new URLSearchParams(location.search).get("tag") || "");
+})();
+</script>

@@ -10,11 +10,10 @@ $ink: $indigo-900;
 // ── in-page jump tabs (from Option A) ────────────────────────────────
 .jump-nav {
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
   flex-wrap: wrap;
   gap: 10px;
-  margin: 8px auto 0;
-  max-width: 880px;
+  margin: 8px 0 0;
 }
 
 a.jump {
@@ -60,8 +59,11 @@ a.jump {
   margin: 0 auto;
   padding: 0;
   counter-reset: p;
-  max-width: 880px;
   text-align: left;
+
+  > li[hidden] {
+    display: none;
+  }
 
   > li {
     counter-increment: p;
@@ -73,6 +75,10 @@ a.jump {
 
     &:last-child {
       border-bottom: 0;
+    }
+
+    &.has-img {
+      grid-template-columns: 28px minmax(0, 1fr) 260px;
     }
 
     &::before {
@@ -88,6 +94,40 @@ a.jump {
   .me {
     color: $black;
     font-weight: $bold;
+  }
+}
+
+// optional figure on the right of a journal entry (pub.image)
+.pub_fig {
+  margin: 0 0 0 14px;
+  align-self: start;
+  aspect-ratio: 8 / 5;
+  overflow: hidden;
+  border-radius: 10px;
+  border: 1px solid $gray-200;
+  background: $white;
+
+  img,
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .lbl {
+    font-family: $sans;
+  }
+}
+
+@media (max-width: 640px) {
+  .pubs > li.has-img {
+    grid-template-columns: 28px minmax(0, 1fr);
+  }
+
+  .pub_fig {
+    grid-column: 2;
+    margin-left: 0;
   }
 }
 
@@ -110,11 +150,22 @@ a.jump {
   }
 }
 
+.pub_foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin-top: 8px;
+}
+
+.pub_tags {
+  margin-top: 6px;
+}
+
 .pub_link {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  margin-top: 7px;
   font-size: 0.84rem;
   font-weight: $semi-bold;
   color: $accent;

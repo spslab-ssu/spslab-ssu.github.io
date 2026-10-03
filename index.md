@@ -17,11 +17,6 @@ nav:
       제조, 물류, 에너지, 서비스 등 다양한 산업 시스템에서 발생하는 의사결정 문제를
       최적화 방법론으로 해결하고 가치를 창출하기 위한 연구를 수행합니다.
     </p>
-    <div class="hero_actions">
-      <a class="btn btn--solid" href="{{ '/research/' | relative_url }}"><i class="fas fa-lightbulb"></i> 연구 분야 보기</a>
-      <a class="btn btn--ghost" href="{{ '/pubs/' | relative_url }}"><i class="fas fa-book-open"></i> Publications</a>
-      <a class="btn btn--ghost" href="{{ '/members/' | relative_url }}"><i class="fas fa-users"></i> Members</a>
-    </div>
   </div>
 </div>
 
@@ -31,27 +26,27 @@ nav:
 ## 연구 분야
 
 <div class="highlight-grid">
-  <a class="highlight-card" href="{{ '/research/' | relative_url }}">
+  <a class="highlight-card" href="{{ '/research/' | relative_url }}#integer-optimization">
     <div class="hc_icon"><i class="fas fa-project-diagram"></i></div>
     <div class="hc_sub">Methodology</div>
     <div class="hc_title">정수 최적화 이론 및 알고리즘</div>
   </a>
-  <a class="highlight-card" href="{{ '/research/' | relative_url }}">
+  <a class="highlight-card" href="{{ '/research/' | relative_url }}#sequential-decision">
     <div class="hc_icon"><i class="fas fa-dice"></i></div>
     <div class="hc_sub">Methodology</div>
     <div class="hc_title">불확실성 하에서의 순차적 의사결정</div>
   </a>
-  <a class="highlight-card" href="{{ '/research/' | relative_url }}">
+  <a class="highlight-card" href="{{ '/research/' | relative_url }}#smart-production">
     <div class="hc_icon"><i class="fas fa-industry"></i></div>
     <div class="hc_sub">Application</div>
     <div class="hc_title">스마트 생산 시스템 운영</div>
   </a>
-  <a class="highlight-card" href="{{ '/research/' | relative_url }}">
+  <a class="highlight-card" href="{{ '/research/' | relative_url }}#energy-systems">
     <div class="hc_icon"><i class="fas fa-bolt"></i></div>
     <div class="hc_sub">Application</div>
     <div class="hc_title">에너지 시스템 최적화</div>
   </a>
-  <a class="highlight-card" href="{{ '/research/' | relative_url }}">
+  <a class="highlight-card" href="{{ '/research/' | relative_url }}#supply-chain">
     <div class="hc_icon"><i class="fas fa-truck"></i></div>
     <div class="hc_sub">Application</div>
     <div class="hc_title">공급망 관리</div>
@@ -63,16 +58,13 @@ nav:
 <div class="eyebrow">Latest</div>
 ## 최근 소식
 
-<div class="news-list">
-{% for post in site.posts limit:3 %}
-  <div class="news-item">
-    <span class="news-date">{{ post.date | date: "%Y.%m" }}</span>
-    <a class="news-title" href="{{ post.url | relative_url }}">{{ post.title }}</a>
-  </div>
-{% endfor %}
+<div class="nw-page nw-home">
+{%- for post in site.posts limit:3 %}
+{% include news-item.html post=post %}
+{%- endfor %}
 </div>
 
-<p class="center" style="margin-top:24px;">
+<p style="margin-top:24px;">
 {% include link.html type="link" icon="fas fa-arrow-right" text="모든 소식 보기" link="/news/" flip=true %}
 </p>
 

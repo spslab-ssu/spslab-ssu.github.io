@@ -1,0 +1,75 @@
+<svg role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300">
+  <!-- Sequential decision-making under uncertainty: decisions (navy, check) alternate with
+       chance nodes (orange, wave) over time; outcome distributions on the right; dice and magnifier -->
+  <defs>
+    <pattern id="sequ-g" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" fill="none" stroke="#e4e9f2" stroke-width="1"/></pattern>
+    <marker id="sequ-an" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="#123262"/></marker>
+    <marker id="sequ-ag" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="#9aa8c2"/></marker>
+    <marker id="sequ-ao" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="#e07b2c"/></marker>
+    <g id="sequ-d1"><circle r="13" fill="#123262"/><path d="M-6 0.5l4 4l8-8.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="sequ-d0"><circle r="12" fill="#fff" stroke="#5f7bb0" stroke-width="2.2"/><path d="M-5.5 0.5l3.6 3.6l7.4-7.8" fill="none" stroke="#5f7bb0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="sequ-c"><circle r="11" fill="#e07b2c"/><path d="M-6 0c1.5-4 4.5-4 6 0s4.5 4 6 0" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></g>
+    <g id="sequ-pip"><circle r="2.6" fill="#123262"/></g>
+  </defs>
+  <rect width="480" height="300" fill="#f8fafd"/>
+  <rect width="480" height="300" fill="url(#sequ-g)"/>
+  <!-- stage bands -->
+  <g fill="#e6ecf6" opacity="0.55"><rect x="16" y="22" width="40" height="196" rx="10"/><rect x="136" y="22" width="40" height="196" rx="10"/><rect x="256" y="22" width="40" height="196" rx="10"/></g>
+
+  <path d="M52.0 130.0L80.0 130.0" stroke="#123262" stroke-width="2.4" stroke-linecap="round" marker-end="url(#sequ-an)"/>
+  <path d="M106.9 121.3L141.9 93.2" stroke="#e07b2c" stroke-width="2.2" stroke-dasharray="4 4" stroke-linecap="round" marker-end="url(#sequ-ao)"/>
+  <path d="M106.9 138.7L142.7 167.4" stroke="#9aa8c2" stroke-width="1.8" stroke-dasharray="4 4" stroke-linecap="round" marker-end="url(#sequ-ag)"/>
+  <path d="M172.0 82.0L200.0 82.0" stroke="#123262" stroke-width="2.4" stroke-linecap="round" marker-end="url(#sequ-an)"/>
+  <path d="M171.0 178.0L200.0 178.0" stroke="#9aa8c2" stroke-width="1.8" stroke-linecap="round" marker-end="url(#sequ-ag)"/>
+  <path d="M228.0 74.8L261.4 54.7" stroke="#9aa8c2" stroke-width="1.8" stroke-dasharray="4 4" stroke-linecap="round" marker-end="url(#sequ-ag)"/>
+  <path d="M227.6 89.8L261.0 112.0" stroke="#e07b2c" stroke-width="2.2" stroke-dasharray="4 4" stroke-linecap="round" marker-end="url(#sequ-ao)"/>
+  <path d="M226.2 168.4L262.8 134.3" stroke="#9aa8c2" stroke-width="1.8" stroke-dasharray="4 4" stroke-linecap="round" marker-end="url(#sequ-ag)"/>
+  <path d="M229.3 182.4L259.9 192.6" stroke="#9aa8c2" stroke-width="1.8" stroke-dasharray="4 4" stroke-linecap="round" marker-end="url(#sequ-ag)"/>
+  <path d="M290.6 49.3L327.1 56.9" stroke="#9aa8c2" stroke-width="1.6" stroke-dasharray="3 4" stroke-linecap="round" marker-end="url(#sequ-ag)"/>
+  <path d="M292.0 122.0L327.0 122.0" stroke="#123262" stroke-width="2.2" stroke-linecap="round" marker-end="url(#sequ-an)"/>
+  <path d="M290.6 194.7L327.1 187.1" stroke="#9aa8c2" stroke-width="1.6" stroke-dasharray="3 4" stroke-linecap="round" marker-end="url(#sequ-ag)"/>
+  <use href="#sequ-d1" x="36" y="130"/>
+  <use href="#sequ-c" x="96" y="130"/>
+  <use href="#sequ-d1" x="156" y="82"/>
+  <use href="#sequ-d0" x="156" y="178"/>
+  <use href="#sequ-c" x="216" y="82"/>
+  <use href="#sequ-c" x="216" y="178"/>
+  <use href="#sequ-d0" x="276" y="46"/>
+  <use href="#sequ-d1" x="276" y="122"/>
+  <use href="#sequ-d0" x="276" y="198"/>
+  <!-- time axis -->
+  <path d="M20 234H318" stroke="#c2ccdd" stroke-width="2" stroke-linecap="round" marker-end="url(#sequ-ag)"/>
+  <g fill="#123262"><circle cx="36" cy="234" r="4"/><circle cx="156" cy="234" r="4"/><circle cx="276" cy="234" r="4"/></g>
+  <g fill="#e07b2c"><circle cx="96" cy="234" r="4"/><circle cx="216" cy="234" r="4"/></g>
+  <!-- outcome card -->
+  <rect x="334" y="22" width="126" height="196" rx="12" fill="#fff" stroke="#dfe5ef"/>
+  <g fill="#a9badb">
+    <rect x="348" y="92" width="10" height="10" rx="2"/><rect x="362" y="78" width="10" height="24" rx="2"/>
+    <rect x="376" y="62" width="10" height="40" rx="2" fill="#5f7bb0"/><rect x="390" y="50" width="10" height="52" rx="2" fill="#123262"/>
+    <rect x="404" y="68" width="10" height="34" rx="2" fill="#5f7bb0"/><rect x="418" y="84" width="10" height="18" rx="2"/><rect x="432" y="96" width="10" height="6" rx="2"/>
+  </g>
+  <path d="M344 103H448" stroke="#c2ccdd" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M344 196C372 196 376 146 390 146C404 146 410 196 438 196Z" fill="#e6ecf6" stroke="#5f7bb0" stroke-width="2"/>
+  <path d="M352 196C384 196 388 132 408 132C426 132 428 196 450 196" fill="none" stroke="#e07b2c" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M408 136V196" stroke="#e8913f" stroke-width="1.6" stroke-dasharray="3 3"/>
+  <path d="M344 197H448" stroke="#c2ccdd" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- dice -->
+  <g transform="translate(150 266) rotate(-10)"><rect x="-19" y="-19" width="38" height="38" rx="8" fill="#fff" stroke="#123262" stroke-width="2.4"/>
+    <use href="#sequ-pip" x="-9" y="-9"/><use href="#sequ-pip" x="0" y="0"/><use href="#sequ-pip" x="9" y="9"/></g>
+  <g transform="translate(196 270) rotate(12)"><rect x="-19" y="-19" width="38" height="38" rx="8" fill="#123262"/>
+    <circle cx="-8" cy="-8" r="2.8" fill="#fff"/><circle cx="8" cy="-8" r="2.8" fill="#fff"/><circle cx="-8" cy="8" r="2.8" fill="#fff"/><circle cx="8" cy="8" r="2.8" fill="#fff"/></g>
+  <!-- magnifier -->
+  <g transform="translate(394 254)">
+    <path d="M14 14L30 30" stroke="#123262" stroke-width="6" stroke-linecap="round"/>
+    <circle r="20" fill="#fff" stroke="#123262" stroke-width="3.6"/>
+    <path d="M-12 6C-6 6 -5 -9 0 -9S6 6 12 6" fill="none" stroke="#e07b2c" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M-13 9H13" stroke="#a9badb" stroke-width="1.8" stroke-linecap="round"/>
+  </g>
+  <g class="lbl" font-family="IBM Plex Sans KR, Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="600" letter-spacing="0.3" fill="#4a5a7a">
+    <text x="36" y="164" text-anchor="middle">Decision</text>
+    <text x="216" y="210" text-anchor="middle" fill="#e07b2c">Uncertainty</text>
+    <text x="308" y="110" text-anchor="middle">Policy</text>
+    <text x="397" y="40" text-anchor="middle">Scenarios</text>
+    <text x="22" y="256">Stages</text>
+  </g>
+</svg>

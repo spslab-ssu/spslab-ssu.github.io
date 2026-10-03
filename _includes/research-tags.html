@@ -1,0 +1,20 @@
+{%- comment -%}
+  연구 분야 태그 칩. include.tags = ["io","sps"] 같은 키 목록.
+  include.filter=true 이면 Pubs 페이지 필터 버튼으로, 아니면 Research 섹션 링크로 렌더링.
+{%- endcomment -%}
+{%- if include.tags and include.tags.size > 0 -%}
+<span class="rtags">
+  {%- for key in include.tags -%}
+    {%- assign t = site.data.research_tags[key] -%}
+    {%- if t -%}
+      {%- if include.filter -%}
+        <button type="button" class="rtag rtag--{{ t.kind }}" data-tag="{{ key }}">{{ t.label }}</button>
+      {%- elsif t.anchor -%}
+        <a class="rtag rtag--{{ t.kind }}" href="{{ '/research/' | relative_url }}#{{ t.anchor }}">{{ t.label }}</a>
+      {%- else -%}
+        <span class="rtag rtag--{{ t.kind }}">{{ t.label }}</span>
+      {%- endif -%}
+    {%- endif -%}
+  {%- endfor -%}
+</span>
+{%- endif -%}

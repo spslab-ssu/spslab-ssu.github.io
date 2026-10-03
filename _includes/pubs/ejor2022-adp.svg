@@ -1,0 +1,115 @@
+<svg role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300">
+  <!-- LSP with sequence-dependent setups: asymmetric item-by-item setup-time matrix, production timeline ordered along low-setup transitions, ADP stage-wise decision strip -->
+  <defs>
+    <pattern id="ejor2022ad-g" width="16" height="16" patternUnits="userSpaceOnUse">
+      <path d="M16 0H0V16" fill="none" stroke="#e4e9f2" stroke-width="1"/>
+    </pattern>
+    <pattern id="ejor2022ad-hat" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="5" height="5" fill="#fff4ea"/>
+      <path d="M0 0V5" stroke="#e8913f" stroke-width="2"/>
+    </pattern>
+    <marker id="ejor2022ad-ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0L8 4L0 8z" fill="#9aa8c2"/>
+    </marker>
+    <pattern id="ejor2022ad-hg" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="5" height="5" fill="#f1f4f9"/>
+      <path d="M0 0V5" stroke="#c2ccdd" stroke-width="2"/>
+    </pattern>
+  </defs>
+  <rect width="480" height="300" fill="#f8fafd"/>
+  <rect width="480" height="300" fill="url(#ejor2022ad-g)"/>
+
+  <rect x="16" y="58" width="184" height="170" rx="10" fill="#fff" stroke="#dfe5ef" stroke-width="1.6"/>
+  <g>
+    <rect x="34" y="80" width="10" height="10" rx="2" fill="#123262"/>
+    <rect x="58" y="56" width="10" height="10" rx="2" fill="#123262"/>
+    <rect x="50" y="72" width="26" height="26" rx="3" fill="#fff" stroke="#dfe5ef" stroke-width="1.4"/>
+    <rect x="79" y="72" width="26" height="26" rx="3" fill="#324e78"/>
+    <rect x="108" y="72" width="26" height="26" rx="3" fill="#c6d0e0"/>
+    <rect x="137" y="72" width="26" height="26" rx="3" fill="#526a8e"/>
+    <rect x="166" y="72" width="26" height="26" rx="3" fill="#7186a5"/>
+    <rect x="34" y="109" width="10" height="10" rx="2" fill="#5f7bb0"/>
+    <rect x="87" y="56" width="10" height="10" rx="2" fill="#5f7bb0"/>
+    <rect x="50" y="101" width="26" height="26" rx="3" fill="#677c9d"/>
+    <rect x="79" y="101" width="26" height="26" rx="3" fill="#fff" stroke="#dfe5ef" stroke-width="1.4"/>
+    <rect x="108" y="101" width="26" height="26" rx="3" fill="#274571"/>
+    <rect x="137" y="101" width="26" height="26" rx="3" fill="#9cabc2"/>
+    <rect x="166" y="101" width="26" height="26" rx="3" fill="#cdd6e4"/>
+    <rect x="34" y="138" width="10" height="10" rx="2" fill="#a9badb"/>
+    <rect x="116" y="56" width="10" height="10" rx="2" fill="#a9badb"/>
+    <rect x="50" y="130" width="26" height="26" rx="3" fill="#476087"/>
+    <rect x="79" y="130" width="26" height="26" rx="3" fill="#c0cbdb"/>
+    <rect x="108" y="130" width="26" height="26" rx="3" fill="#fff" stroke="#dfe5ef" stroke-width="1.4"/>
+    <rect x="137" y="130" width="26" height="26" rx="3" fill="#1d3b69"/>
+    <rect x="166" y="130" width="26" height="26" rx="3" fill="#7c8fac"/>
+    <rect x="34" y="167" width="10" height="10" rx="2" fill="#3bb3a3"/>
+    <rect x="145" y="56" width="10" height="10" rx="2" fill="#3bb3a3"/>
+    <rect x="50" y="159" width="26" height="26" rx="3" fill="#91a2bb"/>
+    <rect x="79" y="159" width="26" height="26" rx="3" fill="#526a8e"/>
+    <rect x="108" y="159" width="26" height="26" rx="3" fill="#677c9d"/>
+    <rect x="137" y="159" width="26" height="26" rx="3" fill="#fff" stroke="#dfe5ef" stroke-width="1.4"/>
+    <rect x="166" y="159" width="26" height="26" rx="3" fill="#3c5780"/>
+    <rect x="34" y="196" width="10" height="10" rx="2" fill="#9aa8c2"/>
+    <rect x="174" y="56" width="10" height="10" rx="2" fill="#9aa8c2"/>
+    <rect x="50" y="188" width="26" height="26" rx="3" fill="#274571"/>
+    <rect x="79" y="188" width="26" height="26" rx="3" fill="#8798b3"/>
+    <rect x="108" y="188" width="26" height="26" rx="3" fill="#5c7396"/>
+    <rect x="137" y="188" width="26" height="26" rx="3" fill="#bcc7d8"/>
+    <rect x="166" y="188" width="26" height="26" rx="3" fill="#fff" stroke="#dfe5ef" stroke-width="1.4"/>
+  </g>
+  <g fill="none" stroke="#e07b2c" stroke-width="2.4">
+    <rect x="107" y="71" width="28" height="28" rx="4"/>
+    <rect x="78" y="129" width="28" height="28" rx="4"/>
+    <rect x="165" y="100" width="28" height="28" rx="4"/>
+    <rect x="136" y="187" width="28" height="28" rx="4"/>
+  </g>
+  <rect x="212" y="58" width="252" height="170" rx="10" fill="#fff" stroke="#dfe5ef" stroke-width="1.6"/>
+  <line x1="228" y1="206" x2="452" y2="206" stroke="#c2ccdd" stroke-width="1.6"/>
+  <path d="M228 200V212" stroke="#c2ccdd" stroke-width="1.6"/>
+  <g opacity="0.75">
+    <rect x="228" y="100" width="20" height="30" rx="4" fill="#123262"/>
+    <rect x="250" y="100" width="26" height="30" rx="3" fill="url(#ejor2022ad-hg)" stroke="#c2ccdd" stroke-width="1.6"/>
+    <rect x="278" y="100" width="20" height="30" rx="4" fill="#5f7bb0"/>
+    <rect x="300" y="100" width="28" height="30" rx="3" fill="url(#ejor2022ad-hg)" stroke="#c2ccdd" stroke-width="1.6"/>
+    <rect x="330" y="100" width="20" height="30" rx="4" fill="#a9badb"/>
+    <rect x="352" y="100" width="29" height="30" rx="3" fill="url(#ejor2022ad-hg)" stroke="#c2ccdd" stroke-width="1.6"/>
+    <rect x="383" y="100" width="20" height="30" rx="4" fill="#3bb3a3"/>
+    <rect x="405" y="100" width="25" height="30" rx="3" fill="url(#ejor2022ad-hg)" stroke="#c2ccdd" stroke-width="1.6"/>
+    <rect x="432" y="100" width="20" height="30" rx="4" fill="#9aa8c2"/>
+  </g>
+  <g opacity="1">
+    <rect x="228" y="150" width="20" height="30" rx="4" fill="#123262"/>
+    <rect x="250" y="150" width="10" height="30" rx="3" fill="url(#ejor2022ad-hat)" stroke="#e07b2c" stroke-width="1.6"/>
+    <rect x="262" y="150" width="20" height="30" rx="4" fill="#a9badb"/>
+    <rect x="284" y="150" width="10" height="30" rx="3" fill="url(#ejor2022ad-hat)" stroke="#e07b2c" stroke-width="1.6"/>
+    <rect x="296" y="150" width="20" height="30" rx="4" fill="#5f7bb0"/>
+    <rect x="318" y="150" width="9" height="30" rx="3" fill="url(#ejor2022ad-hat)" stroke="#e07b2c" stroke-width="1.6"/>
+    <rect x="329" y="150" width="20" height="30" rx="4" fill="#9aa8c2"/>
+    <rect x="351" y="150" width="11" height="30" rx="3" fill="url(#ejor2022ad-hat)" stroke="#e07b2c" stroke-width="1.6"/>
+    <rect x="364" y="150" width="20" height="30" rx="4" fill="#3bb3a3"/>
+  </g>
+  <path d="M384 144V212M452 94V212" stroke="#9aa8c2" stroke-width="1.4" stroke-dasharray="3 3"/>
+  <path d="M388 194H448" stroke="#e07b2c" stroke-width="2"/>
+  <rect x="160" y="240" width="304" height="46" rx="10" fill="#fff" stroke="#dfe5ef" stroke-width="1.6"/>
+  <g fill="none" stroke="#9aa8c2" stroke-width="1.6" marker-end="url(#ejor2022ad-ah)">
+    <line x1="202" y1="263" x2="227" y2="263"/>
+    <line x1="253" y1="263" x2="278" y2="263"/>
+    <line x1="304" y1="263" x2="329" y2="263"/>
+    <line x1="355" y1="263" x2="380" y2="263"/>
+    <line x1="406" y1="263" x2="428" y2="263"/>
+  </g>
+  <g stroke="#c2ccdd" stroke-width="1.4">
+    <line x1="200" y1="258" x2="215.5" y2="249"/><line x1="200" y1="268" x2="215.5" y2="277"/>
+    <line x1="251" y1="258" x2="266.5" y2="249"/><line x1="251" y1="268" x2="266.5" y2="277"/>
+    <line x1="302" y1="258" x2="317.5" y2="249"/><line x1="302" y1="268" x2="317.5" y2="277"/>
+    <line x1="353" y1="258" x2="368.5" y2="249"/><line x1="353" y1="268" x2="368.5" y2="277"/>
+    <line x1="404" y1="258" x2="418" y2="249"/><line x1="404" y1="268" x2="418" y2="277"/>
+  </g>
+  <g fill="#c2ccdd"><circle cx="215.5" cy="249" r="3"/><circle cx="215.5" cy="277" r="3"/><circle cx="266.5" cy="249" r="3"/><circle cx="266.5" cy="277" r="3"/><circle cx="317.5" cy="249" r="3"/><circle cx="317.5" cy="277" r="3"/><circle cx="368.5" cy="249" r="3"/><circle cx="368.5" cy="277" r="3"/><circle cx="418" cy="249" r="3"/><circle cx="418" cy="277" r="3"/></g>
+  <g><circle cx="190" cy="263" r="9" fill="#123262" stroke="#123262" stroke-width="2"/><circle cx="241" cy="263" r="9" fill="#123262" stroke="#123262" stroke-width="2"/><circle cx="292" cy="263" r="9" fill="#123262" stroke="#123262" stroke-width="2"/><circle cx="343" cy="263" r="9" fill="#123262" stroke="#123262" stroke-width="2"/><circle cx="394" cy="263" r="9" fill="#123262" stroke="#123262" stroke-width="2"/><circle cx="442" cy="263" r="9" fill="#fff" stroke="#123262" stroke-width="2"/></g>
+  <g class="lbl" font-family="IBM Plex Sans KR, Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="18">
+    <text x="24" y="40" fill="#4a5a7a">Sequence-dependent setup</text>
+    <text x="228" y="84" fill="#e07b2c">Integer programming</text>
+    <text x="20" y="270" fill="#e07b2c">Approximate DP</text>
+  </g>
+</svg>

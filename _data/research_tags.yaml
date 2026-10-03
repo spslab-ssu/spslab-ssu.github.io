@@ -1,0 +1,25 @@
+# 논문(_data/publications.yaml)·과제(_data/projects.yaml)의 `tags:` 에 쓰는 연구 분야 태그.
+# kind: method(방법론) | app(응용) | etc   ·  anchor: Research 페이지의 해당 섹션 id
+io:
+  label: Integer Optimization
+  kind: method
+  anchor: integer-optimization
+du:
+  label: Decision under Uncertainty
+  kind: method
+  anchor: sequential-decision
+sps:
+  label: Smart Production
+  kind: app
+  anchor: smart-production
+energy:
+  label: Energy Systems
+  kind: app
+  anchor: energy-systems
+scm:
+  label: Supply Chain
+  kind: app
+  anchor: supply-chain
+etc:
+  label: Etc.
+  kind: etc

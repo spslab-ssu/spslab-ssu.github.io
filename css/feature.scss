@@ -34,7 +34,7 @@
     flex-grow: 1;
 
     h3 + p {
-      text-align: center;
+      text-align: left;
     }
 
     .link[data-style="button"] {
@@ -48,7 +48,7 @@
     // color: $dark-accent;
     font-family: $sans;
     font-weight: $medium;
-    text-align: center;
+    text-align: left;
   }
 
   &[data-flip="true"] {

@@ -1,0 +1,52 @@
+---
+title: News
+description: Latest news and updates from the SPS Lab.
+nav:
+  order: 5
+  tooltip: News
+---
+
+{%- comment -%}
+_posts/ 의 글이 연도별로 자동 정리됩니다.
+글 본문은 "텍스트 → 사진" 순서로 쓰면 텍스트는 가운데에, 사진은 오른쪽에 표시됩니다.
+가장 최근 연도만 펼쳐져 있고, 지난 연도는 연도 제목을 눌러 펼칠 수 있습니다.
+New Members 태그 글은 제목 없이 본문만 표시됩니다.
+사진이 있는 글만 제목을 눌러 글 페이지로 들어갈 수 있고, 사진이 없는 글(New Members 등)은 목록에만 표시됩니다.
+태그(tag:)와 아이콘은 \_data/news_tags.yaml 에 정의되어 있습니다.
+{%- endcomment -%}
+
+<h1><i class="fas fa-bullhorn section-icon"></i> News</h1>
+
+{% include section.html %}
+
+<div class="nw-page">
+{%- assign years = site.posts | group_by_exp: "p", "p.date | date: '%Y'" %}
+{%- for year in years %}
+
+  <details class="nw-year"{% if forloop.first %} open{% endif %}>
+  <summary class="list-head">
+    <span class="list-head_title">{{ year.name }}</span>
+    <span class="list-head_count">{{ year.items | size }}</span>
+    <i class="fas fa-chevron-down nw-year_chevron"></i>
+  </summary>
+
+  {%- for post in year.items %}
+  {% include news-item.html post=post %}
+  {%- endfor %}
+  </details>
+{%- endfor %}
+</div>
+
+<script>
+// 홈 화면 등에서 /news/#글 로 들어오면 그 글이 속한 연도를 펼침
+(function () {
+  function openTarget() {
+    var el = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    var d = el && el.closest("details");
+    if (d && !d.open) { d.open = true; el.scrollIntoView(); }
+  }
+  openTarget();
+  window.addEventListener("hashchange", openTarget);
+})();
+
+</script>

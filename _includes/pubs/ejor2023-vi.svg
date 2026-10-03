@@ -1,0 +1,46 @@
+<svg role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300">
+  <!-- LSP with sequence-dependent setups, polyhedral study: LP region, integer points, integer hull, valid inequality cutting off a fractional vertex, lifted extended formulation projecting onto the hull; inset single-period setup-sequence cycle -->
+  <defs>
+    <pattern id="ejor2023vi-g" width="16" height="16" patternUnits="userSpaceOnUse">
+      <path d="M16 0H0V16" fill="none" stroke="#e4e9f2" stroke-width="1"/>
+    </pattern>
+    <marker id="ejor2023vi-an" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0L8 4L0 8z" fill="#123262"/>
+    </marker>
+  </defs>
+  <rect width="480" height="300" fill="#f8fafd"/>
+  <rect width="480" height="300" fill="url(#ejor2023vi-g)"/>
+
+  <path d="M40 112V276H280" fill="none" stroke="#c2ccdd" stroke-width="1.6"/>
+  <path d="M40 276L266 276L266 206L214 128L40 128z" fill="#e6ecf6" fill-opacity="0.5" stroke="#a9badb" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M144.3 128L214 128L266 206L266 235.4z" fill="#e8913f" fill-opacity="0.22"/>
+  <path d="M40 276L244 276L244 216L176 156L40 156z" fill="#e6ecf6" stroke="#123262" stroke-width="2" stroke-linejoin="round"/>
+  <g fill="#123262"><circle cx="40" cy="276" r="3.6"/><circle cx="40" cy="246" r="3.6"/><circle cx="40" cy="216" r="3.6"/><circle cx="40" cy="186" r="3.6"/><circle cx="40" cy="156" r="3.6"/><circle cx="74" cy="276" r="3.6"/><circle cx="74" cy="246" r="3.6"/><circle cx="74" cy="216" r="3.6"/><circle cx="74" cy="186" r="3.6"/><circle cx="74" cy="156" r="3.6"/><circle cx="108" cy="276" r="3.6"/><circle cx="108" cy="246" r="3.6"/><circle cx="108" cy="216" r="3.6"/><circle cx="108" cy="186" r="3.6"/><circle cx="108" cy="156" r="3.6"/><circle cx="142" cy="276" r="3.6"/><circle cx="142" cy="246" r="3.6"/><circle cx="142" cy="216" r="3.6"/><circle cx="142" cy="186" r="3.6"/><circle cx="142" cy="156" r="3.6"/><circle cx="176" cy="276" r="3.6"/><circle cx="176" cy="246" r="3.6"/><circle cx="176" cy="216" r="3.6"/><circle cx="176" cy="186" r="3.6"/><circle cx="176" cy="156" r="3.6"/><circle cx="210" cy="276" r="3.6"/><circle cx="210" cy="246" r="3.6"/><circle cx="210" cy="216" r="3.6"/><circle cx="210" cy="186" r="3.6"/><circle cx="244" cy="276" r="3.6"/><circle cx="244" cy="246" r="3.6"/><circle cx="244" cy="216" r="3.6"/></g>
+  <g fill="#c2ccdd"><circle cx="210" cy="156" r="2.8"/><circle cx="244" cy="186" r="2.8"/><circle cx="244" cy="156" r="2.8"/></g>
+  <line x1="130" y1="115.4" x2="276" y2="244.2" stroke="#e07b2c" stroke-width="2.6" stroke-dasharray="7 5"/>
+  <circle cx="214" cy="128" r="6.5" fill="#fff" stroke="#e07b2c" stroke-width="2.4"/>
+  <g stroke="#e8913f" stroke-width="1.4" stroke-dasharray="2 3">
+    <line x1="70" y1="99" x2="40" y2="276"/>
+    <line x1="234.9" y1="81" x2="244" y2="216"/>
+    <line x1="106" y1="63" x2="40" y2="156"/>
+  </g>
+  <path d="M70 99L216.9 99L234.9 81L203.9 63L106 63z" fill="#e8913f" fill-opacity="0.12" stroke="#e8913f" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M70 92L216.9 92L234.9 74L203.9 56L106 56z" fill="#fff4ea" stroke="#e07b2c" stroke-width="1.8" stroke-linejoin="round"/>
+  <rect x="300" y="56" width="160" height="146" rx="10" fill="#fff" stroke="#dfe5ef" stroke-width="1.6"/>
+  <g stroke="#e4e9f2" stroke-width="1.4"><line x1="328" y1="130" x2="372" y2="82"/><line x1="328" y1="130" x2="434" y2="104"/><line x1="328" y1="130" x2="428" y2="172"/><line x1="328" y1="130" x2="370" y2="184"/><line x1="328" y1="130" x2="384" y2="132"/><line x1="372" y1="82" x2="434" y2="104"/><line x1="372" y1="82" x2="428" y2="172"/><line x1="372" y1="82" x2="370" y2="184"/><line x1="372" y1="82" x2="384" y2="132"/><line x1="434" y1="104" x2="428" y2="172"/><line x1="434" y1="104" x2="370" y2="184"/><line x1="434" y1="104" x2="384" y2="132"/><line x1="428" y1="172" x2="370" y2="184"/><line x1="428" y1="172" x2="384" y2="132"/><line x1="370" y1="184" x2="384" y2="132"/></g>
+  <g fill="none" stroke="#123262" stroke-width="2" marker-end="url(#ejor2023vi-an)">
+    <line x1="336.1" y1="121.2" x2="364.6" y2="90.1"/>
+    <line x1="381.4" y1="85.3" x2="423.6" y2="100.3"/>
+    <line x1="433.1" y1="114" x2="429" y2="161"/>
+    <line x1="418.2" y1="174" x2="380.8" y2="181.8"/>
+    <line x1="363.9" y1="176.1" x2="336.6" y2="141.1"/>
+  </g>
+  <rect x="318" y="120" width="20" height="20" rx="4" fill="#123262"/>
+  <g fill="#fff" stroke="#5f7bb0" stroke-width="2"><circle cx="372" cy="82" r="8"/><circle cx="434" cy="104" r="8"/><circle cx="428" cy="172" r="8"/><circle cx="370" cy="184" r="8"/></g>
+  <circle cx="384" cy="132" r="8" fill="#fff" stroke="#c2ccdd" stroke-width="1.6" stroke-dasharray="3 3"/>
+  <g class="lbl" font-family="IBM Plex Sans KR, Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="18">
+    <text x="20" y="36" fill="#e07b2c">Extended formulation</text>
+    <text x="460" y="36" text-anchor="end" fill="#4a5a7a">Lot-sizing &amp; scheduling</text>
+    <text x="300" y="262" fill="#e07b2c">Valid inequality</text>
+  </g>
+</svg>

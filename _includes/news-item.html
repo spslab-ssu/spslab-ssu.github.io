@@ -1,0 +1,46 @@
+{%- comment -%}
+  News 항목 하나 (News 페이지와 홈 화면 공용). include.post = 글.
+  본문에서 텍스트와 사진을 분리해 텍스트는 가운데, 사진은 오른쪽에 표시합니다.
+{%- endcomment -%}
+{%- assign post = include.post -%}
+{%- assign text = post.content | split: '<!--' | first | split: '<div class="image-grid' | first | split: '<img' | first | strip -%}
+{%- assign tail = text | slice: -3, 3 -%}
+{%- if tail == "<p>" -%}{%- assign cut = text | size | minus: 3 -%}{%- assign text = text | slice: 0, cut | strip -%}{%- endif -%}
+{%- assign srcs = "" -%}
+{%- assign parts = post.content | split: 'src="' -%}
+{%- for part in parts offset: 1 -%}
+  {%- assign src = part | split: '"' | first -%}
+  {%- assign srcs = srcs | append: src | append: "|" -%}
+{%- endfor -%}
+{%- assign imgs = srcs | split: "|" -%}
+{%- assign n = imgs | size %}
+<article class="nw{% if n == 0 %} nw--noimg{% endif %}" id="{{ post.slug }}">
+  <ul class="nw_meta">
+    <li class="nw_date"><i class="far fa-calendar"></i> {{ post.date | date: "%Y.%m" }}</li>
+    {%- if post.tag %}
+    <li class="nw_tag"><i class="{{ site.data.news_tags[post.tag] | default: 'fas fa-tag' }}"></i> {{ post.tag }}</li>
+    {%- endif %}
+  </ul>
+  <div class="nw_body">
+    {%- if post.tag == "New Members" %}
+    {%- comment %} New Members 글은 제목 없이 본문만 표시 {% endcomment %}
+    {%- elsif n > 0 %}
+    <a class="nw_title is-link" href="{{ post.url | relative_url }}">{{ post.title }}<i class="fas fa-arrow-right"></i></a>
+    {%- else %}
+    <div class="nw_title">{{ post.title }}</div>
+    {%- endif %}
+    {%- if text != "" %}
+    <div class="nw_text{% if post.tag == "New Members" %} is-first{% endif %}">{{ text }}</div>
+    {%- endif %}
+  </div>
+  {%- if n > 0 %}
+  <div class="nw_fig nw_fig--{% if n > 3 %}3{% else %}{{ n }}{% endif %}">
+    {%- for src in imgs %}
+    <a href="{{ src | relative_url }}" data-gallery="{{ post.slug }}"{% if forloop.index > 3 %} hidden{% endif %}>
+      <img src="{{ src | relative_url }}" alt="" loading="lazy">
+      {%- if forloop.index == 3 and n > 3 %}<span class="nw_more">+{{ n | minus: 3 }}</span>{% endif %}
+    </a>
+    {%- endfor %}
+  </div>
+  {%- endif %}
+</article>

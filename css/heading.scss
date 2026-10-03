@@ -5,23 +5,24 @@
 @import "theme";
 @import "mixins";
 
+// one heading voice across the site: semi-bold, slightly tight tracking, left-aligned
 h1,
 h2,
 h3,
 h4 {
   font-family: $sans;
-  font-weight: $medium;
-  line-height: $spacing + 0.3;
+  font-weight: $semi-bold;
+  letter-spacing: -0.01em;
+  line-height: $spacing + 0.2;
   margin: 40px 0 20px 0;
   @include trim-v-margins;
   padding: 10px 0;
+  text-align: left;
+  color: $black;
 }
 
 h1 {
-  font-size: 1.4rem;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  text-align: center;
+  font-size: 1.9rem;
 
   & + p {
     margin-top: 40px;
@@ -29,17 +30,13 @@ h1 {
 }
 
 h2 {
-  font-size: 1.3rem;
-  letter-spacing: 1px;
-  text-align: center;
+  font-size: 1.5rem;
 }
 
 h3 {
   font-size: 1.2rem;
-  text-align: center;
 }
 
 h4 {
   font-size: 1rem;
-  text-align: left;
 }

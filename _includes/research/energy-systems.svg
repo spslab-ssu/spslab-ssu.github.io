@@ -1,0 +1,117 @@
+<svg role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300">
+  <!-- Energy systems: renewables, grid, ESS and V2G chargers linked to a central energy hub -->
+  <defs>
+    <pattern id="ener-g" width="16" height="16" patternUnits="userSpaceOnUse">
+      <path d="M16 0H0V16" fill="none" stroke="#e4e9f2" stroke-width="1"/>
+    </pattern>
+    <path id="ener-blade" d="M0 0C6 -10 6 -36 1 -50C-4 -38 -5 -12 0 0z" fill="#123262"/>
+    <g id="ener-panel">
+      <path d="M0 30L16 0H80L64 30z" fill="#123262"/>
+      <path d="M8 15H72M21 0L5 30M42 0L26 30M63 0L47 30" stroke="#5f7bb0" stroke-width="1.6"/>
+      <path d="M40 30V44" stroke="#9aa8c2" stroke-width="2.4"/>
+      <rect x="28" y="43" width="24" height="4" rx="2" fill="#c2ccdd"/>
+    </g>
+    <circle id="ener-dot" r="4.5" fill="#fff" stroke="#5f7bb0" stroke-width="2"/>
+  </defs>
+
+  <rect width="480" height="300" fill="#f8fafd"/>
+  <rect width="480" height="300" fill="url(#ener-g)"/>
+
+  <!-- ── power-flow links to hub ── -->
+  <g fill="none" stroke="#9aa8c2" stroke-width="2" stroke-dasharray="4 5" stroke-linecap="round">
+    <path d="M84 150C108 150 118 142 136 142"/>
+    <path d="M168 104C188 104 186 150 200 150"/>
+    <path d="M162 238C192 234 194 192 208 186"/>
+    <path d="M362 74C320 74 300 112 270 124"/>
+    <path d="M330 200C306 200 290 190 272 186"/>
+    <path d="M240 186V226"/>
+  </g>
+
+  <!-- ── wind turbine ── -->
+  <path d="M68 196L72 70H76L80 196z" fill="#5f7bb0"/>
+  <g transform="translate(74 66)">
+    <use href="#ener-blade"/>
+    <use href="#ener-blade" transform="rotate(120)"/>
+    <use href="#ener-blade" transform="rotate(240)"/>
+    <circle r="7" fill="#fff" stroke="#123262" stroke-width="2.6"/>
+  </g>
+  <rect x="52" y="194" width="44" height="5" rx="2.5" fill="#c2ccdd"/>
+
+  <!-- ── transmission pylon ── -->
+  <g fill="none" stroke="#123262" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M134 176L146 58L158 176"/>
+    <path d="M124 82H168M128 104H164"/>
+    <path d="M139 120L154 140L137 160M153 120L138 140L155 160"/>
+    <path d="M143 84L150 102M149 84L142 102"/>
+  </g>
+  <path d="M124 82v7M168 82v7M128 104v7M164 104v7" stroke="#123262" stroke-width="2.2" stroke-linecap="round"/>
+  <rect x="124" y="174" width="44" height="5" rx="2.5" fill="#c2ccdd"/>
+
+  <!-- ── solar panels ── -->
+  <use href="#ener-panel" transform="translate(20 212)"/>
+  <use href="#ener-panel" transform="translate(98 232) scale(0.8)"/>
+
+  <!-- ── central energy hub ── -->
+  <path d="M200 142L240 106L280 142V180A6 6 0 0 1 274 186H206A6 6 0 0 1 200 180z"
+        fill="#fff" stroke="#123262" stroke-width="2.8" stroke-linejoin="round"/>
+  <rect x="214" y="138" width="52" height="38" rx="6" fill="#e6ecf6"/>
+  <path d="M246 132L226 162H240L234 182L256 150H242z" fill="#e07b2c"/>
+
+  <!-- ── battery / ESS ── -->
+  <rect x="362" y="38" width="82" height="72" rx="10" fill="#123262"/>
+  <rect x="372" y="48" width="18" height="52" rx="4" fill="#2f5aa8"/>
+  <rect x="394" y="48" width="18" height="52" rx="4" fill="#2f5aa8"/>
+  <rect x="416" y="48" width="18" height="52" rx="4" fill="#2f5aa8"/>
+  <rect x="375" y="62" width="12" height="35" rx="2" fill="#3bb3a3"/>
+  <rect x="397" y="74" width="12" height="23" rx="2" fill="#3bb3a3"/>
+  <rect x="419" y="56" width="12" height="41" rx="2" fill="#3bb3a3"/>
+  <rect x="356" y="108" width="94" height="5" rx="2.5" fill="#c2ccdd"/>
+
+  <!-- ── charger + EV with V2G ── -->
+  <g transform="translate(330 176)">
+    <rect x="0" y="0" width="30" height="62" rx="6" fill="#123262"/>
+    <rect x="6" y="8" width="18" height="12" rx="2" fill="#2f5aa8"/>
+    <path d="M16 26l-5 10h5l-2 9l7-12h-5l2-7z" fill="#f2b33d"/>
+    <rect x="-4" y="60" width="38" height="5" rx="2.5" fill="#c2ccdd"/>
+    <path d="M30 34C44 34 42 50 56 50" fill="none" stroke="#123262" stroke-width="2.4" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(378 206)">
+    <path d="M0 22V16C0 12 3 10 7 9L18 0H52L66 10C72 11 76 14 76 19V22A6 6 0 0 1 70 28H6A6 6 0 0 1 0 22z" fill="#5f7bb0"/>
+    <path d="M22 4H35V12H14z" fill="#e6ecf6"/>
+    <path d="M39 4H50L60 12H39z" fill="#e6ecf6"/>
+    <circle cx="17" cy="28" r="7" fill="#123262" stroke="#f8fafd" stroke-width="2.4"/>
+    <circle cx="59" cy="28" r="7" fill="#123262" stroke="#f8fafd" stroke-width="2.4"/>
+  </g>
+  <!-- bidirectional V2G arrows -->
+  <g fill="none" stroke="#e07b2c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M372 172H420M414 166l6 6l-6 6"/>
+    <path d="M420 190H372M378 184l-6 6l6 6"/>
+  </g>
+
+  <!-- ── mobile charging robot ── -->
+  <g transform="translate(212 226)">
+    <rect x="0" y="0" width="56" height="34" rx="8" fill="#123262"/>
+    <rect x="8" y="8" width="34" height="14" rx="3" fill="#fff"/>
+    <rect x="42" y="12" width="3" height="6" rx="1" fill="#fff"/>
+    <rect x="10" y="10" width="20" height="10" rx="2" fill="#3bb3a3"/>
+    <circle cx="13" cy="36" r="6" fill="#5f7bb0" stroke="#f8fafd" stroke-width="2.4"/>
+    <circle cx="43" cy="36" r="6" fill="#5f7bb0" stroke="#f8fafd" stroke-width="2.4"/>
+    <path d="M56 14C68 14 70 4 80 4" fill="none" stroke="#123262" stroke-width="2.4" stroke-linecap="round"/>
+    <rect x="78" y="0" width="10" height="8" rx="2" fill="#123262"/>
+  </g>
+
+  <!-- link nodes -->
+  <use href="#ener-dot" x="200" y="150"/>
+  <use href="#ener-dot" x="208" y="186"/>
+  <use href="#ener-dot" x="270" y="124"/>
+  <use href="#ener-dot" x="272" y="186"/>
+  <use href="#ener-dot" x="240" y="200"/>
+  <!-- keyword labels -->
+  <g class="lbl" font-family="IBM Plex Sans KR, Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="600" letter-spacing="0.3" fill="#4a5a7a" text-anchor="middle">
+    <text x="60" y="286">Renewables</text>
+    <text x="146" y="44">Grid</text>
+    <text x="403" y="130">ESS</text>
+    <text x="396" y="156" fill="#e07b2c">V2G</text>
+    <text x="240" y="286">Mobile charging robot</text>
+  </g>
+</svg>

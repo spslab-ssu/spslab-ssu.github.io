@@ -1,5 +1,6 @@
 ---
 title: "여기에 뉴스 제목을 적으세요"
+tag: Conference   # Conference / Award / New Members / Event / Notice 중 하나
 ---
 
 여기에 본문을 적습니다. 일반 문장으로 자유롭게 작성하면 됩니다.

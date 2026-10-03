@@ -14,7 +14,8 @@ $radius: 10px;
 
 // ── small helpers ────────────────────────────────────────────────────
 .eyebrow {
-  display: inline-block;
+  display: block;
+  text-align: left;
   font-family: $sans;
   font-weight: $semi-bold;
   font-size: 0.78rem;
@@ -68,6 +69,8 @@ $radius: 10px;
   }
 
   .hero_title {
+    text-align: center;
+    color: $white;
     font-family: $sans;
     font-weight: $bold;
     font-size: 2.6rem;
@@ -209,8 +212,8 @@ $radius: 10px;
 
 // ── NEWS LIST ────────────────────────────────────────────────────────
 .news-list {
-  max-width: 760px;
-  margin: 0 auto;
+  max-width: none;
+  margin: 0;
   text-align: left;
 
   .news-item {

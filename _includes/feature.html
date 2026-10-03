@@ -3,11 +3,16 @@
     {% if include.link %}href="{{ include.link | relative_url }}"{% endif %}
     class="feature_image"
   >
+    {%- if include.svg -%}
+      {%- comment -%} inline SVG so its labels use the site font {%- endcomment -%}
+      {% include {{ include.svg }} %}
+    {%- else -%}
     <img
       src="{{ include.image | relative_url }}"
       loading="lazy"
       alt=""
     />
+    {%- endif -%}
   </a>
   <div class="feature_text">
     {%- if include.title -%}

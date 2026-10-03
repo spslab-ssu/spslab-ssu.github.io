@@ -1,0 +1,127 @@
+<svg role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300">
+  <!-- Parallel-line FPD lot-sizing & scheduling, branch-and-price:
+       left = three parallel OLED display lines (evaporation head + RGB glass substrates on conveyors); the priced line pattern (orange)
+       feeds the column pool (right) as a new pattern column; tiny B&P tree in the corner -->
+  <defs>
+    <pattern id="omega2025b-g" width="16" height="16" patternUnits="userSpaceOnUse">
+      <path d="M16 0H0V16" fill="none" stroke="#e4e9f2" stroke-width="1"/>
+    </pattern>
+    <marker id="omega2025b-ao" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0L8 4L0 8z" fill="#e07b2c"/>
+    </marker>
+    <rect id="omega2025b-c" width="18" height="16" rx="3"/>
+    <rect id="omega2025b-tn" x="-10" y="-6.5" width="20" height="13" rx="4"/>
+    <linearGradient id="omega2025b-gl" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f7fc"/><stop offset="1" stop-color="#d3deef"/>
+    </linearGradient>
+    <linearGradient id="omega2025b-ch" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e6ecf6"/>
+    </linearGradient>
+    <pattern id="omega2025b-rgb" width="9" height="10" patternUnits="userSpaceOnUse">
+      <rect x="0.5" y="1" width="2.2" height="8" fill="#e5484d"/>
+      <rect x="3.4" y="1" width="2.2" height="8" fill="#2fb36d"/>
+      <rect x="6.3" y="1" width="2.2" height="8" fill="#3d7be0"/>
+    </pattern>
+    <!-- glass substrate with RGB stripe pixels -->
+    <g id="omega2025b-pn">
+      <rect width="22" height="18" rx="2" fill="url(#omega2025b-gl)" stroke="#5f7bb0" stroke-width="1.2"/>
+      <rect x="2.5" y="3" width="17" height="12" fill="url(#omega2025b-rgb)"/>
+    </g>
+    <!-- evaporation chamber (line head) -->
+    <g id="omega2025b-ec">
+      <rect width="30" height="38" rx="5" fill="url(#omega2025b-ch)" stroke="#123262" stroke-width="2"/>
+      <rect x="5" y="6" width="20" height="5" rx="1" fill="url(#omega2025b-rgb)"/>
+      <path d="M5 15h20" stroke="#123262" stroke-width="2" stroke-dasharray="4 2"/>
+      <path d="M11 29H19L18 33H12z" fill="#e8913f" stroke="#123262" stroke-width="1.4" stroke-linejoin="round"/>
+    </g>
+    <rect id="omega2025b-sx" width="8" height="18" rx="2" fill="#fff" stroke="#9aa8c2" stroke-width="1.4" stroke-dasharray="3 2"/>
+  </defs>
+
+  <rect width="480" height="300" fill="#f8fafd"/>
+  <rect width="480" height="300" fill="url(#omega2025b-g)"/>
+
+  <!-- ── three parallel display production lines: evaporation head + glass substrates (RGB) on conveyor; tray colour = item run, dashed = setup ── -->
+  <g transform="translate(0 74)">
+    <use href="#omega2025b-ec" x="18" y="0"/>
+    <path d="M52 34H222" stroke="#9aa8c2" stroke-width="1.6"/>
+    <g fill="#fff" stroke="#c2ccdd" stroke-width="1.4"><circle cx="58" cy="38" r="3"/><circle cx="74" cy="38" r="3"/><circle cx="90" cy="38" r="3"/><circle cx="106" cy="38" r="3"/><circle cx="122" cy="38" r="3"/><circle cx="138" cy="38" r="3"/><circle cx="154" cy="38" r="3"/><circle cx="170" cy="38" r="3"/><circle cx="186" cy="38" r="3"/><circle cx="202" cy="38" r="3"/><circle cx="218" cy="38" r="3"/></g>
+    <rect x="54" y="26" width="50" height="6" rx="2" fill="#123262"/>
+    <use href="#omega2025b-pn" x="55" y="6"/>
+    <use href="#omega2025b-pn" x="81" y="6"/>
+    <use href="#omega2025b-sx" x="109" y="6"/>
+    <rect x="120" y="26" width="50" height="6" rx="2" fill="#5f7bb0"/>
+    <use href="#omega2025b-pn" x="121" y="6"/>
+    <use href="#omega2025b-pn" x="147" y="6"/>
+    <use href="#omega2025b-sx" x="175" y="6"/>
+    <rect x="186" y="26" width="24" height="6" rx="2" fill="#a9badb"/>
+    <use href="#omega2025b-pn" x="187" y="6"/>
+  </g>
+  <g transform="translate(0 136)">
+    <rect x="12" y="-5" width="218" height="50" rx="8" fill="#fff4ea" stroke="#e07b2c" stroke-width="1.8"/>
+    <use href="#omega2025b-ec" x="18" y="0"/>
+    <path d="M52 34H222" stroke="#9aa8c2" stroke-width="1.6"/>
+    <g fill="#fff" stroke="#c2ccdd" stroke-width="1.4"><circle cx="58" cy="38" r="3"/><circle cx="74" cy="38" r="3"/><circle cx="90" cy="38" r="3"/><circle cx="106" cy="38" r="3"/><circle cx="122" cy="38" r="3"/><circle cx="138" cy="38" r="3"/><circle cx="154" cy="38" r="3"/><circle cx="170" cy="38" r="3"/><circle cx="186" cy="38" r="3"/><circle cx="202" cy="38" r="3"/><circle cx="218" cy="38" r="3"/></g>
+    <rect x="54" y="26" width="24" height="6" rx="2" fill="#a9badb"/>
+    <use href="#omega2025b-pn" x="55" y="6"/>
+    <use href="#omega2025b-sx" x="83" y="6"/>
+    <rect x="94" y="26" width="76" height="6" rx="2" fill="#123262"/>
+    <use href="#omega2025b-pn" x="95" y="6"/>
+    <use href="#omega2025b-pn" x="121" y="6"/>
+    <use href="#omega2025b-pn" x="147" y="6"/>
+    <use href="#omega2025b-sx" x="175" y="6"/>
+    <rect x="186" y="26" width="24" height="6" rx="2" fill="#5f7bb0"/>
+    <use href="#omega2025b-pn" x="187" y="6"/>
+  </g>
+  <g transform="translate(0 198)">
+    <use href="#omega2025b-ec" x="18" y="0"/>
+    <path d="M52 34H222" stroke="#9aa8c2" stroke-width="1.6"/>
+    <g fill="#fff" stroke="#c2ccdd" stroke-width="1.4"><circle cx="58" cy="38" r="3"/><circle cx="74" cy="38" r="3"/><circle cx="90" cy="38" r="3"/><circle cx="106" cy="38" r="3"/><circle cx="122" cy="38" r="3"/><circle cx="138" cy="38" r="3"/><circle cx="154" cy="38" r="3"/><circle cx="170" cy="38" r="3"/><circle cx="186" cy="38" r="3"/><circle cx="202" cy="38" r="3"/><circle cx="218" cy="38" r="3"/></g>
+    <rect x="54" y="26" width="50" height="6" rx="2" fill="#5f7bb0"/>
+    <use href="#omega2025b-pn" x="55" y="6"/>
+    <use href="#omega2025b-pn" x="81" y="6"/>
+    <use href="#omega2025b-sx" x="109" y="6"/>
+    <rect x="120" y="26" width="24" height="6" rx="2" fill="#123262"/>
+    <use href="#omega2025b-pn" x="121" y="6"/>
+    <use href="#omega2025b-sx" x="149" y="6"/>
+    <rect x="160" y="26" width="50" height="6" rx="2" fill="#a9badb"/>
+    <use href="#omega2025b-pn" x="161" y="6"/>
+    <use href="#omega2025b-pn" x="187" y="6"/>
+  </g>
+  <path d="M234 152C246 152 250 150 264 150" fill="none" stroke="#e07b2c" stroke-width="2.2" stroke-dasharray="4 3" marker-end="url(#omega2025b-ao)"/>
+
+  <!-- ── column pool (restricted master) ── -->
+  <rect x="262" y="24" width="198" height="186" rx="10" fill="#fff" stroke="#dfe5ef" stroke-width="1.6"/>
+  <rect x="274" y="36" width="28" height="162" rx="6" fill="#fff4ea" stroke="#e07b2c" stroke-width="1.8"/>
+  <g fill="#e6ecf6"><use href="#omega2025b-c" x="279" y="42"/><use href="#omega2025b-c" x="279" y="86"/><use href="#omega2025b-c" x="279" y="152"/></g>
+  <g fill="#e07b2c"><use href="#omega2025b-c" x="279" y="64"/><use href="#omega2025b-c" x="279" y="108"/><use href="#omega2025b-c" x="279" y="130"/><use href="#omega2025b-c" x="279" y="174"/></g>
+  <g fill="#e6ecf6">
+    <use href="#omega2025b-c" x="316" y="64"/><use href="#omega2025b-c" x="316" y="86"/><use href="#omega2025b-c" x="316" y="130"/><use href="#omega2025b-c" x="316" y="152"/>
+    <use href="#omega2025b-c" x="342" y="42"/><use href="#omega2025b-c" x="342" y="86"/><use href="#omega2025b-c" x="342" y="108"/><use href="#omega2025b-c" x="342" y="174"/>
+    <use href="#omega2025b-c" x="368" y="42"/><use href="#omega2025b-c" x="368" y="64"/><use href="#omega2025b-c" x="368" y="130"/><use href="#omega2025b-c" x="368" y="174"/>
+    <use href="#omega2025b-c" x="394" y="64"/><use href="#omega2025b-c" x="394" y="86"/><use href="#omega2025b-c" x="394" y="108"/><use href="#omega2025b-c" x="394" y="152"/>
+    <use href="#omega2025b-c" x="420" y="42"/><use href="#omega2025b-c" x="420" y="64"/><use href="#omega2025b-c" x="420" y="152"/><use href="#omega2025b-c" x="420" y="174"/>
+  </g>
+  <g fill="#5f7bb0">
+    <use href="#omega2025b-c" x="316" y="42"/><use href="#omega2025b-c" x="342" y="64"/><use href="#omega2025b-c" x="368" y="86"/><use href="#omega2025b-c" x="394" y="42"/><use href="#omega2025b-c" x="420" y="86"/>
+  </g>
+  <g fill="#123262">
+    <use href="#omega2025b-c" x="316" y="108"/><use href="#omega2025b-c" x="316" y="174"/>
+    <use href="#omega2025b-c" x="342" y="130"/><use href="#omega2025b-c" x="342" y="152"/>
+    <use href="#omega2025b-c" x="368" y="108"/><use href="#omega2025b-c" x="368" y="152"/>
+    <use href="#omega2025b-c" x="394" y="130"/><use href="#omega2025b-c" x="394" y="174"/>
+    <use href="#omega2025b-c" x="420" y="108"/><use href="#omega2025b-c" x="420" y="130"/>
+  </g>
+  <line x1="312" y1="104" x2="442" y2="104" stroke="#dfe5ef" stroke-width="1.4"/>
+
+  <!-- ── tiny branch-and-price tree ── -->
+  <path d="M410 230L384 256M410 230L436 256M384 256L366 280M384 256L402 280" fill="none" stroke="#a9badb" stroke-width="1.8"/>
+  <g fill="#e6ecf6" stroke="#5f7bb0" stroke-width="1.6"><use href="#omega2025b-tn" x="410" y="230"/><use href="#omega2025b-tn" x="384" y="256"/></g>
+  <g fill="#fff" stroke="#9aa8c2" stroke-width="1.6" stroke-dasharray="3 2"><use href="#omega2025b-tn" x="436" y="256"/><use href="#omega2025b-tn" x="366" y="280"/></g>
+  <use href="#omega2025b-tn" x="402" y="280" fill="#123262"/>
+
+  <g class="lbl" font-family="IBM Plex Sans KR, Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="18">
+    <text x="22" y="34" fill="#4a5a7a">OLED display</text>
+    <text x="22" y="58" fill="#4a5a7a" font-size="17">Lot-sizing &amp; scheduling</text>
+    <text x="344" y="272" fill="#e07b2c" text-anchor="end">Branch-and-price</text>
+  </g>
+</svg>
