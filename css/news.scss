@@ -5,8 +5,8 @@
 @import "theme";
 @import "mixins";
 
-$ink: #123262; // 숭실대 네이비
-$rule: $gray-200;
+$ink: var(--ink); // 숭실대 네이비
+$rule: var(--g-200);
 
 .nw-page {
   margin: 0;
@@ -50,7 +50,7 @@ $rule: $gray-200;
   margin-left: auto;
   align-self: center;
   font-size: 0.85rem;
-  color: $gray-400;
+  color: var(--g-400);
   transition: transform $fast;
 
   .nw-year:not([open]) & {
@@ -79,7 +79,7 @@ $rule: $gray-200;
   font-family: $sans;
   font-size: 0.88rem;
   line-height: 1.45;
-  color: $gray-600;
+  color: var(--g-600);
 
   li {
     display: grid;
@@ -93,7 +93,7 @@ $rule: $gray-200;
   i {
     font-size: 0.78rem;
     line-height: inherit;
-    color: $gray-400;
+    color: var(--g-400);
     text-align: center;
   }
 }
@@ -114,17 +114,17 @@ $rule: $gray-200;
   font-size: 1.15rem;
   font-weight: $semi-bold;
   line-height: 1.5;
-  color: $black;
+  color: var(--fg);
   word-break: keep-all;
 }
 
 .nw_tag {
   font-weight: $semi-bold;
-  color: $gray-700;
+  color: var(--g-700);
   letter-spacing: 0.2px;
 
   i {
-    color: $gray-500 !important;
+    color: var(--g-500) !important;
   }
 }
 
@@ -137,7 +137,7 @@ a.nw_title {
     display: inline-block;
     margin-left: 8px;
     font-size: 0.8em;
-    color: $gray-400;
+    color: var(--g-400);
     transition: transform $fast, color $fast;
   }
 
@@ -158,7 +158,7 @@ a.nw_title {
   margin-top: 10px;
   font-size: 0.92rem;
   line-height: 1.75;
-  color: $gray-700;
+  color: var(--g-700);
   word-break: keep-all;
 
   p {
@@ -174,11 +174,11 @@ a.nw_title {
   &.is-first {
     margin-top: 0;
     font-size: 0.98rem;
-    color: $gray-800;
+    color: var(--g-800);
   }
 
   strong {
-    color: $gray-900;
+    color: var(--g-900);
     font-weight: $semi-bold;
   }
 }
@@ -209,8 +209,8 @@ a.nw_title {
     min-height: 0;
     overflow: hidden;
     border-radius: 10px;
-    background: $gray-100;
-    box-shadow: 0 1px 2px rgba(18, 50, 98, 0.06);
+    background: var(--g-100);
+    box-shadow: 0 1px 2px rgba(var(--shadow-rgb), 0.06);
     cursor: zoom-in;
 
     &[hidden] {
@@ -241,7 +241,7 @@ a.nw_title {
   font-size: 1.2rem;
   font-weight: $semi-bold;
   color: $white;
-  background: rgba(18, 50, 98, 0.55);
+  background: rgba(var(--shadow-rgb), 0.55);
 }
 
 // ── lightbox ────────────────────────────────────────────────────────

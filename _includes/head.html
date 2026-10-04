@@ -1,4 +1,8 @@
 <head>
+  <script>
+    // apply the saved light/dark choice before CSS paints (avoids a flash)
+    try { var t = localStorage.getItem("theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+  </script>
   {% include analytics.html %}
   {% include meta.html %}
   {% include favicons.html %}

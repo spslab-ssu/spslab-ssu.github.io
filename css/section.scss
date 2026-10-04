@@ -35,11 +35,11 @@ body {
   }
 
   section:nth-of-type(even) {
-    background: $white;
+    background: var(--bg);
   }
 
   section:nth-of-type(even) {
-    background: $gray-50;
+    background: var(--g-50);
   }
 
   section:last-of-type {

@@ -1,0 +1,130 @@
+---
+---
+
+@import "palettes";
+@import "theme";
+@import "mixins";
+
+// ── light / dark colour tokens ──────────────────────────────────────
+// Stylesheets use these instead of fixed greys so the whole site can switch theme.
+// Dark mode: follows the OS setting, or the header toggle (stored in localStorage, sets <html data-theme>).
+//   --g-50 … --g-900 : grey scale (inverted in dark mode)
+//   --fg / --surface / --bg : main text, card surface, page background
+//   --ink / --ink-solid : navy as text accent / as filled background
+//   --accent-bg / --accent-fg : light-blue chip colours
+//   --tag-*            : research-area tag chips
+
+@mixin light-tokens {
+  --bg: #{$white};
+  --surface: #{$white};
+  --fg: #{$black};
+  --g-50: #{$gray-50};
+  --g-100: #{$gray-100};
+  --g-200: #{$gray-200};
+  --g-300: #{$gray-300};
+  --g-400: #{$gray-400};
+  --g-500: #{$gray-500};
+  --g-600: #{$gray-600};
+  --g-700: #{$gray-700};
+  --g-800: #{$gray-800};
+  --g-900: #{$gray-900};
+  --ink: #123262;
+  --ink-solid: #123262;
+  --accent-bg: #{$light-blue-50};
+  --accent-fg: #{$light-blue-700};
+  --tag-m-fg: #123262;
+  --tag-m-bg: #e6ecf6;
+  --tag-a-fg: #b4621d;
+  --tag-a-bg: #fdf1e5;
+  --shadow-rgb: 18, 50, 98;
+  --figure-filter: none;
+  color-scheme: light;
+}
+
+@mixin dark-tokens {
+  --bg: #0e1625;
+  --surface: #172133;
+  --fg: #eef2f7;
+  --g-50: #121b2a;
+  --g-100: #1b2537;
+  --g-200: #263248;
+  --g-300: #334058;
+  --g-400: #5c6982;
+  --g-500: #8491a7;
+  --g-600: #9ba7bb;
+  --g-700: #b8c1d0;
+  --g-800: #d3d9e3;
+  --g-900: #e8ecf2;
+  --ink: #a9c1ee;
+  --ink-solid: #2b4c8c;
+  --accent-bg: #0f3049;
+  --accent-fg: #7fd0f7;
+  --tag-m-fg: #b9cdf2;
+  --tag-m-bg: #1f3152;
+  --tag-a-fg: #f3b67d;
+  --tag-a-bg: #3a2817;
+  --shadow-rgb: 0, 0, 0;
+  --figure-filter: brightness(0.93);
+  color-scheme: dark;
+}
+
+:root {
+  @include light-tokens;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    @include dark-tokens;
+  }
+}
+
+:root[data-theme="dark"] {
+  @include dark-tokens;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+}
+
+// figures keep their own light background (they read as printed figure cards); dim them slightly in dark mode
+.pub_fig svg,
+.pj_fig img,
+.feature_image svg,
+.feature_image img,
+.anim-card svg {
+  filter: var(--figure-filter);
+}
+
+// ── header toggle ───────────────────────────────────────────────────
+button.theme-toggle {
+  min-height: 0;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  color: $white;
+  font-size: 0.95rem;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.22);
+  }
+
+  .theme-toggle_sun {
+    display: none;
+  }
+}
+
+:root[data-theme="dark"] button.theme-toggle {
+  .theme-toggle_sun { display: inline; }
+  .theme-toggle_moon { display: none; }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) button.theme-toggle {
+    .theme-toggle_sun { display: inline; }
+    .theme-toggle_moon { display: none; }
+  }
+}

@@ -8,12 +8,25 @@
   "use strict";
 
   var NS = "http://www.w3.org/2000/svg";
-  var C = {
+  var LIGHT = {
     navy: "#123262", mid: "#5f7bb0", light: "#a9badb", pale: "#e6ecf6",
     orange: "#e07b2c", soft: "#e8913f", paleOrange: "#fff4ea",
     teal: "#3bb3a3", line: "#c2ccdd", border: "#dfe5ef", muted: "#9aa8c2",
-    label: "#4a5a7a", bg: "#f8fafd", grid: "#e4e9f2", red: "#d64545"
+    label: "#4a5a7a", bg: "#f8fafd", grid: "#e4e9f2", red: "#d64545", white: "#ffffff"
   };
+  // dark theme: structure colours lightened, surfaces darkened ("white" = card / knock-out colour)
+  var DARK = {
+    navy: "#9dbbf0", mid: "#7193d0", light: "#4a6290", pale: "#22324f",
+    orange: "#f08a3c", soft: "#f0a35a", paleOrange: "#3a2817",
+    teal: "#4cc7b6", line: "#3a4862", border: "#2c3a52", muted: "#7d8aa3",
+    label: "#b8c1d0", bg: "#141e2f", grid: "#1c273a", red: "#f06a6a", white: "#1a2638"
+  };
+  var C = LIGHT;
+  function isDark() {
+    var t = document.documentElement.getAttribute("data-theme");
+    if (t) return t === "dark";
+    return !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  }
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // \u2500\u2500 helpers \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
@@ -77,6 +90,7 @@
     if (reduce) { frame(stillAt); return; }
     var start = null, raf = null, visible = false;
     function loop(ts) {
+      if (!svg.isConnected) return;
       if (start === null) start = ts;
       frame(ts - start);
       raf = visible ? requestAnimationFrame(loop) : null;
@@ -131,7 +145,7 @@
     var lpRing = el("circle", { r: 7, fill: C.paleOrange, stroke: C.orange, "stroke-width": 2.4 }, svg);
     var intMark = el("g", {}, svg);
     el("circle", { r: 9, fill: C.navy }, intMark);
-    el("path", { d: "M-4 0L-1 3L4.5 -3", fill: "none", stroke: "#fff", "stroke-width": 2.2, "stroke-linecap": "round", "stroke-linejoin": "round" }, intMark);
+    el("path", { d: "M-4 0L-1 3L4.5 -3", fill: "none", stroke: C.white, "stroke-width": 2.2, "stroke-linecap": "round", "stroke-linejoin": "round" }, intMark);
 
     var lblLP = label(svg, X(1.05), Y(0.5), "LP relaxation");
     var lblFrac = label(svg, 0, 0, "Fractional optimum", C.orange);
@@ -223,11 +237,11 @@
     var ux = function (x) { return 95 + 210 * x; };
     var uy = function (y) { return 150 - 210 * y; };
 
-    el("rect", { x: 20, y: 46, width: 150, height: 208, rx: 12, fill: "#fff", stroke: C.border, "stroke-width": 1.6 }, svg);
+    el("rect", { x: 20, y: 46, width: 150, height: 208, rx: 12, fill: C.white, stroke: C.border, "stroke-width": 1.6 }, svg);
     el("path", { d: "M34 150H156M95 64V236", stroke: C.grid, "stroke-width": 1.4 }, svg);
     el("polygon", { points: U.map(function (p) { return ux(p[0]) + "," + uy(p[1]); }).join(" "), fill: C.paleOrange, stroke: C.soft, "stroke-width": 2, "stroke-linejoin": "round" }, svg);
     var trail = el("polyline", { fill: "none", stroke: C.soft, "stroke-width": 1.6, "stroke-opacity": 0.5, "stroke-linecap": "round" }, svg);
-    var xiDot = el("circle", { r: 5.5, fill: C.orange, stroke: "#fff", "stroke-width": 2 }, svg);
+    var xiDot = el("circle", { r: 5.5, fill: C.orange, stroke: C.white, "stroke-width": 2 }, svg);
     label(svg, 95, 274, "Uncertainty set", C.label, "middle");
 
     // decision space: max 1.2 x1 + x2   s.t. x1 <= 3.2,  (0.8+\u03be1) x1 + (1+\u03be2) x2 <= 4,  x >= 0
@@ -260,13 +274,13 @@
 
     // nominal solution (breaks) and robust solution (holds)
     var nom = el("g", { transform: "translate(" + X(xN[0]) + " " + Y(xN[1]) + ")" }, svg);
-    var nomDot = el("circle", { r: 8, fill: "#fff", stroke: C.navy, "stroke-width": 2.4 }, nom);
-    var nomX = el("path", { d: "M-3.5 -3.5L3.5 3.5M3.5 -3.5L-3.5 3.5", stroke: "#fff", "stroke-width": 2.2, "stroke-linecap": "round", opacity: 0 }, nom);
+    var nomDot = el("circle", { r: 8, fill: C.white, stroke: C.navy, "stroke-width": 2.4 }, nom);
+    var nomX = el("path", { d: "M-3.5 -3.5L3.5 3.5M3.5 -3.5L-3.5 3.5", stroke: C.white, "stroke-width": 2.2, "stroke-linecap": "round", opacity: 0 }, nom);
     var lblNom = label(svg, X(xN[0]) - 14, Y(xN[1]) + 4, "Nominal", C.label, "end");
 
     var rob = el("g", { transform: "translate(" + X(xR[0]) + " " + Y(xR[1]) + ")" }, svg);
     el("circle", { r: 8.5, fill: C.navy }, rob);
-    el("path", { d: "M-4 0L-1 3L4.5 -3", fill: "none", stroke: "#fff", "stroke-width": 2.2, "stroke-linecap": "round", "stroke-linejoin": "round" }, rob);
+    el("path", { d: "M-4 0L-1 3L4.5 -3", fill: "none", stroke: C.white, "stroke-width": 2.2, "stroke-linecap": "round", "stroke-linejoin": "round" }, rob);
     label(svg, X(xR[0]) - 14, Y(xR[1]) + 4, "Robust", C.navy, "end");
 
     function xiAt(s) {
@@ -291,7 +305,7 @@
       scen.setAttribute("x2", X(4.5)); scen.setAttribute("y2", Y((4 - 4.5 * a) / b));
 
       var broken = a * xN[0] + b * xN[1] > 4 + 1e-9;
-      nomDot.setAttribute("fill", broken ? C.red : "#fff");
+      nomDot.setAttribute("fill", broken ? C.red : C.white);
       nomDot.setAttribute("stroke", broken ? C.red : C.navy);
       nomX.setAttribute("opacity", broken ? 1 : 0);
       lblNom.setAttribute("fill", broken ? C.red : C.label);
@@ -313,7 +327,7 @@
     return txt(svg, x + 22, y, text, { fill: color, size: 10.5 });
   }
   function card(svg, x, y, w, h) {
-    return el("rect", { x: x, y: y, width: w, height: h, rx: 10, fill: "#fff", stroke: C.border, "stroke-width": 1.6 }, svg);
+    return el("rect", { x: x, y: y, width: w, height: h, rx: 10, fill: C.white, stroke: C.border, "stroke-width": 1.6 }, svg);
   }
 
   // \u2500\u2500 3. column generation \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
@@ -354,7 +368,7 @@
     var cand = cols.slice(3).map(function (a) { return column(pricingCol, a, 430, 50); });
     var okMark = el("g", { transform: "translate(438 98)" }, svg);
     el("circle", { r: 11, fill: C.navy }, okMark);
-    el("path", { d: "M-5 0L-1.5 3.5L5 -3.5", fill: "none", stroke: "#fff", "stroke-width": 2.4, "stroke-linecap": "round", "stroke-linejoin": "round" }, okMark);
+    el("path", { d: "M-5 0L-1.5 3.5L5 -3.5", fill: "none", stroke: C.white, "stroke-width": 2.4, "stroke-linecap": "round", "stroke-linejoin": "round" }, okMark);
 
     // bounds
     card(svg, 282, 162, 178, 104);
@@ -446,8 +460,8 @@
     }
     var pathLine = el("polyline", { fill: "none", stroke: C.orange, "stroke-width": 2.6, "stroke-linejoin": "round", "stroke-linecap": "round" }, svg);
     var nodes = [];
-    for (t = 0; t < NT; t++) { nodes.push([]); for (s = 0; s < NS; s++) nodes[t].push(el("circle", { cx: X(t), cy: Y(s), r: 8.5, stroke: "#fff", "stroke-width": 1.6 }, svg)); }
-    var agent = el("circle", { r: 5, fill: C.orange, stroke: "#fff", "stroke-width": 2 }, svg);
+    for (t = 0; t < NT; t++) { nodes.push([]); for (s = 0; s < NS; s++) nodes[t].push(el("circle", { cx: X(t), cy: Y(s), r: 8.5, stroke: C.white, "stroke-width": 1.6 }, svg)); }
+    var agent = el("circle", { r: 5, fill: C.orange, stroke: C.white, "stroke-width": 2 }, svg);
 
     // VFA panel for stage t = 2
     card(svg, 284, 28, 178, 238);
@@ -525,7 +539,7 @@
 
     }
     el("rect", { x: root.x - 13, y: root.y - 13, width: 26, height: 26, rx: 6, fill: C.navy }, svg);
-    txt(svg, root.x, root.y + 4.5, "x", { fill: "#fff", anchor: "middle", size: 13 });
+    txt(svg, root.x, root.y + 4.5, "x", { fill: C.white, anchor: "middle", size: 13 });
     txt(svg, 30, 48, "Scenario tree", { fill: C.navy });
     txt(svg, 150, 48, "demand \u03be\u209b", { fill: C.muted, size: 11 });
     var served = [], short = [];
@@ -543,7 +557,7 @@
     el("path", { d: "M302 236H454", stroke: C.line, "stroke-width": 1.4 }, svg);
     var cp = []; for (var x = 30; x <= 130; x += 2) cp.push(fx(x) + "," + fy(f(x)));
     el("polyline", { points: cp.join(" "), fill: "none", stroke: C.mid, "stroke-width": 2.4 }, svg);
-    var dot = el("circle", { r: 6, fill: C.orange, stroke: "#fff", "stroke-width": 2 }, svg);
+    var dot = el("circle", { r: 6, fill: C.orange, stroke: C.white, "stroke-width": 2 }, svg);
     var star = el("g", {}, svg);
     el("line", { x1: fx(xStar), x2: fx(xStar), y1: fy(f(xStar)) + 8, y2: 236, stroke: C.navy, "stroke-width": 1.4, "stroke-dasharray": "3 3" }, star);
     txt(star, fx(xStar), 252, "x*", { fill: C.navy, anchor: "middle" });
@@ -597,16 +611,16 @@
         txt(n.edge, mx + (n.x < pa.x ? -6 : 6), my, n.br, { fill: C.muted, anchor: n.x < pa.x ? "end" : "start", size: 10 });
       }
       n.g = el("g", { transform: "translate(" + n.x + " " + n.y + ")" }, nodeG);
-      n.box = el("rect", { x: -16, y: -11, width: 32, height: 22, rx: 6, fill: "#fff", stroke: C.mid, "stroke-width": 1.8 }, n.g);
+      n.box = el("rect", { x: -16, y: -11, width: 32, height: 22, rx: 6, fill: C.white, stroke: C.mid, "stroke-width": 1.8 }, n.g);
       n.t = txt(n.g, 0, 4, n.kind === "inf" ? "\u2715" : "", { fill: C.navy, anchor: "middle", size: 11 });
     });
     function style(n, state) {
       var b = n.box;
-      if (state === "frac") { b.setAttribute("fill", "#fff"); b.setAttribute("stroke", C.mid); b.setAttribute("stroke-dasharray", "none"); n.t.setAttribute("fill", C.navy); }
+      if (state === "frac") { b.setAttribute("fill", C.white); b.setAttribute("stroke", C.mid); b.setAttribute("stroke-dasharray", "none"); n.t.setAttribute("fill", C.navy); }
       if (state === "branched") { b.setAttribute("fill", C.pale); b.setAttribute("stroke", C.mid); n.t.setAttribute("fill", C.navy); }
       if (state === "inf" || state === "pruned") { b.setAttribute("fill", C.bg); b.setAttribute("stroke", C.line); b.setAttribute("stroke-dasharray", "3 3"); n.t.setAttribute("fill", C.muted); }
-      if (state === "int") { b.setAttribute("fill", C.orange); b.setAttribute("stroke", C.orange); n.t.setAttribute("fill", "#fff"); }
-      if (state === "opt") { b.setAttribute("fill", C.navy); b.setAttribute("stroke", C.navy); n.t.setAttribute("fill", "#fff"); }
+      if (state === "int") { b.setAttribute("fill", C.orange); b.setAttribute("stroke", C.orange); n.t.setAttribute("fill", C.white); }
+      if (state === "opt") { b.setAttribute("fill", C.navy); b.setAttribute("stroke", C.navy); n.t.setAttribute("fill", C.white); }
     }
     var status = txt(svg, 288, 48, "", { fill: C.muted, anchor: "end", size: 10.5 });
 
@@ -621,7 +635,7 @@
     el("path", { d: "M326 236H452", stroke: C.line, "stroke-width": 1.4 }, svg);
     var ubLine = el("polyline", { fill: "none", stroke: C.navy, "stroke-width": 2.4, "stroke-linejoin": "round" }, svg);
     var incLine = el("polyline", { fill: "none", stroke: C.orange, "stroke-width": 2.4, "stroke-linejoin": "round" }, svg);
-    var optDot = el("circle", { r: 5, fill: C.navy, stroke: "#fff", "stroke-width": 2 }, svg);
+    var optDot = el("circle", { r: 5, fill: C.navy, stroke: C.white, "stroke-width": 2 }, svg);
     legend(svg, 18, 288, "line", C.navy, "best bound (LP)");
     legend(svg, 140, 288, "line", C.orange, "incumbent");
     legend(svg, 236, 288, "box", C.orange, "integer");
@@ -666,14 +680,24 @@
     }, ST * 4 + 1500);
   }
 
+  var builders = {
+    "cutting-plane": cuttingPlane, "robust": robust, "column-generation": columnGeneration,
+    "adp": adp, "stochastic": stochastic, "branch-and-bound": branchAndBound
+  };
   function init() {
-    document.querySelectorAll('svg[data-anim="branch-and-bound"]').forEach(branchAndBound);
-    document.querySelectorAll('svg[data-anim="cutting-plane"]').forEach(cuttingPlane);
-    document.querySelectorAll('svg[data-anim="robust"]').forEach(robust);
-    document.querySelectorAll('svg[data-anim="column-generation"]').forEach(columnGeneration);
-    document.querySelectorAll('svg[data-anim="adp"]').forEach(adp);
-    document.querySelectorAll('svg[data-anim="stochastic"]').forEach(stochastic);
+    C = isDark() ? DARK : LIGHT;
+    document.querySelectorAll("svg[data-anim]").forEach(function (svg) {
+      var build = builders[svg.getAttribute("data-anim")];
+      if (!build) return;
+      if (svg.hasChildNodes()) {               // theme switched: redraw on a fresh node
+        var fresh = svg.cloneNode(false);
+        svg.parentNode.replaceChild(fresh, svg);
+        svg = fresh;
+      }
+      build(svg);
+    });
   }
+  document.addEventListener("themechange", init);
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
 })();

@@ -14,14 +14,6 @@ nav:
 
 <h1><i class="fas fa-book-open section-icon"></i> Publications</h1>
 
-<nav class="jump-nav">
-  <a class="jump" href="#wip">Works in Progress <span class="jump_count">{{ site.data.publications.wip | size }}</span></a>
-  <a class="jump" href="#intl">International <span class="jump_count">{{ site.data.publications.journal_intl | size }}</span></a>
-  <a class="jump" href="#domestic">Domestic <span class="jump_count">{{ site.data.publications.journal_dom | size }}</span></a>
-  <a class="jump" href="#intl-conf">Int'l Conferences <span class="jump_count">{{ site.data.publications.conf_intl | size }}</span></a>
-  <a class="jump" href="#dom-conf">Domestic Conferences <span class="jump_count">{{ site.data.publications.conf_dom | size }}</span></a>
-</nav>
-
 <div class="rfilter" role="group" aria-label="Filter by research area">
   <button type="button" class="rtag rtag--all is-active" data-tag="">All</button>
   {%- for t in site.data.research_tags %}

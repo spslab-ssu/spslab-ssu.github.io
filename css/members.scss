@@ -22,8 +22,8 @@
     width: 44px;
     height: 44px;
     border-radius: 12px;
-    background: $light-blue-50;
-    color: $light-blue-700;
+    background: var(--accent-bg);
+    color: var(--accent-fg);
     font-size: 1.1rem;
     margin-bottom: 8px;
   }
@@ -35,7 +35,7 @@
   .sec-head_sub {
     font-family: $sans;
     font-size: 0.85rem;
-    color: $gray-600;
+    color: var(--g-600);
     margin-top: 2px;
   }
 }
@@ -52,7 +52,7 @@
     gap: 14px;
     flex-wrap: wrap;
     padding: 12px 4px;
-    border-bottom: 1px dashed $gray-300;
+    border-bottom: 1px dashed var(--g-300);
   }
 
   .alumni-period {
@@ -70,7 +70,7 @@
   .alumni-names {
     flex: 1 1 auto;
     font-family: $sans;
-    color: $gray-800;
+    color: var(--g-800);
   }
 }
 

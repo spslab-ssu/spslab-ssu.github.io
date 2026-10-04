@@ -13,15 +13,15 @@ button {
   min-height: 40px;
   margin: 0;
   padding: 7.5px 15px;
-  border: none;
+  border: 1px solid var(--g-300);
   border-radius: $rounded;
-  background: $accent;
-  color: $white;
+  background: var(--surface);
+  color: var(--ink);
   font-size: 1rem;
   cursor: pointer;
   transition: background $fast;
 
   &:hover {
-    background: $gray-500;
+    border-color: var(--ink);
   }
 }

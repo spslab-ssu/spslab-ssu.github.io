@@ -39,30 +39,7 @@ nav:
   </a>
 </div>
 
-<p style="color: #6b7280; font-size: 0.95rem; margin: 0.2rem 0 0.8rem;">Interested in our projects and papers? Jump directly to the pages below.</p>
-
-<div class="button-row">
-{%
-  include link.html
-  type="link"
-  icon="fas fa-book-open"
-  text="View Publications"
-  link="/pubs/"
-  style="button"
-%}
-{%
-  include link.html
-  type="link"
-  icon="fas fa-folder-open"
-  text="View Projects"
-  link="/projects/"
-  style="button"
-%}
-</div>
-
 {% include section.html %}
-
----
 
 <div class="category-divider">
   <i class="fas fa-cogs"></i>
@@ -71,8 +48,6 @@ nav:
     <div class="category-ko">방법론</div>
   </div>
 </div>
-
-{% include section.html %}
 
 {% capture text %}
 
@@ -166,8 +141,6 @@ nav:
     <div class="category-ko">응용</div>
   </div>
 </div>
-
-{% include section.html %}
 
 {% capture text %}
 

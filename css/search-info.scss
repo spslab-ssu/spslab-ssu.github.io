@@ -8,7 +8,7 @@
 .search_info {
   margin: 20px 0;
   @include trim-v-margins;
-  color: $gray-500;
+  color: var(--g-500);
   text-align: center;
   font-style: italic;
   line-height: $spacing + 0.3;

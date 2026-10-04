@@ -35,5 +35,8 @@
         {%- include link.html type="link" text=page.title tooltip=page.nav.tooltip link=page.dir -%}
       {%- endif -%}
     {%- endfor -%}
+    <button type="button" class="theme-toggle" aria-label="Toggle dark mode" data-tooltip="Light / Dark">
+      <i class="fas fa-moon theme-toggle_moon"></i><i class="fas fa-sun theme-toggle_sun"></i>
+    </button>
   </nav>
 </header>

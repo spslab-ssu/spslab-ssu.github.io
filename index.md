@@ -6,23 +6,25 @@ nav:
   tooltip: Home
 ---
 
-{% include section.html full=true %}
+{% include section.html %}
 
 <div class="hero">
-  <div class="hero_inner">
-    <div class="hero_eyebrow">Smart Production Systems Lab · Soongsil University</div>
+  <div class="hero_text">
+    <div class="hero_lab">Smart Production Systems Lab · Soongsil University</div>
     <h1 class="hero_title">We Optimize.</h1>
-    <p class="hero_text">
+    <p class="hero_desc">
       숭실대학교 산업·정보시스템공학과 <strong>스마트 생산시스템(SPS) 연구실</strong>은
       제조, 물류, 에너지, 서비스 등 다양한 산업 시스템에서 발생하는 의사결정 문제를
       최적화 방법론으로 해결하고 가치를 창출하기 위한 연구를 수행합니다.
     </p>
   </div>
+  <div class="hero_visual">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" data-anim="cutting-plane" role="img" aria-label="Cutting-plane animation"></svg>
+  </div>
 </div>
 
 {% include section.html %}
 
-<div class="eyebrow">Research</div>
 ## 연구 분야
 
 <div class="highlight-grid">
@@ -55,7 +57,6 @@ nav:
 
 {% include section.html %}
 
-<div class="eyebrow">Latest</div>
 ## 최근 소식
 
 <div class="nw-page nw-home">

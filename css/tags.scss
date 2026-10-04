@@ -19,7 +19,7 @@
     max-width: 100%;
     padding: 5px 10px;
     border-radius: 999px;
-    color: $black;
+    color: var(--fg);
     background: $light-accent;
     text-decoration: none;
     overflow: hidden;
@@ -29,7 +29,7 @@
 
     &:hover,
     &[data-active="true"] {
-      background: $gray-400;
+      background: var(--g-400);
     }
 
     &[data-highlight="true"] {

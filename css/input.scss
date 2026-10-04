@@ -11,7 +11,7 @@ input {
   max-width: 100%;
   margin: 0;
   padding: 5px 10px;
-  border: solid 1px $gray-800;
+  border: solid 1px var(--g-800);
   border-radius: $rounded;
   font-family: $sans;
   font-size: 0.9rem;

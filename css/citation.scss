@@ -15,7 +15,7 @@
   margin: 30px 0;
   @include trim-v-margins;
   padding: 20px;
-  border: solid 2px $gray-300;
+  border: solid 2px var(--g-300);
   border-radius: $rounded;
   text-align: left;
 
