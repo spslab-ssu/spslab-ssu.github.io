@@ -1,0 +1,66 @@
+<svg role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300">
+  <!-- LG Display project: production scheduling with sequence-dependent setups and multiple production strategies.
+       top = display production line (side view): exposure, evaporation and inspection tools on a conveyor,
+             glass substrates with RGB pixel stripes in transit;
+       bottom = choice between two production strategies (fork): campaign-style schedule (chosen, orange)
+                vs mixed schedule with many setups of varying length; right = asymmetric setup matrix. -->
+  <defs>
+    <pattern id="proj-lgd-scheduling-g" width="16" height="16" patternUnits="userSpaceOnUse">
+      <path d="M16 0H0V16" fill="none" stroke="#e4e9f2" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="proj-lgd-scheduling-bd" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e3e9f3"/>
+    </linearGradient>
+    <linearGradient id="proj-lgd-scheduling-vw" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2a3d63"/><stop offset="1" stop-color="#101c33"/>
+    </linearGradient>
+    <pattern id="proj-lgd-scheduling-rgb" width="9" height="8" patternUnits="userSpaceOnUse">
+      <rect width="9" height="8" fill="#e6ecf6"/>
+      <rect x="0.5" y="0" width="2.4" height="8" fill="#e5484d"/>
+      <rect x="3.3" y="0" width="2.4" height="8" fill="#2fb36d"/>
+      <rect x="6.1" y="0" width="2.4" height="8" fill="#3d7be0"/>
+    </pattern>
+    <pattern id="proj-lgd-scheduling-ht" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="6" height="6" fill="#ffffff"/><path d="M0 0V6" stroke="#c2ccdd" stroke-width="1.8"/>
+    </pattern>
+  </defs>
+
+  <rect width="480" height="300" fill="#f8fafd"/>
+  <rect width="480" height="300" fill="url(#proj-lgd-scheduling-g)"/>
+
+  <!-- ── display production line (side view) ── -->
+  <g stroke="#123262" stroke-width="2" stroke-linejoin="round">
+    <!-- exposure tool -->
+    <rect x="44" y="44" width="80" height="62" rx="6" fill="url(#proj-lgd-scheduling-bd)"/>
+    <path d="M70 54H98L92 70H76z" fill="#e6ecf6" stroke-width="1.6"/>
+    <path d="M80 72L72 92M84 72V92M88 72L96 92" fill="none" stroke="#a9badb" stroke-width="1.6" stroke-dasharray="2 3"/>
+    <!-- evaporation tool -->
+    <rect x="200" y="44" width="80" height="62" rx="6" fill="url(#proj-lgd-scheduling-bd)"/>
+    <circle cx="240" cy="72" r="17" fill="url(#proj-lgd-scheduling-vw)" stroke-width="1.8"/>
+    <path d="M233 80H247L245 86H235z" fill="#e8913f" stroke="none"/>
+    <path d="M240 78L232 62M240 78V60M240 78L248 62" fill="none" stroke="#7fa3e6" stroke-width="1.4" stroke-dasharray="1.5 3"/>
+    <!-- inspection tool -->
+    <rect x="356" y="44" width="80" height="62" rx="6" fill="url(#proj-lgd-scheduling-bd)"/>
+    <path d="M364 58H428" fill="none" stroke-width="2.4"/>
+    <rect x="388" y="58" width="16" height="16" rx="3" fill="#123262" stroke="none"/>
+    <path d="M396 74L386 92H406z" fill="#a9badb" fill-opacity="0.5" stroke="none"/>
+  </g>
+  <path d="M20 110H460" stroke="#123262" stroke-width="2.2" stroke-linecap="round"/>
+  <g fill="#fff" stroke="#9aa8c2" stroke-width="1.4"><circle cx="30" cy="116" r="3.5"/><circle cx="50" cy="116" r="3.5"/><circle cx="70" cy="116" r="3.5"/><circle cx="90" cy="116" r="3.5"/><circle cx="110" cy="116" r="3.5"/><circle cx="130" cy="116" r="3.5"/><circle cx="150" cy="116" r="3.5"/><circle cx="170" cy="116" r="3.5"/><circle cx="190" cy="116" r="3.5"/><circle cx="210" cy="116" r="3.5"/><circle cx="230" cy="116" r="3.5"/><circle cx="250" cy="116" r="3.5"/><circle cx="270" cy="116" r="3.5"/><circle cx="290" cy="116" r="3.5"/><circle cx="310" cy="116" r="3.5"/><circle cx="330" cy="116" r="3.5"/><circle cx="350" cy="116" r="3.5"/><circle cx="370" cy="116" r="3.5"/><circle cx="390" cy="116" r="3.5"/><circle cx="410" cy="116" r="3.5"/><circle cx="430" cy="116" r="3.5"/><circle cx="450" cy="116" r="3.5"/></g>
+  <g><path d="M146 100H186L180 108H140z" fill="url(#proj-lgd-scheduling-rgb)" stroke="#5f7bb0" stroke-width="1.2" stroke-linejoin="round"/><path d="M302 100H342L336 108H296z" fill="url(#proj-lgd-scheduling-rgb)" stroke="#5f7bb0" stroke-width="1.2" stroke-linejoin="round"/><path d="M20 100H60L54 108H14z" fill="url(#proj-lgd-scheduling-rgb)" stroke="#5f7bb0" stroke-width="1.2" stroke-linejoin="round"/></g>
+
+  <!-- ── strategy choice + schedules ── -->
+  <path d="M34 196C44 196 42 170 50 170M34 196C44 196 42 224 50 224" fill="none" stroke="#9aa8c2" stroke-width="1.8"/>
+  <circle cx="30" cy="196" r="6" fill="#123262"/>
+  <rect x="46" y="152" width="290" height="36" rx="7" fill="#fff4ea" stroke="#e07b2c" stroke-width="1.8"/>
+  <g><rect x="52" y="158" width="70" height="24" rx="3" fill="#123262"/><rect x="125" y="158" width="14" height="24" rx="3" fill="url(#proj-lgd-scheduling-ht)" stroke="#9aa8c2" stroke-width="1.4"/><rect x="142" y="158" width="80" height="24" rx="3" fill="#5f7bb0"/><rect x="225" y="158" width="20" height="24" rx="3" fill="url(#proj-lgd-scheduling-ht)" stroke="#9aa8c2" stroke-width="1.4"/><rect x="248" y="158" width="81" height="24" rx="3" fill="#a9badb"/></g>
+  <g><rect x="52" y="212" width="36" height="24" rx="3" fill="#123262"/><rect x="91" y="212" width="10" height="24" rx="3" fill="url(#proj-lgd-scheduling-ht)" stroke="#9aa8c2" stroke-width="1.4"/><rect x="104" y="212" width="30" height="24" rx="3" fill="#5f7bb0"/><rect x="137" y="212" width="24" height="24" rx="3" fill="url(#proj-lgd-scheduling-ht)" stroke="#9aa8c2" stroke-width="1.4"/><rect x="164" y="212" width="40" height="24" rx="3" fill="#a9badb"/><rect x="207" y="212" width="14" height="24" rx="3" fill="url(#proj-lgd-scheduling-ht)" stroke="#9aa8c2" stroke-width="1.4"/><rect x="224" y="212" width="34" height="24" rx="3" fill="#123262"/><rect x="261" y="212" width="26" height="24" rx="3" fill="url(#proj-lgd-scheduling-ht)" stroke="#9aa8c2" stroke-width="1.4"/><rect x="290" y="212" width="41" height="24" rx="3" fill="#5f7bb0"/></g>
+
+  <!-- ── setup matrix (asymmetric) ── -->
+  <g><rect x="358" y="152" width="20" height="20" rx="3" fill="#fff" stroke="#dfe5ef" stroke-width="1.4"/><rect x="381" y="152" width="20" height="20" rx="3" fill="#a9badb"/><rect x="404" y="152" width="20" height="20" rx="3" fill="#123262"/><rect x="427" y="152" width="20" height="20" rx="3" fill="#5f7bb0"/><rect x="358" y="175" width="20" height="20" rx="3" fill="#e6ecf6"/><rect x="381" y="175" width="20" height="20" rx="3" fill="#fff" stroke="#dfe5ef" stroke-width="1.4"/><rect x="404" y="175" width="20" height="20" rx="3" fill="#a9badb"/><rect x="427" y="175" width="20" height="20" rx="3" fill="#123262"/><rect x="358" y="198" width="20" height="20" rx="3" fill="#5f7bb0"/><rect x="381" y="198" width="20" height="20" rx="3" fill="#e6ecf6"/><rect x="404" y="198" width="20" height="20" rx="3" fill="#fff" stroke="#dfe5ef" stroke-width="1.4"/><rect x="427" y="198" width="20" height="20" rx="3" fill="#a9badb"/><rect x="358" y="221" width="20" height="20" rx="3" fill="#123262"/><rect x="381" y="221" width="20" height="20" rx="3" fill="#5f7bb0"/><rect x="404" y="221" width="20" height="20" rx="3" fill="#e6ecf6"/><rect x="427" y="221" width="20" height="20" rx="3" fill="#fff" stroke="#dfe5ef" stroke-width="1.4"/></g>
+
+  <g class="lbl" font-family="IBM Plex Sans KR, Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="19">
+    <text x="20" y="30" fill="#4a5a7a">Display production</text>
+    <text x="20" y="274" fill="#e07b2c" font-size="18">Sequence-dependent setup</text>
+  </g>
+</svg>

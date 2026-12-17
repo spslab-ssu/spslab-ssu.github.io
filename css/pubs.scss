@@ -158,7 +158,12 @@ a.jump {
   margin-top: 8px;
 }
 
+// status badge (under review / accepted) and research-area tags share one line
 .pub_tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
   margin-top: 6px;
 }
 

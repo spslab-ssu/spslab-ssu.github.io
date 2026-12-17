@@ -18,9 +18,6 @@ nav:
       최적화 방법론으로 해결하고 가치를 창출하기 위한 연구를 수행합니다.
     </p>
   </div>
-  <div class="hero_visual">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" data-anim="cutting-plane" role="img" aria-label="Cutting-plane animation"></svg>
-  </div>
 </div>
 
 {% include section.html %}
@@ -31,7 +28,7 @@ nav:
   <a class="highlight-card" href="{{ '/research/' | relative_url }}#integer-optimization">
     <div class="hc_icon"><i class="fas fa-project-diagram"></i></div>
     <div class="hc_sub">Methodology</div>
-    <div class="hc_title">정수 최적화 이론 및 알고리즘</div>
+    <div class="hc_title">정수최적화 이론 및 알고리즘</div>
   </a>
   <a class="highlight-card" href="{{ '/research/' | relative_url }}#sequential-decision">
     <div class="hc_icon"><i class="fas fa-dice"></i></div>
@@ -41,7 +38,7 @@ nav:
   <a class="highlight-card" href="{{ '/research/' | relative_url }}#smart-production">
     <div class="hc_icon"><i class="fas fa-industry"></i></div>
     <div class="hc_sub">Application</div>
-    <div class="hc_title">스마트 생산 시스템 운영</div>
+    <div class="hc_title">스마트 생산시스템 운영</div>
   </a>
   <a class="highlight-card" href="{{ '/research/' | relative_url }}#energy-systems">
     <div class="hc_icon"><i class="fas fa-bolt"></i></div>
@@ -60,13 +57,14 @@ nav:
 ## 최근 소식
 
 <div class="nw-page nw-home">
-{%- for post in site.posts limit:3 %}
+{%- assign latest = site.news | sort: "date" | reverse %}
+{%- for post in latest limit:3 %}
 {% include news-item.html post=post %}
 {%- endfor %}
 </div>
 
-<p style="margin-top:24px;">
-{% include link.html type="link" icon="fas fa-arrow-right" text="모든 소식 보기" link="/news/" flip=true %}
+<p style="margin-top:22px;">
+<a class="rs-more" href="{{ '/news/' | relative_url }}">모든 소식 보기 <i class="fas fa-arrow-right"></i></a>
 </p>
 
 {% include section.html %}
@@ -75,7 +73,7 @@ nav:
   <div class="cta_title"><i class="fas fa-user-graduate"></i> 함께 연구할 학생을 찾습니다</div>
   <p class="cta_text">
     스마트 생산시스템 연구실에서 <strong>학부연구생 및 대학원생</strong>을 모집하고 있습니다.
-    수리 최적화와 실제 산업 의사결정 문제의 접점에서 연구에 관심 있는 분은 편하게 이메일로 문의해 주세요.
+    수리 최적화와 실제 산업 의사결정 문제의 접점에서 연구해 보고 싶은 분은 모집 안내를 확인해 주세요.
   </p>
-  <a class="cta_email" href="mailto:younsoo.lee@ssu.ac.kr"><i class="fas fa-envelope"></i> younsoo.lee@ssu.ac.kr</a>
+  <a class="rs-more" href="{{ '/join/' | relative_url }}">모집 안내 보기 <i class="fas fa-arrow-right"></i></a>
 </div>

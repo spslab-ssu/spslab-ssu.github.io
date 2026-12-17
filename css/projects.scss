@@ -18,8 +18,8 @@ $rule: var(--g-200);
   display: flex;
   align-items: baseline;
   gap: 12px;
-  margin: 72px 0 0;
-  padding-bottom: 18px;
+  margin: 56px 0 0;
+  padding-bottom: 12px;
   border-bottom: 1px solid $rule;
 
   &:first-child {
@@ -30,7 +30,7 @@ $rule: var(--g-200);
 // same voice as the site-wide h2 (see heading.scss)
 .list-head_title {
   font-family: $sans;
-  font-size: 1.5rem;
+  font-size: 1.3rem;
   font-weight: $semi-bold;
   letter-spacing: -0.01em;
   color: var(--fg);
@@ -46,13 +46,13 @@ $rule: var(--g-200);
 // ── project row: meta | text | illustration ─────────────────────────
 .pj {
   display: grid;
-  grid-template-columns: 210px minmax(0, 1fr) 300px;
+  grid-template-columns: 200px minmax(0, 1fr) 300px;
   gap: 36px;
-  padding: 34px 0;
+  padding: 28px 0;
   border-bottom: 1px solid $rule;
 
   &.pj--noimg {
-    grid-template-columns: 210px minmax(0, 1fr);
+    grid-template-columns: 200px minmax(0, 1fr);
   }
 }
 
@@ -123,20 +123,17 @@ $rule: var(--g-200);
 .pj_fig {
   margin: 0;
 
-  img {
+  .lbl {
+    font-family: $sans;
+  }
+
+  svg {
     display: block;
     width: 100%;
     height: auto;
     aspect-ratio: 8 / 5;
-    border-radius: 14px;
+    border-radius: 10px;
     border: 1px solid $rule;
-    box-shadow: 0 1px 2px rgba(var(--shadow-rgb), 0.04), 0 8px 24px -12px rgba(var(--shadow-rgb), 0.18);
-    transition: transform $fast, box-shadow $fast;
-  }
-
-  .pj:hover & img {
-    transform: translateY(-2px);
-    box-shadow: 0 1px 2px rgba(var(--shadow-rgb), 0.06), 0 16px 32px -14px rgba(var(--shadow-rgb), 0.3);
   }
 }
 

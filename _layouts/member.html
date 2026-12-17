@@ -2,42 +2,34 @@
 layout: default
 ---
 
-<h1>{{ page.name | default: page.title }}</h1>
+<a class="mp-back" href="{{ '/members/' | relative_url }}"><i class="fas fa-arrow-left"></i> Members</a>
 
-{%- include figure.html image=page.image -%}
+<div class="mp-head">
+  {%- if page.image %}
+  <img class="mp-photo" src="{{ page.image | relative_url }}" alt="{{ page.name | default: page.title }}" onerror="this.src = '{{ 'images/placeholder.svg' | relative_url }}'; this.onerror = null;">
+  {%- endif %}
+  <div>
+    <h1>{{ page.name | default: page.title }}</h1>
+    {%- assign role = site.data.roles[page.role] -%}
+    {%- if role or page.description %}
+    <div class="mp-role">{{ role.text }}{% if role and page.description and page.description != "" %} · {% endif %}{{ page.description }}</div>
+    {%- endif %}
+    <div class="mp-links">
+      {%- for entry in page.links -%}
+        {%- assign key = entry[0] -%}
+        {%- assign type = site.data.links[key] -%}
+        {%- assign values = entry[1] | append: "" | split: " " -%}
+        {%- for value in values -%}
+          {%- if type -%}
+            {%- assign href = type.link | replace: "$LINK", value %}
+      <a href="{{ href }}"><i class="{{ type.icon }}"></i>{% if key == "email" %}{{ value }}{% else %}{{ type.text }}{% endif %}</a>
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endfor %}
+    </div>
+  </div>
+</div>
 
-<p class="center">
-  {%- include role.html type=page.role text=true description=page.description -%}
-</p>
-
-<p class="center">
-  {%- for entry in page.links -%}
-    {%- assign key = entry[0] -%}
-    {%- assign value = entry[1] -%}
-    {%- include link.html type=key icon="" text="" tooltip="" link=value -%}
-  {%- endfor -%}
-</p>
+{% include section.html %}
 
 {{ content }}
-
-{%- assign aliases = "" | split: ',' -%}
-
-{%- if page.aliases.first -%}
-  {%- assign aliases = aliases | concat: page.aliases -%}
-{%- elsif page.aliases -%}
-  {%- assign aliases = aliases | push: page.aliases -%}
-{%- elsif page.name -%}
-  {%- assign aliases = aliases | push: page.name -%}
-{%- elsif page.title -%}
-  {%- assign aliases = aliases | push: page.title -%}
-{%- endif -%}
-
-{%- assign search = aliases | join: '" "' | prepend: '"' | append: '"' | prepend: "/research/?search=" -%}
-
-<!-- {%- capture text -%}
-  See {{ page.name | default: page.title }}'s papers on the Research page
-{%- endcapture -%} -->
-
-<!-- <p class="center">
-  {%- include link.html icon="fas fa-book-open" text=text link=search -%}
-</p> -->

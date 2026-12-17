@@ -1,0 +1,5 @@
+<svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="-36 -50 72 100" aria-hidden="true">
+  <path fill="currentColor" fill-opacity="0.22" d="M0 -15L-21.7 -2.5L-21.7 22.5L0 35L21.7 22.5L21.7 -2.5Z" />
+  <path fill="currentColor" fill-opacity="0.2" d="M0 -15L-21.7 -2.5L0 10L21.7 -2.5Z" />
+  <path fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" d="M-15 -43L-10 -43L-10 -19.2L-30.3 -7.5L-30.3 27.5L0 45L30.3 27.5L30.3 -7.5L10 -19.2L10 -43L15 -43" />
+</svg>

@@ -1,6 +1,8 @@
 ---
 title:  "Merry Christmas!"
 tag: Event
+date: 2023-12-25
+redirect_from: /2023/12/25/post03.html
 ---
 
 <div class="image-grid">

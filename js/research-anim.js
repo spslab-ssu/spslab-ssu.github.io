@@ -333,98 +333,82 @@
   // \u2500\u2500 3. column generation \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
   function columnGeneration(svg) {
     background(svg, "cg-grid");
-    var cols = [[1, 0, 0, 0, 0], [0, 1, 0, 1, 0], [0, 0, 1, 0, 1],          // initial columns
-                [1, 1, 0, 0, 1], [0, 1, 1, 1, 0], [2, 0, 1, 0, 0], [1, 0, 0, 1, 1]];  // priced in
-    var duals = [[.9, .8, .7, .6, .5], [.5, .9, .4, .8, .6], [.6, .5, .8, .4, .7], [.45, .6, .55, .7, .5], [.5, .55, .6, .6, .55]];
-    var ub = [9.0, 7.6, 6.8, 6.3, 6.1], lb = [3.4, 4.9, 5.5, 5.9, 6.1];
-    var cell = 17, cx0 = 74, cy0 = 70, gap = 25;
-    var colX = function (k) { return cx0 + gap * k; };
-    var shade = [C.pale, C.navy, C.orange];
+    var SUB = "\u2081\u2082\u2083\u2084\u2085\u2086\u2087";
+    var N0 = 3, NADD = 4, IT = 2300, T = IT * (NADD + 1) + 2200;
 
-    // RMP
-    card(svg, 22, 36, 236, 168);
-    txt(svg, 34, 56, "Restricted master (RMP)", { fill: C.navy });
-    txt(svg, 46, 190, "\u03c0", { fill: C.mid, anchor: "middle", size: 13 });
-    var dualBars = [];
-    for (var r = 0; r < 5; r++) {
-      el("rect", { x: 32, y: cy0 + r * (cell + 2), width: 26, height: cell, rx: 3, fill: C.grid }, svg);
-      dualBars.push(el("rect", { y: cy0 + r * (cell + 2), height: cell, rx: 3, fill: C.light }, svg));
-    }
-    function column(parent, a, x, y) {
-      var g = el("g", { transform: "translate(" + x + " " + y + ")" }, parent);
-      a.forEach(function (v, r) {
-        el("rect", { y: r * (cell + 2), width: cell, height: cell, rx: 3, fill: shade[Math.min(v, 2)] }, g);
-      });
-      return g;
-    }
-    var colNodes = cols.map(function (a, k) { return column(svg, a, colX(k), cy0); });
-
-    // pricing
-    card(svg, 282, 36, 178, 112);
-    txt(svg, 294, 56, "Pricing subproblem", { fill: C.navy });
-    txt(svg, 296, 88, "c\u0304 = c \u2212 \u03c0\u1d40a", { fill: C.label, size: 12.5 });
-    var rc = txt(svg, 296, 116, "", { fill: C.orange, size: 12 });
-    var pricingCol = el("g", {}, svg);
-    var cand = cols.slice(3).map(function (a) { return column(pricingCol, a, 430, 50); });
-    var okMark = el("g", { transform: "translate(438 98)" }, svg);
-    el("circle", { r: 11, fill: C.navy }, okMark);
-    el("path", { d: "M-5 0L-1.5 3.5L5 -3.5", fill: "none", stroke: C.white, "stroke-width": 2.4, "stroke-linecap": "round", "stroke-linejoin": "round" }, okMark);
-
-    // bounds
-    card(svg, 282, 162, 178, 104);
-    var px = function (k) { return 300 + 36 * k; };
-    var py = function (v) { return 256 - (v - 3) * 14; };
-    el("path", { d: "M298 256H450", stroke: C.line, "stroke-width": 1.4 }, svg);
-    var ubLine = el("polyline", { fill: "none", stroke: C.navy, "stroke-width": 2.4, "stroke-linejoin": "round" }, svg);
-    var lbLine = el("polyline", { fill: "none", stroke: C.orange, "stroke-width": 2.4, "stroke-linejoin": "round" }, svg);
-    legend(svg, 22, 288, "line", C.navy, "RMP objective (upper)");
-    legend(svg, 184, 288, "line", C.orange, "Lagrangian bound (lower)");
-
-    function stepPts(arr, n, f) {
-      var p = [];
-      for (var k = 0; k <= n; k++) {
-        p.push(px(k) + "," + py(arr[k]));
-        if (k < n) p.push(px(k + 1) + "," + py(arr[k]));
-      }
-      return p.join(" ");
+    // restricted master problem
+    var mCard = card(svg, 18, 28, 444, 118);
+    txt(svg, 30, 48, "Restricted master problem", { fill: C.navy });
+    var mStatus = txt(svg, 450, 48, "", { fill: C.muted, anchor: "end", size: 10.5 });
+    txt(svg, 34, 84, "min", { fill: C.label, size: 12.5 });
+    txt(svg, 34, 122, "s.t.", { fill: C.label, size: 12.5 });
+    txt(svg, 74, 122, "\u03a3 a \u03bb \u2265 b,   \u03bb \u2265 0", { fill: C.label, size: 12.5 });
+    var chipX = function (j) { return 72 + j * 54; };
+    var chips = [];
+    for (var j = 0; j < N0 + NADD; j++) {
+      var g = el("g", { transform: "translate(" + chipX(j) + " 66)" }, svg);
+      var r = el("rect", { width: 46, height: 26, rx: 7, "stroke-width": 1.6 }, g);
+      txt(g, 23, 17.5, "c" + SUB.charAt(j) + "\u03bb" + SUB.charAt(j), { fill: C.navy, anchor: "middle", size: 12 });
+      chips.push({ g: g, r: r });
     }
 
-    var IT = 2100, T = IT * 4 + 3200;
+    // pricing subproblem
+    var pCard = card(svg, 18, 196, 444, 72);
+    txt(svg, 30, 216, "Pricing subproblem", { fill: C.navy });
+    txt(svg, 30, 248, "min  c\u0304(a) = c(a) \u2212 \u03c0\u1d40a", { fill: C.label, size: 12.5 });
+    var pResult = txt(svg, 450, 248, "", { fill: C.orange, anchor: "end", size: 12 });
+    var ok = el("g", { transform: "translate(440 216)" }, svg);
+    el("circle", { r: 9, fill: C.navy }, ok);
+    el("path", { d: "M-4 0L-1 3L4.5 -3", fill: "none", stroke: C.white, "stroke-width": 2.2, "stroke-linecap": "round", "stroke-linejoin": "round" }, ok);
+
+    // messages between the two problems
+    el("path", { d: "M150 148V194", stroke: C.mid, "stroke-width": 1.6, "stroke-dasharray": "4 3" }, svg);
+    el("path", { d: "M145 188L150 195L155 188", fill: "none", stroke: C.mid, "stroke-width": 1.6 }, svg);
+    txt(svg, 160, 176, "duals \u03c0", { fill: C.mid, size: 11.5 });
+    el("path", { d: "M330 194V148", stroke: C.orange, "stroke-width": 1.6, "stroke-dasharray": "4 3" }, svg);
+    el("path", { d: "M325 155L330 148L335 155", fill: "none", stroke: C.orange, "stroke-width": 1.6 }, svg);
+    txt(svg, 320, 176, "new column", { fill: C.orange, anchor: "end", size: 11.5 });
+    var piTok = el("circle", { r: 5, fill: C.mid }, svg);
+    var col = el("g", {}, svg);                       // the column vector a* travelling up
+    el("rect", { x: -9, y: -15, width: 18, height: 30, rx: 4, fill: C.paleOrange, stroke: C.orange, "stroke-width": 1.8 }, col);
+    for (var q = 0; q < 3; q++) el("circle", { cx: 0, cy: -8 + q * 8, r: 2.2, fill: C.orange }, col);
+
+    legend(svg, 18, 290, "box", C.navy, "variables in master");
+    legend(svg, 170, 290, "box", C.orange, "column with c\u0304 < 0");
+    legend(svg, 330, 290, "dash", C.mid, "dual prices");
+
+    function show(n, o) { n.setAttribute("opacity", clamp(o, 0, 1)); }
     animate(svg, function (ms) {
-      var t = ms % T, k = Math.min(Math.floor(t / IT), 4), u = (t - k * IT) / IT;
-      var done = k >= 4;
-      // duals
-      var dPrev = duals[Math.max(k - 1, 0)], dNow = duals[k], w = win(u, 0, 0.25);
-      dualBars.forEach(function (b, r) {
-        var v = lerp(dPrev[r], dNow[r], k === 0 ? 1 : w);
-        b.setAttribute("x", 58 - 26 * v); b.setAttribute("width", 26 * v);
+      var t = ms % T, k = Math.min(Math.floor(t / IT), NADD), u = (t - k * IT) / IT;
+      var fin = k === NADD;
+      var nIn = N0 + k + (!fin && u > 0.8 ? 1 : 0);
+      chips.forEach(function (c, i) {
+        var fresh = i === N0 + k - 1 && u < 0.4 && k > 0 || (!fin && i === N0 + k && u > 0.8);
+        c.r.setAttribute("fill", fresh ? C.paleOrange : C.pale);
+        c.r.setAttribute("stroke", fresh ? C.orange : C.mid);
+        show(c.g, i < nIn ? 1 : 0);
       });
-      // columns already in the RMP
-      colNodes.forEach(function (n, j) {
-        var inRmp = j < 3 + k || (j === 3 + k && !done && u > 0.62);
-        n.setAttribute("opacity", inRmp ? 1 : 0);
-        if (j === 3 + k && !done && u > 0.62) n.setAttribute("opacity", win(u, 0.62, 0.7));
-      });
-      // candidate column in pricing, then flying to the RMP
-      cand.forEach(function (n, j) {
-        var on = !done && j === k;
-        n.setAttribute("opacity", on ? win(u, 0.12, 0.25) * (1 - win(u, 0.6, 0.66)) : 0);
-        if (on) {
-          var f = win(u, 0.36, 0.62);
-          n.setAttribute("transform", "translate(" + lerp(430, colX(3 + k), f) + " " + lerp(50, cy0, f) + ")");
-        }
-      });
-      rc.textContent = done ? "\u2265 0 : LP optimal" : "< 0 : add column";
-      rc.setAttribute("fill", done ? C.navy : C.orange);
-      show(rc, done ? win(t, IT * 4, IT * 4 + 300) : win(u, 0.2, 0.3));
-      show(okMark, done ? win(t, IT * 4, IT * 4 + 300) : 0);
-      // bounds
-      var n = done ? 4 : (u > 0.7 ? k + 1 : k);
-      ubLine.setAttribute("points", stepPts(ub, n));
-      lbLine.setAttribute("points", stepPts(lb, n));
-    }, IT * 4 + 1500);
-
-    function show(node, o) { node.setAttribute("opacity", clamp(o, 0, 1)); }
+      // duals go down
+      var down = win(u, 0.02, 0.24);
+      piTok.setAttribute("cx", 150); piTok.setAttribute("cy", lerp(150, 192, down));
+      show(piTok, u < 0.26 ? 1 : 0);
+      mCard.setAttribute("stroke", u < 0.08 ? C.mid : C.border);
+      pCard.setAttribute("stroke", u > 0.24 && u < 0.5 ? C.mid : C.border);
+      // pricing result
+      pResult.textContent = fin ? "c\u0304 \u2265 0 : optimal" : "c\u0304 < 0 : add column";
+      pResult.setAttribute("fill", fin ? C.navy : C.orange);
+      show(pResult, u > 0.3 && (fin || u < 0.85) ? 1 : 0);
+      show(ok, fin && u > 0.3 ? 1 : 0);
+      // new column flies from pricing into the master and becomes a variable
+      if (!fin && u > 0.4 && u < 0.82) {
+        var f = win(u, 0.45, 0.8);
+        var x = lerp(330, chipX(N0 + k) + 23, f), y = lerp(232, 79, f);
+        col.setAttribute("transform", "translate(" + x + " " + y + ")");
+        show(col, 1);
+      } else show(col, 0);
+      mStatus.textContent = fin ? "LP optimal" : (u > 0.8 ? "re-solve" : "");
+      mStatus.setAttribute("fill", fin ? C.navy : C.muted);
+    }, IT * 2 + 0.6 * IT);
   }
 
   // \u2500\u2500 4. approximate dynamic programming \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
@@ -516,173 +500,273 @@
     }, IT * paths.length + 500);
   }
 
-  // \u2500\u2500 5. two-stage stochastic programming \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
-  function stochastic(svg) {
-    background(svg, "sp-grid");
-    var d = [40, 60, 80, 100, 120], p = [.1, .2, .4, .2, .1];
-    var c = 1, q = 3;
-    var f = function (x) {
-      var e = c * x;
-      d.forEach(function (ds, i) { e += p[i] * q * Math.max(ds - x, 0); });
-      return e;
+  // small deterministic RNG so the generated tree is the same on every visit
+  function rng(a) {
+    return function () {
+      a |= 0; a = a + 0x6D2B79F5 | 0;
+      var t = Math.imul(a ^ a >>> 15, 1 | a);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
     };
-    var xStar = 80;
-
-    card(svg, 18, 28, 264, 238);
-    var root = { x: 50, y: 150 };
-    var leafY = function (i) { return 64 + 43 * i; };
-    var bx = 150, bs = 1.0;  // bar origin and scale (px per unit)
-    for (var i = 0; i < 5; i++) {
-      el("path", { d: "M" + root.x + " " + root.y + "C90 " + root.y + " 96 " + leafY(i) + " 128 " + leafY(i), fill: "none", stroke: C.light, "stroke-width": 1.5 + 12 * p[i], "stroke-linecap": "round" }, svg);
-      el("circle", { cx: 132, cy: leafY(i), r: 5.5, fill: C.soft }, svg);
-      el("rect", { x: bx, y: leafY(i) - 8, width: d[i] * bs, height: 16, rx: 4, fill: "none", stroke: C.line, "stroke-width": 1.4 }, svg);
-
-    }
-    el("rect", { x: root.x - 13, y: root.y - 13, width: 26, height: 26, rx: 6, fill: C.navy }, svg);
-    txt(svg, root.x, root.y + 4.5, "x", { fill: C.white, anchor: "middle", size: 13 });
-    txt(svg, 30, 48, "Scenario tree", { fill: C.navy });
-    txt(svg, 150, 48, "demand \u03be\u209b", { fill: C.muted, size: 11 });
-    var served = [], short = [];
-    for (i = 0; i < 5; i++) {
-      served.push(el("rect", { y: leafY(i) - 8, height: 16, rx: 4, fill: C.navy, x: bx }, svg));
-      short.push(el("rect", { y: leafY(i) - 8, height: 16, rx: 0, fill: C.orange, "fill-opacity": 0.85 }, svg));
-    }
-    var capLine = el("line", { y1: 58, y2: 256, stroke: C.navy, "stroke-width": 1.6, "stroke-dasharray": "4 3" }, svg);
-
-    // expected cost
-    card(svg, 294, 28, 168, 238);
-    txt(svg, 306, 48, "c\u00b7x + E[Q(x, \u03be)]", { fill: C.navy });
-    var fx = function (x) { return 306 + (x - 30) * 1.45; };
-    var fy = function (v) { return 236 - (v - 75) * 1.3; };
-    el("path", { d: "M302 236H454", stroke: C.line, "stroke-width": 1.4 }, svg);
-    var cp = []; for (var x = 30; x <= 130; x += 2) cp.push(fx(x) + "," + fy(f(x)));
-    el("polyline", { points: cp.join(" "), fill: "none", stroke: C.mid, "stroke-width": 2.4 }, svg);
-    var dot = el("circle", { r: 6, fill: C.orange, stroke: C.white, "stroke-width": 2 }, svg);
-    var star = el("g", {}, svg);
-    el("line", { x1: fx(xStar), x2: fx(xStar), y1: fy(f(xStar)) + 8, y2: 236, stroke: C.navy, "stroke-width": 1.4, "stroke-dasharray": "3 3" }, star);
-    txt(star, fx(xStar), 252, "x*", { fill: C.navy, anchor: "middle" });
-    legend(svg, 18, 288, "box", C.navy, "served");
-    legend(svg, 88, 288, "box", C.orange, "shortage (recourse)");
-    legend(svg, 232, 288, "dash", C.navy, "first-stage capacity x");
-
-    var T = 11000;
-    animate(svg, function (ms) {
-      var t = ms % T, x;
-      if (t < 3800) x = lerp(32, 128, win(t, 0, 3800));
-      else if (t < 5600) x = lerp(128, 58, win(t, 3800, 5600));
-      else if (t < 7200) x = lerp(58, xStar, win(t, 5600, 7200));
-      else x = xStar;
-      capLine.setAttribute("x1", bx + x * bs); capLine.setAttribute("x2", bx + x * bs);
-      for (var i = 0; i < 5; i++) {
-        var sv = Math.min(x, d[i]), sh = Math.max(d[i] - x, 0);
-        served[i].setAttribute("width", sv * bs);
-        short[i].setAttribute("x", bx + sv * bs); short[i].setAttribute("width", sh * bs);
-      }
-      dot.setAttribute("cx", fx(x)); dot.setAttribute("cy", fy(f(x)));
-      star.setAttribute("opacity", win(t, 7000, 7400));
-    }, 9000);
   }
 
-  // \u2500\u2500 6. branch and bound (maximisation) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+  // \u2500\u2500 5. stochastic programming: Benders decomposition (L-shaped) \u2500\u2500\u2500\u2500\u2500
+  function benders(svg) {
+    background(svg, "bd-grid");
+    var S = 4;
+    // master and scenario subproblems
+    card(svg, 18, 28, 196, 238);
+    txt(svg, 30, 48, "Benders decomposition", { fill: C.navy });
+    var master = el("g", {}, svg);
+    var mBox = el("rect", { x: 46, y: 62, width: 140, height: 46, rx: 10, fill: C.pale, stroke: C.navy, "stroke-width": 2 }, master);
+    txt(master, 116, 82, "Master", { fill: C.navy, anchor: "middle", size: 12 });
+    txt(master, 116, 99, "first stage x, \u03b8", { fill: C.label, anchor: "middle", size: 10.5 });
+    var subs = [], down = [], up = [];
+    for (var s = 0; s < S; s++) {
+      var x = 30 + s * 44, y = 196;
+      down.push(el("path", { d: "M" + (96 + s * 13) + " 110L" + (x + 18) + " " + (y - 4), fill: "none", stroke: C.mid, "stroke-width": 1.6, "stroke-dasharray": "4 3" }, svg));
+      up.push(el("path", { d: "M" + (x + 18) + " " + (y - 4) + "L" + (100 + s * 13) + " 110", fill: "none", stroke: C.orange, "stroke-width": 2 }, svg));
+      var g = el("g", {}, svg);
+      subs.push(el("rect", { x: x, y: y, width: 36, height: 30, rx: 7, fill: C.white, stroke: C.mid, "stroke-width": 1.8 }, g));
+      txt(g, x + 18, y + 19, "\u03be" + "\u2081\u2082\u2083\u2084".charAt(s), { fill: C.navy, anchor: "middle", size: 12 });
+    }
+    txt(svg, 116, 248, "scenario subproblems", { fill: C.label, anchor: "middle", size: 10.5 });
+    var lblDown = txt(svg, 30, 158, "x\u0302", { fill: C.mid, size: 12 });
+    var lblUp = txt(svg, 192, 158, "cut", { fill: C.orange, anchor: "end", size: 11 });
+
+    // recourse function and its cutting-plane model
+    card(svg, 226, 28, 236, 238);
+    txt(svg, 238, 48, "c\u00b7x + E[Q(x, \u03be)]", { fill: C.navy });
+    var gapTxt = txt(svg, 238, 68, "gap", { fill: C.orange, size: 10.5 });
+    var gapTrack = el("rect", { x: 270, y: 60, width: 80, height: 8, rx: 4, fill: C.grid }, svg);
+    var gapBar = el("rect", { x: 270, y: 60, height: 8, rx: 4, fill: C.orange }, svg);
+    var f = function (x) { return 0.95 * (x - 0.62) * (x - 0.62) + 0.06 * x + 0.22; };
+    var df = function (x) { return 1.9 * (x - 0.62) + 0.06; };
+    var X = function (x) { return 244 + 204 * x; };
+    var Y = function (v) { return 248 - 300 * (v - 0.16); };
+    var cp = el("clipPath", { id: "bd-plot" }, svg.querySelector("defs"));
+    el("rect", { x: 238, y: 76, width: 214, height: 176 }, cp);
+    el("path", { d: "M240 248H452", stroke: C.line, "stroke-width": 1.4 }, svg);
+    var pts = []; for (var i = 0; i <= 50; i++) pts.push(X(i / 50) + "," + Y(f(i / 50)));
+    el("polyline", { points: pts.join(" "), fill: "none", stroke: C.muted, "stroke-width": 1.8, "stroke-dasharray": "5 4" }, svg);
+    var plot = el("g", { "clip-path": "url(#bd-plot)" }, svg);
+    var model = el("polyline", { fill: "none", stroke: C.navy, "stroke-width": 2.4, "stroke-linejoin": "round" }, plot);
+    var cutLines = el("g", {}, plot);
+    var xDot = el("circle", { r: 5.5, fill: C.orange, stroke: C.white, "stroke-width": 2 }, svg);
+    var xGuide = el("line", { y2: 248, stroke: C.orange, "stroke-width": 1.2, "stroke-dasharray": "3 3" }, svg);
+    legend(svg, 18, 288, "dash", C.muted, "true recourse");
+    legend(svg, 132, 288, "line", C.orange, "optimality cut");
+    legend(svg, 250, 288, "line", C.navy, "master model (lower bound)");
+
+    // precompute iterations: master = argmin of max of cuts on [0,1]
+    var xs = [0.08], cuts = [];
+    for (var k = 0; k < 6; k++) {
+      var xk = xs[k];
+      cuts.push({ a: df(xk), b: f(xk) - df(xk) * xk });
+      var best = 0, bv = Infinity;
+      for (i = 0; i <= 400; i++) {
+        var xx = i / 400, m = -Infinity;
+        cuts.forEach(function (c) { m = Math.max(m, c.a * xx + c.b); });
+        if (m < bv) { bv = m; best = xx; }
+      }
+      xs.push(best);
+    }
+    function modelAt(n, x) { var m = -Infinity; for (var j = 0; j < n; j++) m = Math.max(m, cuts[j].a * x + cuts[j].b); return m; }
+
+    var IT = 1700, N = cuts.length, T = IT * N + 2600;
+    animate(svg, function (ms) {
+      var t = ms % T, k = Math.min(Math.floor(t / IT), N), u = (t - k * IT) / IT;
+      var done = k >= N;
+      var nCuts = done ? N : k + (u > 0.68 ? 1 : 0);
+      // messages: x\u0302 down, solve, cut up
+      down.forEach(function (d) { d.setAttribute("opacity", !done && u < 0.3 ? 1 : 0.15); });
+      up.forEach(function (d) { d.setAttribute("opacity", !done && u > 0.45 && u < 0.72 ? 1 : 0); });
+      subs.forEach(function (b) { b.setAttribute("fill", !done && u > 0.25 && u < 0.5 ? C.pale : C.white); });
+      lblDown.setAttribute("opacity", !done && u < 0.3 ? 1 : 0.3);
+      lblUp.setAttribute("opacity", !done && u > 0.45 && u < 0.72 ? 1 : 0.3);
+      mBox.setAttribute("fill", !done && u > 0.72 ? C.paleOrange : C.pale);
+      // cuts and model
+      while (cutLines.childNodes.length > nCuts) cutLines.removeChild(cutLines.lastChild);
+      for (var j = cutLines.childNodes.length; j < nCuts; j++) {
+        var c = cuts[j];
+        el("line", { x1: X(0), y1: Y(c.b), x2: X(1), y2: Y(c.a + c.b), stroke: C.orange, "stroke-width": 1.4, "stroke-opacity": 0.55 }, cutLines);
+      }
+      var mp = [];
+      if (nCuts > 0) for (var q = 0; q <= 100; q++) mp.push(X(q / 100) + "," + Y(modelAt(nCuts, q / 100)));
+      model.setAttribute("points", mp.join(" "));
+      // current first-stage decision
+      var xPrev = xs[Math.max(nCuts - 1, 0)], xNow = xs[nCuts];
+      var xv = done ? xs[N] : (u > 0.72 ? lerp(xPrev, xNow, win(u, 0.72, 0.95)) : xs[k]);
+      var yv = nCuts > 0 ? Math.max(modelAt(nCuts, xv), 0.16) : f(xv);
+      xDot.setAttribute("cx", X(xv)); xDot.setAttribute("cy", Y(f(xv)));
+      xGuide.setAttribute("x1", X(xv)); xGuide.setAttribute("x2", X(xv)); xGuide.setAttribute("y1", Y(f(xv)) + 6);
+      // gap between best upper bound and the master's lower bound
+      var ubest = Infinity; for (j = 0; j <= Math.min(nCuts, N); j++) ubest = Math.min(ubest, f(xs[j]));
+      var lbv = nCuts > 0 ? modelAt(nCuts, xs[nCuts]) : 0.16;
+      var gap = clamp((ubest - lbv) / 0.3, 0, 1);
+      gapBar.setAttribute("width", Math.max(80 * gap, 0.01));
+      gapTxt.textContent = gap < 0.02 ? "gap closed" : "gap";
+      gapTxt.setAttribute("fill", gap < 0.02 ? C.navy : C.orange);
+      gapTrack.setAttribute("opacity", gap < 0.02 ? 0 : 1);
+      gapBar.setAttribute("opacity", gap < 0.02 ? 0 : 1);
+    }, IT * N + 1200);
+  }
+
+  // \u2500\u2500 6. branch and bound: a fast-growing tree, camera zooms out \u2500\u2500\u2500\u2500\u2500\u2500
   function branchAndBound(svg) {
     background(svg, "bb-grid");
+
+    // simulate best-first B&B (maximisation, bounds normalised) once
+    var r = rng(7), MAXD = 11;
+    var nodes = [{ id: 0, d: 0, k: 0, b: 1, p: -1, kind: "open" }], open = [nodes[0]], inc = -1, ev = [];
+    while (open.length && nodes.length < 260) {
+      var bi = 0;
+      for (var i = 1; i < open.length; i++) if (open[i].b > open[bi].b) bi = i;
+      var n = open.splice(bi, 1)[0];
+      if (n.b <= inc) { n.kind = "pruned"; continue; }
+      n.kind = "branched";
+      var kids = [];
+      for (var s = 0; s < 2; s++) {
+        var c = { id: nodes.length, d: n.d + 1, k: n.k * 2 + s, p: n.id, b: n.b - (0.004 + 0.022 * r()) };
+        var q = r();
+        if (q < 0.06) c.kind = "inf";
+        else if (c.b <= inc) c.kind = "pruned";
+        else if (c.d >= MAXD || (c.d >= 4 && q < 0.06 + 0.035 * (c.d - 3))) {
+          c.kind = "int"; c.v = c.b - 0.012 * r();
+          if (c.v > inc) { inc = c.v; c.best = true; }
+        } else { c.kind = "open"; open.push(c); }
+        nodes.push(c); kids.push(c);
+      }
+      var ub = inc;
+      open.forEach(function (o) { if (o.b > ub) ub = o.b; });
+      ev.push({ node: n, kids: kids, ub: ub, lb: inc });
+    }
+    var optNode = null;
+    nodes.forEach(function (nd) { if (nd.kind === "int" && (!optNode || nd.v > optNode.v)) optNode = nd; });
+    var E = ev.length, maxD = 0;
+    nodes.forEach(function (nd) { if (nd.d > maxD) maxD = nd.d; });
+
+    // tree panel with a zooming camera
     card(svg, 18, 28, 282, 238);
     txt(svg, 30, 48, "Branch-and-bound tree", { fill: C.navy });
-
-    // nodes: step = when the node appears; kind: frac | int | inf | pruned
-    var N = [
-      { id: 0, x: 158, y: 76, v: "", kind: "frac", step: 0 },
-      { id: 1, x: 96, y: 134, v: "", kind: "frac", step: 1, p: 0, br: "\u2264 k" },
-      { id: 2, x: 222, y: 134, v: "", kind: "inf", step: 1, p: 0, br: "\u2265 k+1" },
-      { id: 3, x: 54, y: 192, v: "", kind: "int", step: 2, p: 1, br: "\u2264 k" },
-      { id: 4, x: 140, y: 192, v: "", kind: "frac", step: 2, p: 1, br: "\u2265 k+1" },
-      { id: 5, x: 104, y: 246, v: "", kind: "pruned", step: 3, p: 4, br: "\u2264 k" },
-      { id: 6, x: 190, y: 246, v: "", kind: "inf", step: 3, p: 4, br: "\u2265 k+1" }
-    ];
-    var ub = [7.78, 7.43, 7.30, 7.20], inc = [null, null, 7.20, 7.20];
-
-    var edgeG = el("g", {}, svg), nodeG = el("g", {}, svg);
-    N.forEach(function (n) {
-      if (n.p !== undefined) {
-        var pa = N[n.p];
-        n.edge = el("g", {}, edgeG);
-        el("line", { x1: pa.x, y1: pa.y + 11, x2: n.x, y2: n.y - 11, stroke: C.line, "stroke-width": 1.8 }, n.edge);
-        var mx = (pa.x + n.x) / 2, my = (pa.y + n.y) / 2;
-        txt(n.edge, mx + (n.x < pa.x ? -6 : 6), my, n.br, { fill: C.muted, anchor: n.x < pa.x ? "end" : "start", size: 10 });
-      }
-      n.g = el("g", { transform: "translate(" + n.x + " " + n.y + ")" }, nodeG);
-      n.box = el("rect", { x: -16, y: -11, width: 32, height: 22, rx: 6, fill: C.white, stroke: C.mid, "stroke-width": 1.8 }, n.g);
-      n.t = txt(n.g, 0, 4, n.kind === "inf" ? "\u2715" : "", { fill: C.navy, anchor: "middle", size: 11 });
-    });
-    function style(n, state) {
-      var b = n.box;
-      if (state === "frac") { b.setAttribute("fill", C.white); b.setAttribute("stroke", C.mid); b.setAttribute("stroke-dasharray", "none"); n.t.setAttribute("fill", C.navy); }
-      if (state === "branched") { b.setAttribute("fill", C.pale); b.setAttribute("stroke", C.mid); n.t.setAttribute("fill", C.navy); }
-      if (state === "inf" || state === "pruned") { b.setAttribute("fill", C.bg); b.setAttribute("stroke", C.line); b.setAttribute("stroke-dasharray", "3 3"); n.t.setAttribute("fill", C.muted); }
-      if (state === "int") { b.setAttribute("fill", C.orange); b.setAttribute("stroke", C.orange); n.t.setAttribute("fill", C.white); }
-      if (state === "opt") { b.setAttribute("fill", C.navy); b.setAttribute("stroke", C.navy); n.t.setAttribute("fill", C.white); }
-    }
     var status = txt(svg, 288, 48, "", { fill: C.muted, anchor: "end", size: 10.5 });
+    var cpath = el("clipPath", { id: "bb-tree" }, svg.querySelector("defs"));
+    el("rect", { x: 20, y: 56, width: 278, height: 208 }, cpath);
+    var view = el("g", { "clip-path": "url(#bb-tree)" }, svg);
+    // tidy layout: leaves get consecutive slots (DFS order), parents sit above their children
+    var LH = 30, kidsOf = {};
+    nodes.forEach(function (nd) { if (nd.p >= 0) (kidsOf[nd.p] = kidsOf[nd.p] || []).push(nd); });
+    var slot = 0;
+    (function place(nd) {
+      var ch = kidsOf[nd.id];
+      if (!ch) { nd.ux = slot++; return; }
+      ch.forEach(place);
+      nd.ux = (ch[0].ux + ch[ch.length - 1].ux) / 2;
+    })(nodes[0]);
+    nodes.forEach(function (nd) { nd.uy = nd.d * LH; });
+    var edgeG = el("g", {}, view), nodeG = el("g", {}, view);
+    nodes.forEach(function (nd) {
+      if (nd.p >= 0) nd.edge = el("line", { stroke: C.line, "stroke-width": 1.3, opacity: 0 }, edgeG);
+      nd.dot = el("circle", { "stroke-width": 1.5, opacity: 0 }, nodeG);
+    });
+    function paint(nd, state) {
+      var d = nd.dot;
+      d.setAttribute("stroke-dasharray", "none");
+      if (state === "open") { d.setAttribute("fill", C.white); d.setAttribute("stroke", C.mid); }
+      if (state === "branched") { d.setAttribute("fill", C.pale); d.setAttribute("stroke", C.mid); }
+      if (state === "inf" || state === "pruned") { d.setAttribute("fill", C.bg); d.setAttribute("stroke", C.line); d.setAttribute("stroke-dasharray", "2 2"); }
+      if (state === "int") { d.setAttribute("fill", C.orange); d.setAttribute("stroke", C.orange); }
+      if (state === "opt") { d.setAttribute("fill", C.navy); d.setAttribute("stroke", C.navy); }
+    }
 
-    // bounds
+    // bounds panel
     card(svg, 312, 28, 150, 238);
     txt(svg, 324, 48, "Bounds", { fill: C.navy });
     var gapTxt = txt(svg, 324, 70, "gap", { fill: C.orange, size: 10.5 });
-    el("rect", { x: 380, y: 62, width: 70, height: 8, rx: 4, fill: C.grid }, svg);
+    var gapTrack = el("rect", { x: 380, y: 62, width: 70, height: 8, rx: 4, fill: C.grid }, svg);
     var gapBar = el("rect", { x: 380, y: 62, height: 8, rx: 4, fill: C.orange }, svg);
-    var px = function (k) { return 334 + 36 * k; };
-    var py = function (v) { return 226 - (v - 7.1) * 180; };
-    el("path", { d: "M326 236H452", stroke: C.line, "stroke-width": 1.4 }, svg);
-    var ubLine = el("polyline", { fill: "none", stroke: C.navy, "stroke-width": 2.4, "stroke-linejoin": "round" }, svg);
-    var incLine = el("polyline", { fill: "none", stroke: C.orange, "stroke-width": 2.4, "stroke-linejoin": "round" }, svg);
-    var optDot = el("circle", { r: 5, fill: C.navy, stroke: C.white, "stroke-width": 2 }, svg);
-    legend(svg, 18, 288, "line", C.navy, "best bound (LP)");
-    legend(svg, 140, 288, "line", C.orange, "incumbent");
-    legend(svg, 236, 288, "box", C.orange, "integer");
-    legend(svg, 306, 288, "dash", C.muted, "pruned / infeasible");
+    var lo = optNode.v - 0.03;
+    var px = function (e) { return 326 + 124 * e / E; };
+    var py = function (v) { return 250 - (v - lo) / (1 - lo) * 160; };
+    el("path", { d: "M324 250H452", stroke: C.line, "stroke-width": 1.4 }, svg);
+    var ubLine = el("polyline", { fill: "none", stroke: C.navy, "stroke-width": 2.2, "stroke-linejoin": "round" }, svg);
+    var lbLine = el("polyline", { fill: "none", stroke: C.orange, "stroke-width": 2.2, "stroke-linejoin": "round" }, svg);
+    legend(svg, 18, 288, "line", C.navy, "best bound");
+    legend(svg, 112, 288, "line", C.orange, "incumbent");
+    legend(svg, 202, 288, "box", C.orange, "integer");
+    legend(svg, 272, 288, "dash", C.muted, "pruned / infeasible");
 
-    function steps(arr, n) {
-      var p = [];
-      for (var k = 0; k <= n; k++) {
-        if (arr[k] === null) continue;
-        p.push(px(k) + "," + py(arr[k]));
-        p.push((k < n ? px(k + 1) : px(k) + 22) + "," + py(arr[k]));
-      }
-      return p.join(" ");
-    }
+    var cam0 = { s: 2.6 }, camS = 1, camSy = cam0.s, camX = 0, lastT = -1;
+    var GROW = 9000, HOLD = 2600, FADE = 700, T = GROW + HOLD + FADE;
 
-    var ST = 1800, T = ST * 4 + 3000;
     animate(svg, function (ms) {
-      var t = ms % T, k = Math.min(Math.floor(t / ST), 3), u = (t - k * ST) / ST;
-      var final = t >= ST * 4;
-      N.forEach(function (n) {
-        var vis = n.step < k ? 1 : n.step === k ? win(u, 0, 0.3) : 0;
-        n.g.setAttribute("opacity", vis);
-        if (n.edge) n.edge.setAttribute("opacity", vis);
-        var st = n.kind === "frac" ? "frac" : n.kind;
-        if (n.kind === "frac" && N.some(function (c) { return c.p === n.id && c.step <= k && (c.step < k || u > 0.05); })) st = "branched";
-        if (n.kind === "pruned" && n.step === k && u < 0.55) st = "frac";
-        if (n.kind === "int" && final) st = "opt";
-        style(n, st);
+      var t = ms % T;
+      lastT = t;
+      // slow start, then explosive growth
+      var shown = Math.min(E, Math.floor(E * Math.pow(clamp(t / GROW, 0, 1), 2.3)) + 1);
+      var done = t >= GROW;
+      var visible = {}, depth = 0, focusX = 0, focusN = 0;
+      visible[0] = true;
+      for (var j = 0; j < shown; j++) {
+        ev[j].kids.forEach(function (kd) { visible[kd.id] = true; if (kd.d > depth) depth = kd.d; });
+      }
+      nodes.forEach(function (nd) {
+        var v = visible[nd.id] ? 1 : 0;
+        nd.dot.setAttribute("opacity", v);
+        if (nd.edge) nd.edge.setAttribute("opacity", v);
+        if (!v) return;
+        var st = nd.kind;
+        if (st === "branched") {
+          var expanded = false;
+          for (var m = 0; m < shown; m++) if (ev[m].node === nd) { expanded = true; break; }
+          st = expanded ? "branched" : "open";
+        }
+        if (nd.kind === "pruned" && nd.p >= 0) st = "pruned";
+        if (done && nd === optNode) st = "opt";
+        paint(nd, st);
       });
-      var msg = ["solve root LP", "branch", "new incumbent", "prune by bound"][k];
-      status.textContent = final ? "optimal" : msg;
-      status.setAttribute("fill", final ? C.navy : C.muted);
-      ubLine.setAttribute("points", steps(ub, k));
-      incLine.setAttribute("points", steps(inc, k));
-      var gap = inc[k] === null ? null : (ub[k] - inc[k]) / ub[k] * 100;
-      var g = gap === null ? 1 : gap / 7.8;
-      gapBar.setAttribute("width", Math.max(70 * g, 0.01));
+      // camera: x and y zoom out independently so the growing tree always fills the panel
+      var minX = Infinity, maxX = -Infinity;
+      nodes.forEach(function (nd) { if (visible[nd.id]) { minX = Math.min(minX, nd.ux); maxX = Math.max(maxX, nd.ux); } });
+      var tSx = Math.min(cam0.s * 18, 250 / Math.max(maxX - minX, 0.001));
+      var tSy = Math.min(cam0.s, 186 / ((depth + 0.6) * LH));
+      var tX = (minX + maxX) / 2;
+      if (reduce || t < 30) { camS = tSx; camSy = tSy; camX = tX; }
+      camS += (tSx - camS) * 0.07; camSy += (tSy - camSy) * 0.07; camX += (tX - camX) * 0.07;
+      var rr = clamp(Math.min(camS * 0.45, camSy * 0.11), 2, 9);
+      nodes.forEach(function (nd) {
+        if (!visible[nd.id]) return;
+        var sx = 159 + (nd.ux - camX) * camS, sy = 74 + nd.uy * camSy;
+        nd.dot.setAttribute("cx", sx); nd.dot.setAttribute("cy", sy); nd.dot.setAttribute("r", rr);
+        if (nd.edge) {
+          var pa = nodes[nd.p];
+          nd.edge.setAttribute("x1", 159 + (pa.ux - camX) * camS); nd.edge.setAttribute("y1", 74 + pa.uy * camSy);
+          nd.edge.setAttribute("x2", sx); nd.edge.setAttribute("y2", sy);
+        }
+      });
+      // bounds
+      var up = [], lp = [];
+      for (j = 0; j < shown; j++) {
+        up.push(px(j) + "," + py(ev[j].ub));
+        if (ev[j].lb > lo) lp.push(px(j) + "," + py(ev[j].lb));
+      }
+      ubLine.setAttribute("points", up.join(" "));
+      lbLine.setAttribute("points", lp.join(" "));
+      var last = ev[shown - 1], gap = last.lb < 0 ? 1 : clamp((last.ub - last.lb) / 0.08, 0, 1);
+      if (done) gap = 0;
+      gapBar.setAttribute("width", Math.max(70 * gap, 0.01));
       gapTxt.textContent = gap === 0 ? "gap closed" : "gap";
       gapTxt.setAttribute("fill", gap === 0 ? C.navy : C.orange);
-      optDot.setAttribute("cx", px(3)); optDot.setAttribute("cy", py(7.2));
-      optDot.setAttribute("opacity", final ? win(t, ST * 4, ST * 4 + 300) : 0);
-    }, ST * 4 + 1500);
+      gapTrack.setAttribute("opacity", gap === 0 ? 0 : 1);
+      status.textContent = done ? "optimal" : (shown < 6 ? "branching" : "exploring");
+      status.setAttribute("fill", done ? C.navy : C.muted);
+      view.setAttribute("opacity", 1 - win(t, GROW + HOLD, T));
+    }, GROW + 800);
   }
 
   var builders = {
     "cutting-plane": cuttingPlane, "robust": robust, "column-generation": columnGeneration,
-    "adp": adp, "stochastic": stochastic, "branch-and-bound": branchAndBound
+    "adp": adp, "benders": benders, "branch-and-bound": branchAndBound
   };
   function init() {
     C = isDark() ? DARK : LIGHT;
@@ -698,6 +782,19 @@
     });
   }
   document.addEventListener("themechange", init);
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
-  else init();
+  // public API so extra animation files (js/anim-*.js) can register builders:
+  //   (window.ResearchAnimQueue = window.ResearchAnimQueue || []).push(["name", function (svg, RA) { ... }]);
+  var RA = {
+    el: el, txt: txt, label: label, card: card, legend: legend, background: background, animate: animate,
+    clamp: clamp, ease: ease, lerp: lerp, win: win, rng: rng,
+    colors: function () { return C; },
+    register: function (name, fn) { builders[name] = function (svg) { fn(svg, RA); }; }
+  };
+  window.ResearchAnim = RA;
+  (window.ResearchAnimQueue || []).forEach(function (q) { RA.register(q[0], q[1]); });
+  window.ResearchAnimQueue = { push: function (q) { RA.register(q[0], q[1]); } };
+
+  // run after every deferred script has registered its builders
+  if (document.readyState === "complete") init();
+  else document.addEventListener("DOMContentLoaded", init);
 })();

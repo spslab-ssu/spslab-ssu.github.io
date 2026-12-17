@@ -1,6 +1,7 @@
 ---
 title: "여기에 뉴스 제목을 적으세요"
 tag: Conference   # Conference / Award / New Members / Event / Notice 중 하나
+date: 2026-07-01  # 글 날짜 (연-월-일). 파일은 _news/글-이름.md 로 저장합니다 (파일 이름에 날짜를 넣지 않습니다)
 ---
 
 여기에 본문을 적습니다. 일반 문장으로 자유롭게 작성하면 됩니다.

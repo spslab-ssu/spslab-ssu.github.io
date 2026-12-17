@@ -5,74 +5,24 @@
 @import "theme";
 @import "mixins";
 
+// plain bar aligned to the page column: logo left, nav right, hairline below
 header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
   display: flex;
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  gap: 20px;
-  padding: 30px;
-  color: $white;
-  background: linear-gradient(135deg, $indigo-900 0%, $blue-gray-900 100%);
-  box-shadow: $shadow;
-  border-bottom: 3px solid $accent;
+  gap: 8px 24px;
+  padding: 14px 40px; // fallback
+  padding: 14px Max(40px, calc((100% - #{$page}) / 2));
+  color: var(--fg);
+  background: var(--surface);
+  border-bottom: 1px solid var(--g-200);
 
   & * {
     font-family: $sans;
-  }
-
-  .logo_row {
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
-    gap: 20px;
-
-    .logo {
-      max-width: 100%;
-      height: 50px;
-    }
-
-    .logo_text {
-      display: flex;
-      justify-content: flex-start;
-      flex-direction: column;
-      gap: 5px;
-      line-height: $spacing - 0.3;
-
-      .logo_title {
-        font-size: 1.5rem;
-      }
-
-      .logo_subtitle {
-        font-size: 0.9rem;
-        font-style: italic;
-        color: $light-blue-200;
-      }
-    }
-  }
-
-  .nav_row {
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
-    gap: 15px;
-    font-weight: $regular;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-
-    .link {
-      margin: 0;
-      font-size: 1rem;
-    }
-
-    &:hover .link {
-      opacity: 0.25;
-    }
-
-    .link:hover {
-      opacity: 1;
-    }
-
   }
 
   a {
@@ -80,32 +30,72 @@ header {
     text-decoration: none;
   }
 
-  // screen width where nav bar wraps to under logo
-  // adjust based on width of your lab name and nav bar
-  @media (max-width: 1000px) {
-    flex-direction: column;
-    align-items: stretch;
-  }
+  .logo_row {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
 
-  // screen width where logo and nav bar go from horizontal to vertical
-  // adjust based on width of your lab name and nav bar
-  @media (max-width: 700px) {
-    .logo_row {
-      flex-direction: column;
-
-      .logo_text {
-        text-align: center;
-        align-items: center;
-      }
+    .logo {
+      width: 30px;
+      height: 30px;
+      color: var(--ink);
+      overflow: visible;
     }
 
-    .nav_row {
+    .logo_text {
+      display: flex;
       flex-direction: column;
-      justify-content: center;
+      gap: 1px;
+      line-height: 1.2;
+    }
 
-      .link {
-        width: 100%;
-      }
+    .logo_title {
+      font-size: 1.08rem;
+      font-weight: $semi-bold;
+      letter-spacing: -0.01em;
+      color: var(--fg);
+    }
+
+    .logo_subtitle {
+      font-size: 0.74rem;
+      color: var(--g-500);
+    }
+  }
+
+  .nav_row {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px 22px;
+  }
+
+  .nav_link {
+    padding: 6px 0 4px;
+    border-bottom: 2px solid transparent;
+    font-size: 0.93rem;
+    font-weight: $medium;
+    color: var(--g-700);
+    word-break: keep-all;
+    transition: color $fast, border-color $fast;
+
+    &:hover {
+      color: var(--ink);
+    }
+
+    &[data-active="true"] {
+      color: var(--ink);
+      font-weight: $semi-bold;
+      border-bottom-color: var(--ink);
+    }
+  }
+
+  // narrow screens: nav drops under the logo and the bar scrolls with the page
+  @media (max-width: 900px) {
+    position: static;
+    padding: 14px 24px;
+
+    .nav_row {
+      gap: 2px 18px;
     }
   }
 }

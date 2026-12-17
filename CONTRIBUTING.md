@@ -2,8 +2,8 @@
 
 | 항목    | 편집하는 곳                                          | 템플릿                 |
 | ------- | ---------------------------------------------------- | ---------------------- |
-| 새 멤버 | `_members/` 에 `.md` 추가 (+ `images/members/` 사진) | `_templates/member.md` |
-| 새 뉴스 | `_posts/` 에 `.md` 추가 (+ `images/posts/` 사진)     | `_templates/post.md`   |
+| 새 멤버 | 학부연구생은 `_undergrads/`, 대학원생은 `_members/` 에 `.md` 추가 (+ `images/members/` 사진) | `_templates/member.md` |
+| 새 뉴스 | `_news/` 에 `.md` 추가 (+ `images/posts/` 사진)      | `_templates/post.md`   |
 
 > HTML 을 직접 만질 필요가 없습니다. 목록과 개수는 자동으로 만들어집니다.
 
@@ -18,7 +18,7 @@
 **새 파일을 추가할 때 (멤버·뉴스):**
 
 1. 오른쪽 위 **`Add file ▾` → `Create new file`** 클릭.
-2. 파일 이름 칸에 **폴더 경로까지** 입력합니다. 예: `_members/gildong_hong.md`
+2. 파일 이름 칸에 **폴더 경로까지** 입력합니다. 예: `_undergrads/gildong_hong.md`
    (슬래시 `/` 를 넣으면 그 폴더 안에 자동으로 만들어집니다.)
 3. 아래 큰 칸에 템플릿을 붙여넣고 값을 채웁니다.
 4. 페이지 맨 아래 초록색 **`Commit changes…`** 버튼 클릭.
@@ -53,7 +53,7 @@ git pull
 git checkout -b add-member-gildong
 
 # 3) 파일을 추가/수정하고 사진을 복사합니다
-#    (_members/, _posts/, images/… 등)
+#    (_undergrads/, _members/, _news/, images/… 등)
 
 # 4) 변경 사항 기록(commit)
 git add .
@@ -70,7 +70,8 @@ git push -u origin add-member-gildong
 
 ## ① 새 멤버
 
-`_members/gildong_hong.md` 생성 (영문 소문자, 공백 대신 `_`):
+학부연구생은 `_undergrads/gildong_hong.md`, 대학원생은 `_members/gildong_hong.md` 생성 (영문 소문자, 공백 대신 `_`).
+학부연구생은 Members 목록에 사진·이름·이메일만 표시되고 개인 페이지는 만들어지지 않습니다. 대학원생은 본문(약력)이 개인 페이지에 표시됩니다.
 
 ```markdown
 ---
@@ -92,14 +93,17 @@ links:
 
 사진(정사각형 권장)은 `images/members/` 에. 파일만 추가하면 Members 페이지에 자동 표시됩니다.
 졸업 시에는 `role` 을 `alum_ug` 로 바꾸고, `members/index.md` 의 Past Members 에 이름을 옮겨 적습니다.
+학부연구생이 대학원에 진학하면 파일을 `_undergrads/` 에서 `_members/` 로 옮기고 `role` 을 `grad` 로 바꿉니다.
 
 ## ② 새 뉴스
 
-`_posts/YYYY-MM-DD-slug.md` 생성 (날짜 필수, **미래 날짜는 안 보임**):
+`_news/글-이름.md` 생성 (파일 이름은 내용이 드러나게, 예: `kiie-busan.md`. 날짜는 파일 이름이 아니라 글 머리말의 `date:` 에 적습니다):
 
 ```markdown
 ---
 title: "이혁진 연구원, 우수논문상 수상"
+tag: Award # Conference / Award / New Members / Event / Notice
+date: 2026-07-01
 ---
 
 SPS Lab 이혁진 연구원이 … 수상하였습니다.

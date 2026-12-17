@@ -24,10 +24,11 @@ The site is built to `_site/` directory.
 ## Architecture
 
 ### Content Structure
-- **`_members/`** - Lab member profiles (markdown files with YAML front matter)
+- **`_members/`** - Professor and graduate student profiles (markdown files with YAML front matter; each gets its own page)
+- **`_undergrads/`** - Undergraduate researchers (same front matter; listed on the Members page only, no individual pages)
   - `role` field determines display category (prof, ug, etc.)
   - Member roles defined in `_data/roles.yaml`
-- **`_posts/`** - News/blog posts (date-prefixed: `YYYY-MM-DD-title.md`)
+- **`_news/`** - News posts (`news` collection; descriptive filename without a date, e.g. `kiie-gyeongju.md`; the date goes in front matter)
 - **Page directories** (`research/`, `members/`, `contact/`, `news/`, `home/`) - Each contains `index.md`
 
 ### Data Files (`_data/`)
@@ -61,7 +62,7 @@ Main config in `_config.yaml`:
 ## Adding Content
 
 ### New Member
-Create `_members/firstname-lastname.md`:
+Create `_undergrads/firstname_lastname.md` for an undergraduate researcher, or `_members/firstname_lastname.md` for a graduate student:
 ```yaml
 ---
 name: Full Name
@@ -74,10 +75,12 @@ Bio content here...
 ```
 
 ### New Post
-Create `_posts/YYYY-MM-DD-slug.md`:
+Create `_news/descriptive-name.md` (no date in the filename; the page is served at `/news/descriptive-name/`):
 ```yaml
 ---
 title: "Post Title"
+tag: Conference  # one of _data/news_tags.yaml
+date: 2026-06-01
 ---
-Content here...
+Text first, then images...
 ```

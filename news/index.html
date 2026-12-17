@@ -7,7 +7,7 @@ nav:
 ---
 
 {%- comment -%}
-_posts/ 의 글이 연도별로 자동 정리됩니다.
+_news/ 의 글이 연도별로 자동 정리됩니다. 파일명은 글-이름.md (날짜 없음), 날짜는 글 머리말의 date: 에 적습니다.
 글 본문은 "텍스트 → 사진" 순서로 쓰면 텍스트는 가운데에, 사진은 오른쪽에 표시됩니다.
 가장 최근 연도만 펼쳐져 있고, 지난 연도는 연도 제목을 눌러 펼칠 수 있습니다.
 New Members 태그 글은 제목 없이 본문만 표시됩니다.
@@ -15,12 +15,10 @@ New Members 태그 글은 제목 없이 본문만 표시됩니다.
 태그(tag:)와 아이콘은 \_data/news_tags.yaml 에 정의되어 있습니다.
 {%- endcomment -%}
 
-<h1><i class="fas fa-bullhorn section-icon"></i> News</h1>
-
-{% include section.html %}
+<h1>News</h1>
 
 <div class="nw-page">
-{%- assign years = site.posts | group_by_exp: "p", "p.date | date: '%Y'" %}
+{%- assign years = site.news | sort: "date" | reverse | group_by_exp: "p", "p.date | date: '%Y'" %}
 {%- for year in years %}
 
   <details class="nw-year"{% if forloop.first %} open{% endif %}>

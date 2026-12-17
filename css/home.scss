@@ -34,13 +34,9 @@ $radius: 10px;
   text-align: center;
 }
 
-// ── HERO: text left, live optimisation animation right ───────────────
+// ── HERO: text only, left-aligned ────────────────────────────────────
 .hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-  align-items: center;
-  gap: 56px;
-  padding: 24px 0 8px;
+  padding: 16px 0 8px;
   text-align: left;
 
   .hero_lab {
@@ -64,7 +60,7 @@ $radius: 10px;
 
   .hero_desc {
     margin: 0;
-    max-width: 560px;
+    max-width: 720px;
     font-size: 1.02rem;
     line-height: 1.85;
     color: var(--g-700);
@@ -76,29 +72,11 @@ $radius: 10px;
       font-weight: $semi-bold;
     }
   }
-
-  .hero_visual svg {
-    display: block;
-    width: 100%;
-    height: auto;
-    border-radius: 14px;
-    border: 1px solid var(--g-200);
-    box-shadow: 0 1px 2px rgba(var(--shadow-rgb), 0.05), 0 18px 40px -20px rgba(var(--shadow-rgb), 0.35);
-
-    .lbl {
-      font-family: $sans;
-    }
-  }
 }
 
 @media (max-width: 900px) {
-  .hero {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 28px;
-
-    .hero_title {
-      font-size: 2.5rem;
-    }
+  .hero .hero_title {
+    font-size: 2.5rem;
   }
 }
 
@@ -106,7 +84,7 @@ $radius: 10px;
 .highlight-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 20px;
+  gap: 16px;
   max-width: $page;
   margin: 0 auto;
   text-align: left;
@@ -116,50 +94,51 @@ $radius: 10px;
   display: flex;
   flex-direction: column;
   gap: 10px;
-  padding: 26px 24px;
+  padding: 20px;
   background: var(--surface);
   border: 1px solid var(--g-200);
-  border-top: 3px solid $accent;
   border-radius: $radius;
-  box-shadow: $shadow-soft;
   text-decoration: none;
   color: var(--g-900);
-  transition: transform $fast, box-shadow $fast, border-color $fast;
+  transition: border-color $fast;
 
   .hc_icon {
-    width: 46px;
-    height: 46px;
+    width: 38px;
+    height: 38px;
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 12px;
+    border-radius: 9px;
     background: var(--accent-bg);
     color: var(--accent-fg);
-    font-size: 1.2rem;
-    margin-bottom: 2px;
+    font-size: 0.98rem;
+    margin-bottom: 4px;
   }
 
   .hc_sub {
     font-family: $sans;
-    font-weight: $semi-bold;
+    font-weight: $medium;
     font-size: 0.78rem;
-    letter-spacing: 0.4px;
-    text-transform: uppercase;
-    color: $accent;
+    color: var(--g-500);
     margin-bottom: -6px;
   }
 
   .hc_title {
     font-family: $sans;
     font-weight: $semi-bold;
-    font-size: 1.05rem;
-    color: $ink;
+    font-size: 1rem;
+    line-height: 1.45;
+    color: var(--fg);
+    word-break: keep-all;
+    transition: color $fast;
   }
 
   &:hover {
-    transform: translateY(-4px);
-    box-shadow: $shadow-hover;
-    color: var(--g-900);
+    border-color: var(--ink);
+
+    .hc_title {
+      color: $ink;
+    }
   }
 }
 
@@ -215,18 +194,19 @@ $radius: 10px;
 .cta-band {
   text-align: left;
 
+  // same voice as an h2 section title
   .cta_title {
     font-family: $sans;
     font-weight: $semi-bold;
-    font-size: 1.5rem;
+    font-size: 1.3rem;
     letter-spacing: -0.01em;
     color: var(--fg);
-    margin: 0 0 10px;
+    margin: 0 0 18px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--g-200);
 
     i {
-      margin-right: 8px;
-      color: var(--ink);
-      font-size: 1.2rem;
+      display: none;
     }
   }
 
@@ -242,8 +222,8 @@ $radius: 10px;
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    padding: 9px 20px;
-    border-radius: 999px;
+    padding: 8px 18px;
+    border-radius: 8px;
     border: 1px solid var(--g-300);
     background: var(--surface);
     color: var(--ink);

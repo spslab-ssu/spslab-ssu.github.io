@@ -13,9 +13,7 @@ nav:
 
 {%- assign groups = "ssu|Soongsil University,snu|Seoul National University" | split: "," -%}
 
-<h1><i class="fas fa-folder-open section-icon"></i> Research Projects</h1>
-
-{% include section.html %}
+<h1>Projects</h1>
 
 <div class="pj-page">
 {%- for g in groups %}
@@ -29,7 +27,7 @@ nav:
   </div>
 
   {%- for p in items %}
-  <article class="pj{% unless p.image %} pj--noimg{% endunless %}">
+  <article class="pj{% unless p.figure %} pj--noimg{% endunless %}">
     <ul class="pj_meta">
       <li class="pj_period"><i class="far fa-calendar"></i> {{ p.period }}</li>
       <li><i class="fas {% case p.sponsor_type %}{% when 'company' %}fa-building{% when 'school' %}fa-school{% else %}fa-landmark{% endcase %}"></i> {{ p.sponsor }}</li>
@@ -46,10 +44,8 @@ nav:
       <div class="pj_tags">{% include research-tags.html tags=p.tags %}</div>
       {%- endif %}
     </div>
-    {%- if p.image %}
-    <figure class="pj_fig">
-      <img src="{{ p.image | relative_url }}" alt="" loading="lazy">
-    </figure>
+    {%- if p.figure %}
+    <figure class="pj_fig">{% include projects/{{ p.figure }}.svg %}</figure>
     {%- endif %}
   </article>
   {%- endfor %}

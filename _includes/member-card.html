@@ -1,0 +1,31 @@
+{%- comment -%}
+  Members 페이지의 구성원 한 명 (사진 + 이름 + 이메일). include.member = _members/ 또는 _undergrads/ 의 문서.
+  _members/ 의 구성원(교수·대학원생)은 이름과 사진을 누르면 개인 페이지로 이동합니다.
+  _undergrads/ 의 구성원(학부연구생)은 개인 페이지가 없어 링크가 붙지 않습니다.
+{%- endcomment -%}
+{%- assign m = include.member -%}
+{%- assign email = m.links.email | split: " " | first -%}
+{%- assign has_page = false -%}
+{%- if m.collection == "members" -%}{%- assign has_page = true -%}{%- endif -%}
+<div class="mb-card">
+  {%- if has_page %}
+  <a class="mb-photo" href="{{ m.url | relative_url }}" tabindex="-1" aria-hidden="true">
+  {%- else %}
+  <span class="mb-photo">
+  {%- endif %}
+    <img src="{{ m.image | relative_url }}" alt="" loading="lazy" onerror="this.src = '{{ 'images/placeholder.svg' | relative_url }}'; this.onerror = null;">
+  {%- if has_page %}</a>{% else %}</span>{% endif %}
+  <div class="mb-info">
+    {%- if has_page %}
+    <a class="mb-name" href="{{ m.url | relative_url }}">{{ m.name }}</a>
+    {%- else %}
+    <span class="mb-name">{{ m.name }}</span>
+    {%- endif %}
+    {%- if m.description and m.description != "" %}
+    <span class="mb-desc">{{ m.description }}</span>
+    {%- endif %}
+    {%- if email %}
+    <a class="mb-mail" href="mailto:{{ email }}">{{ email }}</a>
+    {%- endif %}
+  </div>
+</div>

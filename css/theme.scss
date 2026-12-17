@@ -1,8 +1,9 @@
 // colors for links, tags, etc.
 // see palettes.scss for available colors
-$accent: $light-blue-500;
-$light-accent: $light-blue-200;
-$dark-accent: $light-blue-900;
+// the one highlight colour is navy (--ink, defined per light/dark mode in theme-mode.scss)
+$accent: var(--ink);
+$light-accent: var(--accent-bg);
+$dark-accent: var(--ink);
 
 // font types
 // also see /_includes/fonts.html to change fonts

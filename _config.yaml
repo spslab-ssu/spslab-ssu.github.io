@@ -41,16 +41,40 @@ defaults:
       type: "members"
     values:
       layout: member
-  # markdown files in /_posts
+  # markdown files in /_news (News 글)
   - scope:
-      type: "posts"
+      type: "news"
     values:
       layout: post
 
 # collections
 collections:
+  # 교수·대학원생: 개인 페이지가 만들어집니다 (/members/이름.html)
   members:
     output: true
+  # 학부연구생: 개인 페이지 없이 Members 목록에만 표시됩니다
+  undergrads:
+    output: false
+  # News 글: _news/글-이름.md (파일명에 날짜 없음, 날짜는 글 머리말의 date:)
+  news:
+    output: true
+    permalink: /news/:name/
+
+# RSS (/feed.xml) 를 News 글로 생성
+feed:
+  path: /feed/posts.xml
+  collections:
+    news:
+      path: /feed.xml
+
+# 사이트에 내보내지 않는 파일 (작업용 문서·스크립트). 저장소에는 그대로 남습니다.
+exclude:
+  - CLAUDE.md
+  - CONTRIBUTING.md
+  - README.md
+  - auto-cite
+  - Gemfile
+  - Gemfile.lock
 
 # sass settings
 sass:

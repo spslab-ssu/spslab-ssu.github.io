@@ -1,0 +1,203 @@
+---
+---
+
+@import "palettes";
+@import "theme";
+@import "mixins";
+
+// ── Join page ──
+.jn-lead {
+  max-width: 820px;
+
+  .jn-sub {
+    margin: -14px 0 18px;
+    font-family: $sans;
+    font-size: 1.05rem;
+    font-weight: $semi-bold;
+    color: var(--ink);
+  }
+}
+
+// in-page links
+.jn-toc,
+.jn-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-family: $sans;
+
+  a {
+    padding: 4px 12px;
+    border: 1px solid var(--g-300);
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: $medium;
+    color: var(--ink);
+    text-decoration: none;
+    transition: border-color $fast, background $fast;
+
+    &:hover {
+      border-color: var(--ink);
+      background: var(--accent-bg);
+    }
+  }
+}
+
+.jn-toc {
+  margin-top: 20px;
+}
+
+// anchors land below the sticky header
+#guide,
+#activities,
+#qualifications,
+#apply {
+  scroll-margin-top: 84px;
+}
+
+// ── numbered steps ──
+ol.jn-steps {
+  list-style: none;
+  margin: 22px 0;
+  padding: 0;
+  counter-reset: jn-step;
+
+  > li {
+    position: relative;
+    margin: 0;
+    padding: 0 0 26px 48px;
+    counter-increment: jn-step;
+
+    &:last-child {
+      padding-bottom: 0;
+    }
+
+    &::before {
+      content: counter(jn-step);
+      position: absolute;
+      left: 0;
+      top: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--accent-bg);
+      color: var(--accent-fg);
+      font-family: $sans;
+      font-size: 0.85rem;
+      font-weight: $semi-bold;
+    }
+
+    > p {
+      margin: 6px 0 0;
+      font-size: 0.95rem;
+      color: var(--g-700);
+    }
+
+    > .jn-links {
+      margin-top: 12px;
+    }
+  }
+}
+
+.jn-step_title {
+  font-family: $sans;
+  font-size: 1.02rem;
+  font-weight: $semi-bold;
+  color: var(--fg);
+  line-height: 28px;
+}
+
+.jn-step_note {
+  margin-left: 8px;
+  font-size: 0.8rem;
+  font-weight: $regular;
+  color: var(--g-500);
+}
+
+ol.jn-steps > li > p.jn-ref {
+  font-family: $sans;
+  font-size: 0.88rem;
+  color: var(--g-800);
+}
+
+// ── activities | benefits ──
+.jn-cols {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.jn-col {
+  padding: 20px 24px;
+  border: 1px solid var(--g-200);
+  border-radius: 10px;
+
+  .jn-col_title {
+    margin-bottom: 10px;
+    font-family: $sans;
+    font-size: 0.95rem;
+    font-weight: $semi-bold;
+    color: var(--ink);
+  }
+
+  ul {
+    margin: 0;
+  }
+
+  li {
+    word-break: keep-all;
+  }
+
+  a {
+    color: var(--ink);
+  }
+
+  // keep "(2024, 2025)" on one line
+  .jn-yr {
+    white-space: nowrap;
+  }
+}
+
+// ── qualifications ──
+ul.jn-checks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  li {
+    position: relative;
+    margin: 0;
+    padding: 6px 0 6px 28px;
+
+    &::before {
+      content: "\f00c"; // check
+      position: absolute;
+      left: 2px;
+      top: 9px;
+      font-family: "Font Awesome 6 Free", "Font Awesome 5 Free";
+      font-weight: 900;
+      font-size: 0.78rem;
+      color: var(--ink);
+    }
+
+    strong {
+      margin-right: 8px;
+      color: var(--ink);
+    }
+  }
+}
+
+@media (max-width: 1000px) {
+  .jn-cols {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 800px) {
+  ol.jn-steps > li {
+    padding-left: 40px;
+  }
+}

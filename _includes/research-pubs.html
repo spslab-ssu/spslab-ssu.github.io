@@ -1,0 +1,20 @@
+{%- comment -%}
+  Research 페이지의 분야별 "대표 논문". include.tag = 분야 태그 (io, du, sps, energy, scm).
+  _data/publications.yaml 에서 `featured: <태그>` 가 붙은 논문을 목록 순서대로 보여 줍니다.
+{%- endcomment -%}
+{%- assign rp_tag = include.tag -%}
+{%- assign rp_data = site.data.publications -%}
+{%- assign rp_list = rp_data.journal_intl | concat: rp_data.journal_dom | concat: rp_data.wip | where_exp: "p", "p.featured contains rp_tag" -%}
+{%- if rp_list.size > 0 -%}
+<div class="rs-pubs">
+<div class="rs-pubs_cap">대표 논문</div>
+<ul>
+{%- for pub in rp_list %}
+<li>
+{%- if pub.doi %}<a class="rs-pubs_title" href="https://doi.org/{{ pub.doi }}">{{ pub.title }}</a>{% else %}<span class="rs-pubs_title">{{ pub.title }}</span>{% endif %}
+<span class="rs-pubs_meta">{% if pub.venue %}{{ pub.venue }} · {{ pub.detail | slice: -4, 4 }}{% elsif pub.status == "review" %}Under review{% elsif pub.status == "accepted" %}Accepted{% else %}Working paper{% endif %}</span>
+</li>
+{%- endfor %}
+</ul>
+</div>
+{%- endif -%}

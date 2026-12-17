@@ -3,6 +3,7 @@ name: Gildong Hong                    # 표시 이름 (영문 권장). 한글 �
 image: images/members/gildong_hong.jpg # 사진 경로. 사진을 먼저 images/members/ 에 올린 뒤 파일명을 맞추세요
 description:                          # 보통 비워둡니다 (이름 아래 한 줄 부가설명이 필요할 때만 사용)
 role: ug                              # prof(교수) / grad(대학원생) / ug(학부연구생) 중 하나
+                                      # 학부연구생은 _undergrads/ 에, 대학원생은 _members/ 에 저장합니다
 links:
   email: gildong@soongsil.ac.kr       # 이메일 (선택). 없으면 이 줄을 지우세요
 ---

@@ -14,6 +14,7 @@
 #   • 제목/저널명/도시 등에 콜론( : )이나 특수문자가 있으면 따옴표로 감싸세요.
 #   • venue = 저널명 또는 학회명, detail = 권(호), 페이지, 월. 연도 (또는 도시, 월. 연도)
 #   • tags 는 연구 분야 태그 (io, du, sps, energy, scm, etc — _data/research_tags.yaml). 학술대회 논문에는 붙이지 않습니다.
+#   • featured 는 (선택) Research 페이지의 해당 분야 아래 "대표 논문"으로 표시할 때 그 분야 태그를 적습니다. 예) featured: io  (분야마다 2편 정도). 두 분야에 넣으려면 featured: [du, scm]
 #   • figure 는 (선택) _includes/pubs/<이름>.svg 그림 (페이지에 직접 삽입). image 는 (선택) 일반 이미지 경로.
 #   • doi 는 "10." 으로 시작하는 번호만 적으면 링크가 자동으로 만들어집니다. 없으면 그 줄을 지웁니다.
 # ============================================================
@@ -24,10 +25,17 @@
 #   status: review    → "under review"(심사 중) 배지
 #   status 줄 자체를 지우면 → 제목만 표시
 wip:
+  - title: "Integrated Scheduling and Event-Driven Rescheduling of Mobile Charging Robots in Public Parking Facilities"
+    tags: [io, energy]
+    featured: energy
+    status: review
+  - title: "On the Computational Complexity of Multi-Level Uncapacitated Lot Sizing with an Assembly Structure"
+    tags: [io, sps]
+    status: review
+  - title: "A Branch-and-Price Algorithm for Dynamic Layout Design of Reconfigurable Manufacturing Systems"
+    tags: [io, sps]
   - title: "A Robust Optimization Approach for Multi-Pack Battery Scheduling under Efficiency and State-of-Charge Uncertainty"
     tags: [du, energy]
-  - title: "Optimization of Electric Vehicle Charging Schedules with Mobile Charging Robots"
-    tags: [io, energy]
   - title: "Optimization of Electric Vehicle Battery Swapping Station Operations with State-of-Health Considerations"
     tags: [io, energy]
 
@@ -37,6 +45,7 @@ journal_intl:
   
   - title: "Closed-Loop Supply Chain Model with Third-Party Logistics–Based Return Management System"
     tags: [du, scm]
+    featured: scm
     authors:
       - S. Yoon
       - { name: Y. Lee, me: true, corr: true }
@@ -48,6 +57,7 @@ journal_intl:
 
   - title: "Two-stage Robust Optimization Approach for Integrated Supply Chain Planning with Hybrid-dark Stores"
     tags: [du, scm]
+    featured: [du, scm]
     authors:
       - Y. Shin
       - { name: Y. Lee, me: true, corr: true }
@@ -89,6 +99,7 @@ journal_intl:
 
   - title: "A Branch-and-Price Algorithm for the Parallel-line Lot-sizing and Scheduling Problem in Flat-panel Display Manufacturing Process"
     tags: [io, sps]
+    featured: io
     authors:
       - S. Oh
       - J. Jeong
@@ -112,6 +123,7 @@ journal_intl:
 
   - title: "A Robust Optimization Approach for E-bus Charging and Discharging Scheduling with Vehicle-to-Grid Integration"
     tags: [du, energy]
+    featured: [du, energy]
     authors:
       - { name: M. Kang, me: true}
       - { name: B. Lee, me: true}
@@ -123,6 +135,7 @@ journal_intl:
 
   - title: "Capacity Estimation for Semiconductor Wafer Fabrication Facilities via an Optimization Model based on Flexible Lead Times"
     tags: [io, sps]
+    featured: sps
     authors:
       - S. Hong
       - { name: Y. Lee, me: true, corr: true }
@@ -134,6 +147,7 @@ journal_intl:
 
   - title: "Valid Inequalities and Extended Formulations for Lot-sizing and Scheduling Problem with Sequence-dependent Setups"
     tags: [io, sps]
+    featured: io
     authors:
       - { name: Y. Lee, me: true }
       - { name: K. Lee, corr: true }
@@ -144,6 +158,7 @@ journal_intl:
 
   - title: "New Integer Optimization Models and an Approximate Dynamic Programming Algorithm for the Lot-sizing and Scheduling Problem with Sequence-dependent Setups"
     tags: [io, du, sps]
+    featured: sps
     authors:
       - { name: Y. Lee, me: true }
       - { name: K. Lee, corr: true }

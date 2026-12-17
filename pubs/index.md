@@ -12,7 +12,7 @@ nav:
 상단의 개수(숫자)도 자동으로 다시 계산됩니다. 이 파일은 보통 건드릴 필요가 없습니다.
 {%- endcomment -%}
 
-<h1><i class="fas fa-book-open section-icon"></i> Publications</h1>
+<h1>Publications</h1>
 
 <div class="rfilter" role="group" aria-label="Filter by research area">
   <button type="button" class="rtag rtag--all is-active" data-tag="">All</button>
@@ -31,13 +31,15 @@ nav:
 {%- for pub in site.data.publications.wip %}
   <li data-tags="{{ pub.tags | join: ' ' }}"><div>
     <div class="pub_title">{{ pub.title }}</div>
-    {%- if pub.tags %}
-    <div class="pub_tags">{% include research-tags.html tags=pub.tags filter=true %}</div>
-    {%- endif %}
-    {%- if pub.status == "accepted" %}
-    <div class="pub_meta"><span class="pub_tag">accepted</span></div>
-    {%- elsif pub.status == "review" %}
-    <div class="pub_meta"><span class="pub_tag is-review">under review</span></div>
+    {%- if pub.tags or pub.status %}
+    <div class="pub_tags">
+      {%- if pub.status == "accepted" %}
+      <span class="pub_tag">accepted</span>
+      {%- elsif pub.status == "review" %}
+      <span class="pub_tag is-review">under review</span>
+      {%- endif %}
+      {% include research-tags.html tags=pub.tags filter=true %}
+    </div>
     {%- endif %}
   </div></li>
 {%- endfor %}

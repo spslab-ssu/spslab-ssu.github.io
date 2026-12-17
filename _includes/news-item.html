@@ -1,11 +1,13 @@
 {%- comment -%}
   News 항목 하나 (News 페이지와 홈 화면 공용). include.post = 글.
   본문에서 텍스트와 사진을 분리해 텍스트는 가운데, 사진은 오른쪽에 표시합니다.
+  글 머리말에 summary: 가 있으면 목록에는 요약만 보이고, 제목을 누르면 글 전체 페이지로 갑니다 (모집 공고처럼 긴 글용).
 {%- endcomment -%}
 {%- assign post = include.post -%}
 {%- assign text = post.content | split: '<!--' | first | split: '<div class="image-grid' | first | split: '<img' | first | strip -%}
 {%- assign tail = text | slice: -3, 3 -%}
 {%- if tail == "<p>" -%}{%- assign cut = text | size | minus: 3 -%}{%- assign text = text | slice: 0, cut | strip -%}{%- endif -%}
+{%- if post.summary -%}{%- assign text = post.summary | prepend: "<p>" | append: "</p>" -%}{%- endif -%}
 {%- assign srcs = "" -%}
 {%- assign parts = post.content | split: 'src="' -%}
 {%- for part in parts offset: 1 -%}
@@ -24,7 +26,7 @@
   <div class="nw_body">
     {%- if post.tag == "New Members" %}
     {%- comment %} New Members 글은 제목 없이 본문만 표시 {% endcomment %}
-    {%- elsif n > 0 %}
+    {%- elsif n > 0 or post.summary %}
     <a class="nw_title is-link" href="{{ post.url | relative_url }}">{{ post.title }}<i class="fas fa-arrow-right"></i></a>
     {%- else %}
     <div class="nw_title">{{ post.title }}</div>

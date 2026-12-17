@@ -26,4 +26,4 @@ links:
 
 ### Education
 - **Mar. 2026 - Present.** MS Student, Department of Industrial and Information Systems Engineering, Soongsil University
-- **Feb. 2026**: BS, Department of Industrial and Information Systems Engineering, Soongsil University
+- **Feb. 2026.** BS, Department of Industrial and Information Systems Engineering, Soongsil University

@@ -1,0 +1,43 @@
+<svg role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300">
+  <!-- EV charging station with bidirectional (V2G) chargers: cars in elevation rows; parking time windows (arrival/departure) as bars with scheduled charge (teal, low price) and discharge (orange, high price) against a price signal -->
+  <defs>
+    <pattern id="proj-v2g-station-g" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" fill="none" stroke="#e4e9f2" stroke-width="1"/></pattern>
+    <linearGradient id="proj-v2g-station-glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5f7bb0"/><stop offset="1" stop-color="#1d3d70"/></linearGradient>
+    <linearGradient id="proj-v2g-station-steel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9aa8c2"/><stop offset="0.45" stop-color="#eef1f7"/><stop offset="1" stop-color="#8d9bb5"/></linearGradient>
+    <g id="proj-v2g-station-car">
+      <path d="M0 22Q0 16 6 15L22 13L34 3Q38 0 44 0H62Q68 0 72 4L82 13L90 15Q94 16 94 22V26Q94 28 92 28H2Q0 28 0 26z" fill="#fff" stroke="#123262" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M36 5H51V13H27z" fill="url(#proj-v2g-station-glass)"/><path d="M55 5H63Q67 5 70 8L75 13H55z" fill="url(#proj-v2g-station-glass)"/>
+      <rect x="4" y="19" width="86" height="3" fill="#3bb3a3"/>
+      <circle cx="20" cy="28" r="7" fill="#22355a" stroke="#f8fafd" stroke-width="2.4"/><circle cx="20" cy="28" r="2.6" fill="#c2ccdd"/>
+      <circle cx="74" cy="28" r="7" fill="#22355a" stroke="#f8fafd" stroke-width="2.4"/><circle cx="74" cy="28" r="2.6" fill="#c2ccdd"/>
+    </g>
+  </defs>
+  <rect width="480" height="300" fill="#f8fafd"/>
+  <rect width="480" height="300" fill="url(#proj-v2g-station-g)"/>
+  <rect x="312" y="56" width="72" height="222" rx="4" fill="#e8913f" fill-opacity="0.12"/>
+  <path d="M168 106H456" stroke="#c2ccdd" stroke-width="1.4"/>
+  <polyline points="168,100 192,100 192,100 216,100 216,84 240,84 240,100 264,100 264,84 288,84 288,84 312,84 312,64 336,64 336,64 360,64 360,64 384,64 384,84 408,84 408,100 432,100 432,100 456,100" fill="none" stroke="#123262" stroke-width="2.4" stroke-linejoin="round"/>
+  <rect x="14" y="98" width="140" height="7" rx="3" fill="#123262"/><rect x="146" y="105" width="6" height="173" fill="url(#proj-v2g-station-steel)"/>
+  <path d="M14 162H140" stroke="#9aa8c2" stroke-width="2"/>
+  <rect x="20" y="124" width="14" height="38" rx="3" fill="url(#proj-v2g-station-steel)" stroke="#123262" stroke-width="1.6"/><rect x="23" y="129" width="8" height="6" rx="1" fill="#3bb3a3"/>
+  <path d="M34 142C40 142 40 146 44 146" fill="none" stroke="#123262" stroke-width="1.8"/>
+  <use href="#proj-v2g-station-car" transform="translate(42 127)"/>
+  <rect x="168" y="136" width="288" height="16" rx="4" fill="#fff" stroke="#dfe5ef" stroke-width="1.2"/>
+  <rect x="176" y="136" width="222" height="16" rx="4" fill="#e6ecf6"/><rect x="180" y="138" width="82" height="12" rx="3" fill="#3bb3a3"/><rect x="314" y="138" width="68" height="12" rx="3" fill="#e07b2c"/>
+  <circle cx="176" cy="144" r="5" fill="#fff" stroke="#123262" stroke-width="2"/><path d="M398 132V156" stroke="#123262" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M14 218H140" stroke="#9aa8c2" stroke-width="2"/>
+  <rect x="20" y="180" width="14" height="38" rx="3" fill="url(#proj-v2g-station-steel)" stroke="#123262" stroke-width="1.6"/><rect x="23" y="185" width="8" height="6" rx="1" fill="#3bb3a3"/>
+  <path d="M34 198C40 198 40 202 44 202" fill="none" stroke="#123262" stroke-width="1.8"/>
+  <use href="#proj-v2g-station-car" transform="translate(42 183)"/>
+  <rect x="168" y="192" width="288" height="16" rx="4" fill="#fff" stroke="#dfe5ef" stroke-width="1.2"/>
+  <rect x="226" y="192" width="226" height="16" rx="4" fill="#e6ecf6"/><rect x="232" y="194" width="68" height="12" rx="3" fill="#3bb3a3"/><rect x="314" y="194" width="68" height="12" rx="3" fill="#e07b2c"/><rect x="390" y="194" width="56" height="12" rx="3" fill="#3bb3a3"/>
+  <circle cx="226" cy="200" r="5" fill="#fff" stroke="#123262" stroke-width="2"/><path d="M452 188V212" stroke="#123262" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M14 274H140" stroke="#9aa8c2" stroke-width="2"/>
+  <rect x="20" y="236" width="14" height="38" rx="3" fill="url(#proj-v2g-station-steel)" stroke="#123262" stroke-width="1.6"/><rect x="23" y="241" width="8" height="6" rx="1" fill="#3bb3a3"/>
+  <path d="M34 254C40 254 40 258 44 258" fill="none" stroke="#123262" stroke-width="1.8"/>
+  <use href="#proj-v2g-station-car" transform="translate(42 239)"/>
+  <rect x="168" y="248" width="288" height="16" rx="4" fill="#fff" stroke="#dfe5ef" stroke-width="1.2"/>
+  <rect x="170" y="248" width="132" height="16" rx="4" fill="#e6ecf6"/><rect x="174" y="250" width="74" height="12" rx="3" fill="#3bb3a3"/>
+  <circle cx="170" cy="256" r="5" fill="#fff" stroke="#123262" stroke-width="2"/><path d="M302 244V268" stroke="#123262" stroke-width="2.4" stroke-linecap="round"/>
+  <g class="lbl" font-family="IBM Plex Sans KR, Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="19"><text x="16" y="40" fill="#4a5a7a">Smart charging</text><text x="16" y="72" fill="#4a5a7a">V2G</text><text x="456" y="40" text-anchor="end" fill="#e07b2c">Scheduling</text></g>
+</svg>

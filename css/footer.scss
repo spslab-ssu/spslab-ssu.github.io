@@ -5,44 +5,32 @@
 @import "theme";
 @import "mixins";
 
+// quiet one-line footer on the page column
 footer {
   display: flex;
-  justify-content: center;
+  justify-content: space-between;
   align-items: center;
-  flex-direction: column;
-  gap: 20px;
-  padding: 40px;
-  color: $white;
-  background: $gray-800;
-  text-align: center;
-  box-shadow: $shadow;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+  padding: 22px 40px; // fallback
+  padding: 22px Max(40px, calc((100% - #{$page}) / 2));
+  border-top: 1px solid var(--g-200);
+  background: var(--surface);
+  color: var(--g-600);
+  font-family: $sans;
+  font-size: 0.85rem;
 
-  & * {
-    font-family: $sans;
-  }
-
-  .footer_row {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px;
-    line-height: $spacing + 0.3;
-
-    .link {
-      margin: 0;
-    }
-
-    &:hover .link {
-      opacity: 0.25;
-    }
-
-    .link:hover {
-      opacity: 1;
-    }
+  @media (max-width: 700px) {
+    padding-left: 24px;
+    padding-right: 24px;
   }
 
   a {
-    color: currentColor;
+    color: var(--g-600);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--ink);
+    }
   }
 }

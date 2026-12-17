@@ -5,12 +5,10 @@ nav:
   tooltip: Contact
 ---
 
-# <i class="fas fa-mail-bulk"></i>Contact
+# Contact
 
 <!-- Our lab is part of the [Dept. of Industrial and Information Systems Engineering](https://iise.ssu.ac.kr/) at [Soongsil University](https://ssu.ac.kr/). -->
 
-
-{% include section.html %}
 <!-- <i class="fas fa-envelope"></i> -->
 <!-- <i class="fas  fa-phone"></i> -->
 <!-- <i class="fas  fa-map-marker"></i> -->

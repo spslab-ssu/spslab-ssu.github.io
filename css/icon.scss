@@ -14,7 +14,7 @@ h2,
 h3,
 h4 {
   #{$icon}:first-child {
-    color: $light-accent;
+    color: var(--ink);
     margin-right: 0.45em;
   }
 }

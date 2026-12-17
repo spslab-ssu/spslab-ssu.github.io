@@ -1,0 +1,94 @@
+<svg role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300">
+  <!-- Public EV charging hub (plan view: bays, chargers, cars on a shared feeder) receiving a DR event from the grid operator; per-car charging power re-allocated as stacked bars under a lowered cap during the DR window -->
+  <defs>
+    <pattern id="proj-ev-dr-g" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" fill="none" stroke="#e4e9f2" stroke-width="1"/></pattern>
+    <linearGradient id="proj-ev-dr-glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5f7bb0"/><stop offset="1" stop-color="#1d3d70"/></linearGradient>
+    <linearGradient id="proj-ev-dr-steel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9aa8c2"/><stop offset="0.45" stop-color="#eef1f7"/><stop offset="1" stop-color="#8d9bb5"/></linearGradient>
+    <g id="proj-ev-dr-car">
+      <rect x="-4" y="10" width="5" height="11" rx="2" fill="#22355a"/><rect x="33" y="10" width="5" height="11" rx="2" fill="#22355a"/>
+      <rect x="-4" y="44" width="5" height="11" rx="2" fill="#22355a"/><rect x="33" y="44" width="5" height="11" rx="2" fill="#22355a"/>
+      <rect x="0" y="0" width="34" height="66" rx="11" fill="#fff" stroke="#123262" stroke-width="1.8"/>
+      <path d="M5 18Q17 12 29 18L27 27H7z" fill="url(#proj-ev-dr-glass)"/>
+      <path d="M7 50H27L29 57Q17 61 5 57z" fill="url(#proj-ev-dr-glass)"/>
+    </g>
+  </defs>
+  <rect width="480" height="300" fill="#f8fafd"/>
+  <rect width="480" height="300" fill="url(#proj-ev-dr-g)"/>
+  <rect x="22" y="22" width="44" height="40" rx="6" fill="#fff" stroke="#123262" stroke-width="1.8"/>
+  <circle cx="38" cy="42" r="9" fill="none" stroke="#123262" stroke-width="1.8"/><circle cx="50" cy="42" r="9" fill="none" stroke="#123262" stroke-width="1.8"/>
+  <path d="M44 62V96" stroke="#e07b2c" stroke-width="2.2" stroke-dasharray="5 4"/>
+  <path d="M58 72a14 14 0 0 1 0 20M64 66a22 22 0 0 1 0 32" fill="none" stroke="#e07b2c" stroke-width="2" stroke-linecap="round"/>
+  <rect x="30" y="96" width="28" height="26" rx="4" fill="#123262"/><rect x="36" y="103" width="16" height="6" rx="1.5" fill="#e07b2c"/>
+  <path d="M58 112H244" stroke="#123262" stroke-width="2.2"/>
+  <path d="M20 146V272M248 146V272" stroke="#c2ccdd" stroke-width="2"/>
+  <path d="M50 112V132" stroke="#123262" stroke-width="1.8"/>
+  <rect x="41" y="130" width="18" height="16" rx="3" fill="url(#proj-ev-dr-steel)" stroke="#123262" stroke-width="1.6"/>
+  <rect x="45" y="134" width="10" height="5" rx="1" fill="#123262"/>
+  <path d="M50 146V160" stroke="#123262" stroke-width="1.8"/>
+  <use href="#proj-ev-dr-car" transform="translate(33 160)"/>
+  <rect x="42" y="190" width="16" height="16" rx="3" fill="#123262"/>
+  <path d="M78 146V272" stroke="#c2ccdd" stroke-width="2"/>
+  <path d="M106 112V132" stroke="#123262" stroke-width="1.8"/>
+  <rect x="97" y="130" width="18" height="16" rx="3" fill="url(#proj-ev-dr-steel)" stroke="#123262" stroke-width="1.6"/>
+  <rect x="101" y="134" width="10" height="5" rx="1" fill="#5f7bb0"/>
+  <path d="M106 146V160" stroke="#123262" stroke-width="1.8"/>
+  <use href="#proj-ev-dr-car" transform="translate(89 160)"/>
+  <rect x="98" y="190" width="16" height="16" rx="3" fill="#5f7bb0"/>
+  <path d="M134 146V272" stroke="#c2ccdd" stroke-width="2"/>
+  <path d="M162 112V132" stroke="#123262" stroke-width="1.8"/>
+  <rect x="153" y="130" width="18" height="16" rx="3" fill="url(#proj-ev-dr-steel)" stroke="#123262" stroke-width="1.6"/>
+  <rect x="157" y="134" width="10" height="5" rx="1" fill="#a9badb"/>
+  <path d="M162 146V160" stroke="#123262" stroke-width="1.8"/>
+  <use href="#proj-ev-dr-car" transform="translate(145 160)"/>
+  <rect x="154" y="190" width="16" height="16" rx="3" fill="#a9badb"/>
+  <path d="M190 146V272" stroke="#c2ccdd" stroke-width="2"/>
+  <path d="M218 112V132" stroke="#123262" stroke-width="1.8"/>
+  <rect x="209" y="130" width="18" height="16" rx="3" fill="url(#proj-ev-dr-steel)" stroke="#123262" stroke-width="1.6"/>
+  <rect x="213" y="134" width="10" height="5" rx="1" fill="#3bb3a3"/>
+  <path d="M218 146V160" stroke="#123262" stroke-width="1.8"/>
+  <use href="#proj-ev-dr-car" transform="translate(201 160)"/>
+  <rect x="210" y="190" width="16" height="16" rx="3" fill="#3bb3a3"/>
+  <path d="M20 272H248" stroke="#9aa8c2" stroke-width="2"/>
+  <rect x="262" y="70" width="202" height="214" rx="10" fill="#fff" stroke="#dfe5ef" stroke-width="1.6"/>
+  <rect x="364" y="96" width="42" height="166" fill="#e8913f" fill-opacity="0.14"/>
+  <rect x="281.5" y="230.6" width="11" height="30.4" rx="1.5" fill="#123262"/>
+  <rect x="295.5" y="230.6" width="11" height="30.4" rx="1.5" fill="#123262"/>
+  <rect x="295.5" y="201.8" width="11" height="26.8" rx="1.5" fill="#5f7bb0"/>
+  <rect x="309.5" y="230.6" width="11" height="30.4" rx="1.5" fill="#123262"/>
+  <rect x="309.5" y="201.8" width="11" height="26.8" rx="1.5" fill="#5f7bb0"/>
+  <rect x="309.5" y="176.6" width="11" height="23.2" rx="1.5" fill="#a9badb"/>
+  <rect x="323.5" y="230.6" width="11" height="30.4" rx="1.5" fill="#123262"/>
+  <rect x="323.5" y="201.8" width="11" height="26.8" rx="1.5" fill="#5f7bb0"/>
+  <rect x="323.5" y="176.6" width="11" height="23.2" rx="1.5" fill="#a9badb"/>
+  <rect x="323.5" y="155" width="11" height="19.6" rx="1.5" fill="#3bb3a3"/>
+  <rect x="337.5" y="234.2" width="11" height="26.8" rx="1.5" fill="#123262"/>
+  <rect x="337.5" y="205.4" width="11" height="26.8" rx="1.5" fill="#5f7bb0"/>
+  <rect x="337.5" y="180.2" width="11" height="23.2" rx="1.5" fill="#a9badb"/>
+  <rect x="337.5" y="158.6" width="11" height="19.6" rx="1.5" fill="#3bb3a3"/>
+  <rect x="351.5" y="234.2" width="11" height="26.8" rx="1.5" fill="#123262"/>
+  <rect x="351.5" y="205.4" width="11" height="26.8" rx="1.5" fill="#5f7bb0"/>
+  <rect x="351.5" y="180.2" width="11" height="23.2" rx="1.5" fill="#a9badb"/>
+  <rect x="351.5" y="158.6" width="11" height="19.6" rx="1.5" fill="#3bb3a3"/>
+  <rect x="365.5" y="248.6" width="11" height="12.4" rx="1.5" fill="#123262"/>
+  <rect x="365.5" y="237.8" width="11" height="8.8" rx="1.5" fill="#5f7bb0"/>
+  <rect x="365.5" y="227" width="11" height="8.8" rx="1.5" fill="#a9badb"/>
+  <rect x="379.5" y="248.6" width="11" height="12.4" rx="1.5" fill="#123262"/>
+  <rect x="379.5" y="237.8" width="11" height="8.8" rx="1.5" fill="#5f7bb0"/>
+  <rect x="379.5" y="227" width="11" height="8.8" rx="1.5" fill="#a9badb"/>
+  <rect x="393.5" y="248.6" width="11" height="12.4" rx="1.5" fill="#123262"/>
+  <rect x="393.5" y="237.8" width="11" height="8.8" rx="1.5" fill="#5f7bb0"/>
+  <rect x="393.5" y="227" width="11" height="8.8" rx="1.5" fill="#a9badb"/>
+  <rect x="407.5" y="234.2" width="11" height="26.8" rx="1.5" fill="#123262"/>
+  <rect x="407.5" y="205.4" width="11" height="26.8" rx="1.5" fill="#5f7bb0"/>
+  <rect x="407.5" y="180.2" width="11" height="23.2" rx="1.5" fill="#a9badb"/>
+  <rect x="407.5" y="147.8" width="11" height="30.4" rx="1.5" fill="#3bb3a3"/>
+  <rect x="421.5" y="234.2" width="11" height="26.8" rx="1.5" fill="#5f7bb0"/>
+  <rect x="421.5" y="209" width="11" height="23.2" rx="1.5" fill="#a9badb"/>
+  <rect x="421.5" y="176.6" width="11" height="30.4" rx="1.5" fill="#3bb3a3"/>
+  <rect x="435.5" y="245" width="11" height="16" rx="1.5" fill="#5f7bb0"/>
+  <rect x="435.5" y="219.8" width="11" height="23.2" rx="1.5" fill="#a9badb"/>
+  <rect x="435.5" y="191" width="11" height="26.8" rx="1.5" fill="#3bb3a3"/>
+  <path d="M280 147H364V222H406V147H448" fill="none" stroke="#e07b2c" stroke-width="2.2" stroke-dasharray="6 3"/>
+  <path d="M276 92V262H452" fill="none" stroke="#c2ccdd" stroke-width="1.6"/>
+  <g class="lbl" font-family="IBM Plex Sans KR, Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="19"><text x="84" y="50" fill="#4a5a7a">EV charging</text><text x="464" y="54" text-anchor="end" fill="#e07b2c">Demand response</text></g>
+</svg>

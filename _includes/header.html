@@ -1,24 +1,15 @@
-{%- assign background = page.header | default: site.header | default: "none" -%}
-{%- if background == "none" -%}
-  {%- assign background = nil -%}
-{%- endif -%}
+{%- comment -%}
+  Site header: logo + lab name on the left, page links on the right.
+  Pages appear here when their front matter has `nav: order:`. The current page is marked active
+  (member profiles count as Members, news posts as News).
+{%- endcomment -%}
+{%- assign current = page.url -%}
+{%- if page.layout == "post" -%}{%- assign current = "/news/" -%}{%- endif -%}
+{%- if page.layout == "member" -%}{%- assign current = "/members/" -%}{%- endif -%}
 
-{%- assign dark = page.header-dark -%}
-{%- if dark == nil -%}
-  {%- assign dark = site.header-dark -%}
-{%- endif -%}
-{%- if dark == nil -%}
-  {%- assign dark = true -%}
-{%- endif -%}
-
-
-<header {% if background %}class="background"{% endif %} {% if background %}style="--background: url('{{ background | relative_url }}')"{% endif %} data-dark="{{ dark }}">
-  <a
-    href="{{ '/' | relative_url }}"
-    class="logo_row"
-    data-tooltip="Home"
-  >
-    <img src="{{ site.logo | relative_url }}" class="logo" alt="Logo image" />
+<header>
+  <a href="{{ '/' | relative_url }}" class="logo_row">
+    {% include logo.svg %}
     {% if site.logo-text != false %}
       <span class="logo_text">
         <span class="logo_title">{{ site.title }}</span>
@@ -29,12 +20,10 @@
     {% endif %}
   </a>
   <nav class="nav_row">
-    {%- assign pages = site.pages | where_exp: "page", "page.nav" | sort: "nav.order" -%}
-    {%- for page in pages -%}
-      {%- if page.nav -%}
-        {%- include link.html type="link" text=page.title tooltip=page.nav.tooltip link=page.dir -%}
-      {%- endif -%}
-    {%- endfor -%}
+    {%- assign nav_pages = site.pages | where_exp: "p", "p.nav" | sort: "nav.order" -%}
+    {%- for p in nav_pages %}
+      <a class="nav_link" href="{{ p.url | relative_url }}"{% if p.url == current %} data-active="true" aria-current="page"{% endif %}>{{ p.title }}</a>
+    {%- endfor %}
     <button type="button" class="theme-toggle" aria-label="Toggle dark mode" data-tooltip="Light / Dark">
       <i class="fas fa-moon theme-toggle_moon"></i><i class="fas fa-sun theme-toggle_sun"></i>
     </button>

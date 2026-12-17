@@ -1,0 +1,105 @@
+<svg role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300">
+  <!-- Optimal fleet cascading (container liner shipping):
+       two service loops on a sea map with container ships of different sizes;
+       a large vessel cascades from loop B to loop A (orange); deployment timeline below -->
+  <defs>
+    <pattern id="proj-fleet-g" width="16" height="16" patternUnits="userSpaceOnUse">
+      <path d="M16 0H0V16" fill="none" stroke="#e4e9f2" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="proj-fleet-land" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#eef2f9"/>
+      <stop offset="1" stop-color="#e2e8f3"/>
+    </linearGradient>
+    <linearGradient id="proj-fleet-hull" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a4a80"/>
+      <stop offset="1" stop-color="#123262"/>
+    </linearGradient>
+    <marker id="proj-fleet-ao" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 0L8 4L0 8z" fill="#e07b2c"/>
+    </marker>
+    <!-- container ship, side profile, bow to the right, keel centre at origin -->
+    <g id="proj-fleet-ship">
+      <path d="M-24 -8H27L20 0H-20z" fill="url(#proj-fleet-hull)"/>
+      <rect x="-22" y="-21" width="7" height="13" fill="#fff" stroke="#123262" stroke-width="1.4"/>
+      <rect x="-20" y="-25" width="3" height="4" fill="#123262"/>
+      <g stroke="#fff" stroke-width="0.8">
+        <rect x="-13" y="-14" width="7" height="6" fill="#5f7bb0"/>
+        <rect x="-6" y="-14" width="7" height="6" fill="#a9badb"/>
+        <rect x="1" y="-14" width="7" height="6" fill="#5f7bb0"/>
+        <rect x="8" y="-14" width="7" height="6" fill="#a9badb"/>
+        <rect x="-6" y="-20" width="7" height="6" fill="#5f7bb0"/>
+        <rect x="1" y="-20" width="7" height="6" fill="#a9badb"/>
+      </g>
+    </g>
+    <g id="proj-fleet-bigship">
+      <path d="M-24 -8H27L20 0H-20z" fill="url(#proj-fleet-hull)"/>
+      <rect x="-22" y="-23" width="7" height="15" fill="#fff" stroke="#123262" stroke-width="1.4"/>
+      <rect x="-20" y="-27" width="3" height="4" fill="#123262"/>
+      <g stroke="#fff" stroke-width="0.8">
+        <rect x="-13" y="-14" width="7" height="6" fill="#e07b2c"/>
+        <rect x="-6" y="-14" width="7" height="6" fill="#e8913f"/>
+        <rect x="1" y="-14" width="7" height="6" fill="#e07b2c"/>
+        <rect x="8" y="-14" width="7" height="6" fill="#e8913f"/>
+        <rect x="-13" y="-20" width="7" height="6" fill="#e8913f"/>
+        <rect x="-6" y="-20" width="7" height="6" fill="#e07b2c"/>
+        <rect x="1" y="-20" width="7" height="6" fill="#e8913f"/>
+        <rect x="8" y="-20" width="7" height="6" fill="#e07b2c"/>
+      </g>
+    </g>
+  </defs>
+
+  <rect width="480" height="300" fill="#f8fafd"/>
+  <rect width="480" height="300" fill="url(#proj-fleet-g)"/>
+
+  <!-- land masses (map context) -->
+  <g fill="url(#proj-fleet-land)" stroke="#c2ccdd" stroke-width="1.4" stroke-linejoin="round">
+    <path d="M0 58C20 54 34 66 30 84S40 110 28 128S36 160 18 176S6 196 0 198z"/>
+    <path d="M376 0H480V78C462 84 444 72 430 76S404 70 398 56S380 30 376 0z"/>
+    <path d="M196 300C202 288 228 286 242 292S270 300 276 300z"/>
+  </g>
+
+  <!-- service loop A (long-haul) -->
+  <ellipse cx="200" cy="92" rx="140" ry="42" fill="none" stroke="#5f7bb0" stroke-width="2.2"/>
+  <!-- service loop B (regional) -->
+  <ellipse cx="320" cy="172" rx="128" ry="32" fill="none" stroke="#3bb3a3" stroke-width="2.2"/>
+
+  <!-- ports -->
+  <g fill="#fff" stroke="#5f7bb0" stroke-width="2">
+    <circle cx="60" cy="92" r="5"/><circle cx="340" cy="92" r="5"/><circle cx="200" cy="50" r="5"/>
+  </g>
+  <g fill="#fff" stroke="#3bb3a3" stroke-width="2">
+    <circle cx="192" cy="172" r="5"/><circle cx="448" cy="172" r="5"/><circle cx="330" cy="204" r="5"/>
+  </g>
+
+  <!-- vessels on loops -->
+  <use href="#proj-fleet-ship" transform="translate(276 56) scale(1.1)"/>
+  <use href="#proj-fleet-ship" transform="translate(130 132) scale(-1.1 1.1)"/>
+  <use href="#proj-fleet-ship" transform="translate(396 144) scale(0.9)"/>
+  <use href="#proj-fleet-ship" transform="translate(400 202) scale(-0.9 0.9)"/>
+
+  <!-- cascading: large vessel moves from loop B to loop A -->
+  <ellipse cx="246" cy="200" rx="42" ry="20" fill="#fff4ea"/>
+  <use href="#proj-fleet-bigship" transform="translate(246 206) scale(1.35)"/>
+  <path d="M236 166C232 154 228 148 224 142" fill="none" stroke="#e07b2c" stroke-width="2.2" stroke-dasharray="5 4" marker-end="url(#proj-fleet-ao)"/>
+  <g transform="translate(220 134) scale(1.1)" opacity="0.9">
+    <path d="M-24 -8H27L20 0H-20z" fill="none" stroke="#e07b2c" stroke-width="1.6" stroke-dasharray="3 2"/>
+  </g>
+
+  <!-- deployment timeline: loop A row / loop B row -->
+  <g>
+    <line x1="24" y1="244" x2="292" y2="244" stroke="#c2ccdd" stroke-width="1.4"/>
+    <line x1="24" y1="270" x2="292" y2="270" stroke="#c2ccdd" stroke-width="1.4"/>
+    <circle cx="24" cy="244" r="4" fill="#5f7bb0"/>
+    <circle cx="24" cy="270" r="4" fill="#3bb3a3"/>
+    <rect x="36" y="236" width="104" height="10" rx="3" fill="#5f7bb0"/>
+    <rect x="36" y="262" width="104" height="10" rx="3" fill="#e07b2c"/>
+    <rect x="156" y="236" width="132" height="10" rx="3" fill="#e07b2c"/>
+    <rect x="156" y="262" width="132" height="10" rx="3" fill="#3bb3a3"/>
+    <path d="M146 262V252" stroke="#e07b2c" stroke-width="2" marker-end="url(#proj-fleet-ao)"/>
+  </g>
+
+  <g class="lbl" font-family="IBM Plex Sans KR, Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="19">
+    <text x="16" y="30" fill="#4a5a7a">Liner shipping</text>
+    <text x="466" y="262" text-anchor="end" fill="#e07b2c">Fleet cascading</text>
+  </g>
+</svg>

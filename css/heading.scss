@@ -5,7 +5,9 @@
 @import "theme";
 @import "mixins";
 
-// one heading voice across the site: semi-bold, slightly tight tracking, left-aligned
+// one heading voice across the site: left-aligned, slightly tight tracking
+//   h1 — page title            h2 — section title with a hairline rule
+//   h3 — sub-heading           h4 — minor heading
 h1,
 h2,
 h3,
@@ -13,28 +15,31 @@ h4 {
   font-family: $sans;
   font-weight: $semi-bold;
   letter-spacing: -0.01em;
-  line-height: $spacing + 0.2;
-  margin: 40px 0 20px 0;
+  line-height: $spacing;
+  margin: 36px 0 16px 0;
   @include trim-v-margins;
-  padding: 10px 0;
+  padding: 0;
   text-align: left;
   color: var(--fg);
+  word-break: keep-all;
 }
 
 h1 {
-  font-size: 1.9rem;
-
-  & + p {
-    margin-top: 40px;
-  }
+  margin-bottom: 30px;
+  font-size: 2.1rem;
+  font-weight: $bold;
+  letter-spacing: -0.02em;
 }
 
 h2 {
-  font-size: 1.5rem;
+  margin: 56px 0 24px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--g-200);
+  font-size: 1.3rem;
 }
 
 h3 {
-  font-size: 1.2rem;
+  font-size: 1.1rem;
 }
 
 h4 {

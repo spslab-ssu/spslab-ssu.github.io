@@ -11,7 +11,7 @@
 //   --g-50 … --g-900 : grey scale (inverted in dark mode)
 //   --fg / --surface / --bg : main text, card surface, page background
 //   --ink / --ink-solid : navy as text accent / as filled background
-//   --accent-bg / --accent-fg : light-blue chip colours
+//   --accent-bg / --accent-fg : navy-tinted chip colours
 //   --tag-*            : research-area tag chips
 
 @mixin light-tokens {
@@ -30,8 +30,8 @@
   --g-900: #{$gray-900};
   --ink: #123262;
   --ink-solid: #123262;
-  --accent-bg: #{$light-blue-50};
-  --accent-fg: #{$light-blue-700};
+  --accent-bg: #e9eef6;
+  --accent-fg: #123262;
   --tag-m-fg: #123262;
   --tag-m-bg: #e6ecf6;
   --tag-a-fg: #b4621d;
@@ -57,8 +57,8 @@
   --g-900: #e8ecf2;
   --ink: #a9c1ee;
   --ink-solid: #2b4c8c;
-  --accent-bg: #0f3049;
-  --accent-fg: #7fd0f7;
+  --accent-bg: #1f3152;
+  --accent-fg: #b9cdf2;
   --tag-m-fg: #b9cdf2;
   --tag-m-bg: #1f3152;
   --tag-a-fg: #f3b67d;
@@ -89,7 +89,7 @@ body {
 
 // figures keep their own light background (they read as printed figure cards); dim them slightly in dark mode
 .pub_fig svg,
-.pj_fig img,
+.pj_fig svg,
 .feature_image svg,
 .feature_image img,
 .anim-card svg {
@@ -103,13 +103,15 @@ button.theme-toggle {
   height: 34px;
   padding: 0;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.1);
-  color: $white;
-  font-size: 0.95rem;
-  border: 1px solid rgba(255, 255, 255, 0.25);
+  margin-left: 6px;
+  background: transparent;
+  color: var(--g-600);
+  font-size: 0.9rem;
+  border: 1px solid var(--g-300);
 
   &:hover {
-    background: rgba(255, 255, 255, 0.22);
+    color: var(--ink);
+    border-color: var(--ink);
   }
 
   .theme-toggle_sun {

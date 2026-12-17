@@ -23,26 +23,35 @@ body {
     flex-grow: 1;
   }
 
+  // one background throughout; sections are told apart by their headings, not by colour bands
   section {
     box-sizing: content-box;
-    padding: 60px 40px; // fallback
-    padding: 60px Max(40px, calc((100% - #{$page}) / 2));
+    padding: 30px 40px; // fallback
+    padding: 30px Max(40px, calc((100% - #{$page}) / 2));
     text-align: left;
 
     &[data-full="true"] {
       padding: 0;
     }
+
+    &:first-of-type {
+      padding-top: 56px;
+    }
+
+    &:last-of-type {
+      flex-grow: 1;
+      padding-bottom: 88px;
+    }
   }
 
-  section:nth-of-type(even) {
-    background: var(--bg);
-  }
+  @media (max-width: 700px) {
+    section {
+      padding-left: 24px;
+      padding-right: 24px;
 
-  section:nth-of-type(even) {
-    background: var(--g-50);
-  }
-
-  section:last-of-type {
-    flex-grow: 1;
+      &:first-of-type {
+        padding-top: 36px;
+      }
+    }
   }
 }

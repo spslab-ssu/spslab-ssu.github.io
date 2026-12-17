@@ -2,15 +2,16 @@
 layout: default
 ---
 
+<a class="mp-back" href="{{ '/news/' | relative_url }}"><i class="fas fa-arrow-left"></i> News</a>
+
 <h1>{{ page.title }}</h1>
 
-{%-
-  include post-info.html
-  author=page.author
-  member=page.member
-  date=page.date
-  tags=page.tags
--%}
+<ul class="nw_meta nw_meta--post">
+  <li class="nw_date"><i class="far fa-calendar"></i> {{ page.date | date: "%Y.%m" }}</li>
+  {%- if page.tag %}
+  <li class="nw_tag"><i class="{{ site.data.news_tags[page.tag] | default: 'fas fa-tag' }}"></i> {{ page.tag }}</li>
+  {%- endif %}
+</ul>
 
 {% include section.html %}
 
