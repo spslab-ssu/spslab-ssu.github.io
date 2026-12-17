@@ -53,8 +53,7 @@ nav:
       <li>CJ대한통운 미래기술챌린지 대상 <span class="jn-yr">(<a href="{{ '/news/cj-logistics-grand-prize/' | relative_url }}">2025</a>)</span></li>
       <li>대학생 산업공학 프로젝트 경진대회 장려상 <span class="jn-yr">(<a href="{{ '/news/student-project-award/' | relative_url }}">2025</a>, <a href="{{ '/news/student-project-award-rms/' | relative_url }}">2026</a>)</span></li>
       <li>대한산업공학회 학술대회 발표 <span class="jn-yr">(<a href="{{ '/news/kiie-yeosu-v2g/' | relative_url }}">2024</a>, <a href="{{ '/news/kiie-jeju-ev-charging/' | relative_url }}">2025</a>)</span></li>
-      <li>SCI급 국제 학술지 논문 게재 <span class="jn-yr">(<a href="https://doi.org/10.3390/math13091380">2025</a>)</span></li>
-      <li>KCI 논문 게재 <span class="jn-yr">(2025)</span></li>
+      <li>SCI급 국제 학술지 및 KCI 논문 게재 <span class="jn-yr">(2025)</span></li>
     </ul>
   </div>
 </div>
@@ -68,19 +67,16 @@ nav:
   <li><strong>우대</strong> 대학원 진학에 관심이 있는 학생</li>
 </ul>
 
-대학원 진학을 희망하는 학생은 이메일로 따로 문의해 주세요.
-
 <h2 id="apply">지원 방법</h2>
 
 <ol class="jn-steps">
   <li>
     <div class="jn-step_title">자기소개서 작성</div>
-    <p>이름, 학번, 연락처, 지원 동기, 관심 연구 분야를 포함해 1~2쪽 분량의 자유 형식으로 작성합니다.</p>
-    <p><a href="{{ '/research/' | relative_url }}">Research</a>, <a href="{{ '/pubs/' | relative_url }}">Publications</a>, <a href="{{ '/projects/' | relative_url }}">Projects</a> 페이지에서 연구실의 연구 분야와 논문, 과제를 살펴보고, 흥미로웠던 점이나 궁금한 점을 함께 적어 주세요.</p>
+    <p>연락처, 지원 동기, 관심 연구 분야를 포함해 1~2쪽 분량의 자유 형식으로 작성합니다. <a href="{{ '/research/' | relative_url }}">Research</a>, <a href="{{ '/pubs/' | relative_url }}">Publications</a>, <a href="{{ '/projects/' | relative_url }}">Projects</a> 페이지에서 연구실의 연구 분야와 논문, 과제를 살펴보고, 흥미로웠던 점이나 궁금한 점이 있다면 함께 적어 주세요.</p>
   </li>
   <li>
     <div class="jn-step_title">이메일로 제출</div>
-    <p><a href="mailto:{{ site.links.email }}">{{ site.links.email }}</a>로 보내 주세요. 모집 시기별 활동 기간과 지원 마감일은 News의 <a href="{{ '/news/undergrad-recruiting/' | relative_url }}">모집 공고</a>에서 확인해 주세요.</p>
+    <p><a href="mailto:{{ site.links.email }}">{{ site.links.email }}</a>로 보내 주세요. 메일 제목은 <strong>[학부연구생 지원] 이름</strong> 형식으로 적어 주세요.</p>
   </li>
   <li>
     <div class="jn-step_title">개별 면담</div>
